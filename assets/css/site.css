@@ -103,10 +103,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .gl-header.is-stuck { border-bottom-color: var(--line); box-shadow: 0 8px 24px -22px rgba(30, 33, 64, .6); }
 .gl-header-in { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; min-height: 72px; transition: min-height .3s var(--ease); }
 .gl-header.is-stuck .gl-header-in { min-height: 62px; }
-.gl-logo { display: inline-flex; justify-self: center; }
-.gl-logo img { width: auto; height: 40px; transition: height .3s var(--ease); }
-.gl-header.is-stuck .gl-logo img { height: 34px; }
-@media (min-width: 1000px) { .gl-logo img { height: 46px; } .gl-header.is-stuck .gl-logo img { height: 38px; } }
+.gl-logo { display: inline-flex; justify-self: center; --lh: 40px; }
+/* The logo file has wide transparent margins (772×323, artwork at 193,80 → 563,236): show only the artwork. */
+.gl-logo-box { position: relative; display: block; height: var(--lh); width: calc(var(--lh) * 2.372); overflow: hidden; transition: height .3s var(--ease), width .3s var(--ease); }
+.gl-logo-box img { position: absolute; max-width: none; height: calc(var(--lh) * 2.0705); width: auto; left: calc(var(--lh) * -1.2372); top: calc(var(--lh) * -.5128); }
+.gl-logo-custom .gl-logo-box { width: auto; overflow: visible; }
+.gl-logo-custom .gl-logo-box img { position: static; height: var(--lh); }
+.gl-logo-light img { filter: brightness(0) invert(.97); }
+.gl-header.is-stuck .gl-logo { --lh: 34px; }
+@media (min-width: 1000px) { .gl-logo { --lh: 46px; } .gl-header.is-stuck .gl-logo { --lh: 38px; } }
 .gl-nav { display: none; }
 .gl-menu { list-style: none; margin: 0; padding: 0; }
 .gl-nav .gl-menu { display: flex; gap: 30px; justify-content: center; }
@@ -139,7 +144,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .gl-drawer-scrim { position: absolute; inset: 0; border: 0; background: rgba(30, 33, 64, .45); animation: glFade .3s both; }
 .gl-drawer-panel { position: absolute; top: 0; bottom: 0; left: 0; z-index: 1; width: min(86vw, 360px); background: var(--chalk); padding: 18px 22px 28px; display: flex; flex-direction: column; animation: glSlide .4s var(--ease) both; overflow-y: auto; }
 .gl-drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-.gl-drawer-head .gl-logo img { height: 36px; }
+.gl-drawer-head .gl-logo { --lh: 34px; }
 .gl-drawer nav .gl-menu a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); font-family: var(--serif); font-size: 24px; color: var(--indigo); text-decoration: none; }
 .gl-drawer-foot { margin-top: auto; padding-top: 24px; display: grid; gap: 12px; font-size: 15px; }
 .gl-drawer-foot a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 500; }
@@ -289,7 +294,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .gl-footer-grid { position: relative; display: grid; gap: 38px; grid-template-columns: 1fr 1fr; }
 .gl-footer-brand { grid-column: 1 / -1; }
 .gl-footer-brand .gl-logo { justify-self: start; }
-.gl-footer-brand .gl-logo img { height: 48px; }
+.gl-footer-brand .gl-logo { --lh: 48px; }
 .gl-footer-brand p { max-width: 36ch; margin: 18px 0 0; }
 .gl-footer-urdu { font-size: 44px; color: var(--rose); margin-top: 8px !important; text-align: left; }
 .gl-footer-h { font-family: var(--sans); font-size: 14px; font-weight: 600; color: #fff; margin: 0 0 14px; letter-spacing: .02em; }

@@ -10,16 +10,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function gl_logo( $variant = 'dark' ) {
-	$src = GL_URI . '/assets/img/' . ( 'light' === $variant ? 'logo-light.png' : 'logo.png' );
-	if ( 'dark' === $variant && has_custom_logo() ) {
-		$id  = get_theme_mod( 'custom_logo' );
-		$url = wp_get_attachment_image_url( $id, 'medium' );
-		if ( $url ) {
-			$src = $url;
-		}
-	}
+	$custom = has_custom_logo() ? wp_get_attachment_image_url( get_theme_mod( 'custom_logo' ), 'medium' ) : '';
+	$src    = $custom ? $custom : GL_IMG . 'gulnum-logo.png';
 	printf(
-		'<a class="gl-logo" href="%1$s" rel="home"><img src="%2$s" alt="%3$s" width="150" height="60"></a>',
+		'<a class="gl-logo gl-logo-%1$s%2$s" href="%3$s" rel="home"><span class="gl-logo-box"><img src="%4$s" alt="%5$s"></span></a>',
+		esc_attr( 'light' === $variant ? 'light' : 'dark' ),
+		$custom ? ' gl-logo-custom' : '',
 		esc_url( home_url( '/' ) ),
 		esc_url( $src ),
 		esc_attr__( 'Gulnum', 'gulnum-luxe' )

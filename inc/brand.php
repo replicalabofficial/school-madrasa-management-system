@@ -97,7 +97,8 @@ function gl_hero_images() {
 	foreach ( array( 1, 2, 3 ) as $i ) {
 		$id  = absint( get_theme_mod( 'gl_hero_img_' . $i ) );
 		$url = $id ? wp_get_attachment_image_url( $id, 'large' ) : '';
-		$out[] = $url ? $url : GL_URI . '/assets/img/hero-' . $i . '.jpg';
+		$files = array( 1 => 'hero_pakistani_couture_1794830485318.jpg', 2 => 'hero_slide_festive_courtyard_1794849787685.jpg', 3 => 'hero_slide_cordset_archway_1794849787829.jpg' );
+		$out[] = $url ? $url : GL_IMG . $files[ $i ];
 	}
 	return $out;
 }

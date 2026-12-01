@@ -12,6 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'GL_VERSION', '1.0.0' );
 define( 'GL_DIR', get_template_directory() );
 define( 'GL_URI', get_template_directory_uri() );
+// Brand photos already on the server (uploaded with the previous Gulnum theme).
+define( 'GL_IMG', content_url( '/themes/gulnum/assets/images/' ) );
 
 require GL_DIR . '/inc/setup.php';
 require GL_DIR . '/inc/brand.php';
