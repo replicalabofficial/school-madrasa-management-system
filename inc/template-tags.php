@@ -137,3 +137,89 @@ function gl_stars( $n ) {
 	}
 	return $out . '</span>';
 }
+
+/**
+ * Main menu items. Uses the "Main menu" location when it is set, otherwise builds
+ * New in · Frocks · Cordsets · Shop all · About from the store.
+ */
+function gl_menu_items() {
+	$items = array();
+	if ( has_nav_menu( 'primary' ) ) {
+		$locs = get_nav_menu_locations();
+		$tree = wp_get_nav_menu_items( $locs['primary'] );
+		$by   = array();
+		foreach ( (array) $tree as $m ) {
+			$by[ (int) $m->menu_item_parent ][] = $m;
+		}
+		foreach ( $by[0] ?? array() as $m ) {
+			$children = array();
+			foreach ( $by[ (int) $m->ID ] ?? array() as $c ) {
+				$children[] = array( 'label' => $c->title, 'url' => $c->url );
+			}
+			$items[] = array( 'label' => $m->title, 'url' => $m->url, 'children' => $children );
+		}
+		return $items;
+	}
+	$shop     = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
+	$children = array( array( 'label' => __( 'Shop all', 'gulnum-luxe' ), 'url' => $shop ) );
+	foreach ( gl_category_tiles() as $t ) {
+		$children[] = array( 'label' => $t['name'], 'url' => $t['url'] );
+	}
+	$items[] = array( 'label' => __( 'New in', 'gulnum-luxe' ), 'url' => $shop, 'children' => $children );
+	$items[] = array( 'label' => __( 'Frocks', 'gulnum-luxe' ), 'url' => gl_find_url( 'frock' ), 'children' => array() );
+	$items[] = array( 'label' => __( 'Cordsets', 'gulnum-luxe' ), 'url' => gl_find_url( 'cordset' ), 'children' => array() );
+	$about   = get_page_by_path( 'about-us' );
+	if ( $about ) {
+		$items[] = array( 'label' => __( 'About', 'gulnum-luxe' ), 'url' => get_permalink( $about ), 'children' => array() );
+	}
+	return $items;
+}
+
+/**
+ * Link for a style: the product category when it exists, otherwise a shop search.
+ */
+function gl_find_url( $slug ) {
+	if ( taxonomy_exists( 'product_cat' ) ) {
+		$t = get_term_by( 'slug', $slug, 'product_cat' );
+		if ( $t && ! is_wp_error( $t ) && $t->count > 0 ) {
+			return get_term_link( $t );
+		}
+	}
+	return add_query_arg( array( 's' => $slug, 'post_type' => 'product' ), home_url( '/' ) );
+}
+
+/**
+ * Category tiles for the homepage: real product categories with photos, topped up with
+ * the main styles so the row is never empty.
+ */
+function gl_category_tiles() {
+	static $cache = null;
+	if ( null !== $cache ) {
+		return $cache;
+	}
+	$fallback = array(
+		'frock'       => array( __( 'Frocks', 'gulnum-luxe' ), 'category_frock_1794830485631.jpg' ),
+		'cordset'     => array( __( 'Cordsets', 'gulnum-luxe' ), 'category_coat_set_1794830485775.jpg' ),
+		'new-arrival' => array( __( 'New in', 'gulnum-luxe' ), 'category_new_arrival_1794830486310.jpg' ),
+		'maxi'        => array( __( 'Tiered maxis', 'gulnum-luxe' ), 'product_maroon_frock_1794830486385.jpg' ),
+	);
+	$out  = array();
+	$seen = array();
+	foreach ( gl_shop_categories( 6 ) as $c ) {
+		$key    = sanitize_title( $c['name'] );
+		$seen[] = $key;
+		$out[]  = array( 'name' => $c['name'], 'url' => $c['url'], 'img' => $c['img'] ? $c['img'] : GL_IMG . 'category_new_arrival_1794830486310.jpg' );
+	}
+	foreach ( $fallback as $slug => $f ) {
+		if ( count( $out ) >= 4 ) {
+			break;
+		}
+		if ( in_array( $slug, $seen, true ) || in_array( sanitize_title( $f[0] ), $seen, true ) ) {
+			continue;
+		}
+		$url = 'new-arrival' === $slug && function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : gl_find_url( $slug );
+		$out[] = array( 'name' => $f[0], 'url' => $url, 'img' => GL_IMG . $f[1] );
+	}
+	$cache = $out;
+	return $out;
+}

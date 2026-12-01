@@ -91,40 +91,78 @@ add_filter(
 // "Sale!" → "Sale".
 add_filter( 'woocommerce_sale_flash', function () { return '<span class="onsale">' . esc_html__( 'Sale', 'gulnum-luxe' ) . '</span>'; } );
 
+function gl_cart_total() {
+	return ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart->get_cart_subtotal() : '';
+}
+
+add_filter(
+	'woocommerce_add_to_cart_fragments',
+	function ( $fragments ) {
+		$fragments['span.gl-cart-total'] = '<span class="gl-cart-total">' . wp_kses_post( gl_cart_total() ) . '</span>';
+		return $fragments;
+	}
+);
+
 /**
- * Newest products for the homepage.
+ * Product rows for the homepage: New in, then each style that has products, then Bestsellers.
  */
-function gl_new_products( $limit = 8 ) {
-	return wc_get_products(
-		array(
-			'limit'   => $limit,
-			'status'  => 'publish',
-			'orderby' => 'date',
-			'order'   => 'DESC',
-			'visibility' => 'catalog',
-		)
-	);
+function gl_home_rows() {
+	$shop = wc_get_page_permalink( 'shop' );
+	$rows = array();
+	$new  = wc_get_products( array( 'limit' => 10, 'status' => 'publish', 'orderby' => 'date', 'order' => 'DESC', 'visibility' => 'catalog' ) );
+	if ( $new ) {
+		$rows[] = array( 'title' => __( 'New in', 'gulnum-luxe' ), 'url' => $shop, 'products' => $new );
+	}
+	foreach ( gl_shop_categories( 2 ) as $c ) {
+		$t = get_term_by( 'name', $c['name'], 'product_cat' );
+		if ( ! $t ) {
+			continue;
+		}
+		$ps = wc_get_products( array( 'limit' => 10, 'status' => 'publish', 'category' => array( $t->slug ), 'visibility' => 'catalog' ) );
+		if ( count( $ps ) >= 3 ) {
+			$rows[] = array( 'title' => $c['name'], 'url' => $c['url'], 'products' => $ps );
+		}
+	}
+	$best = wc_get_products( array( 'limit' => 10, 'status' => 'publish', 'orderby' => 'popularity', 'visibility' => 'catalog' ) );
+	if ( count( $best ) >= 4 ) {
+		$rows[] = array( 'title' => __( 'Bestsellers', 'gulnum-luxe' ), 'url' => add_query_arg( 'orderby', 'popularity', $shop ), 'products' => $best );
+	}
+	return $rows;
+}
+
+function gl_is_new( $product ) {
+	$d = $product->get_date_created();
+	return $d && ( time() - $d->getTimestamp() ) < 45 * DAY_IN_SECONDS;
 }
 
 function gl_product_card( $product ) {
 	if ( ! $product ) {
 		return;
 	}
-	$url  = $product->get_permalink();
-	$img  = $product->get_image_id() ? wp_get_attachment_image( $product->get_image_id(), 'woocommerce_thumbnail', false, array( 'class' => 'gl-main-img', 'loading' => 'lazy' ) ) : wc_placeholder_img( 'woocommerce_thumbnail' );
-	$ids  = $product->get_gallery_image_ids();
-	$alt  = ! empty( $ids[0] ) ? wp_get_attachment_image( $ids[0], 'woocommerce_thumbnail', false, array( 'class' => 'gl-alt-img', 'alt' => '', 'aria-hidden' => 'true', 'loading' => 'lazy' ) ) : '';
-	$cats = wc_get_product_category_list( $product->get_id(), ', ' );
+	$url = $product->get_permalink();
+	$img = $product->get_image_id() ? wp_get_attachment_image( $product->get_image_id(), 'woocommerce_thumbnail', false, array( 'class' => 'gl-main-img', 'loading' => 'lazy' ) ) : wc_placeholder_img( 'woocommerce_thumbnail' );
+	$ids = $product->get_gallery_image_ids();
+	$alt = ! empty( $ids[0] ) ? wp_get_attachment_image( $ids[0], 'woocommerce_thumbnail', false, array( 'class' => 'gl-alt-img', 'alt' => '', 'aria-hidden' => 'true', 'loading' => 'lazy' ) ) : '';
+	$simple = $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock();
 	?>
 	<article class="gl-card">
-		<a class="gl-card-media" href="<?php echo esc_url( $url ); ?>" tabindex="-1" aria-hidden="true">
-			<?php echo $img . $alt; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core image markup ?>
-			<?php if ( $product->is_on_sale() ) : ?><span class="onsale"><?php esc_html_e( 'Sale', 'gulnum-luxe' ); ?></span><?php endif; ?>
-			<?php if ( ! $product->is_in_stock() ) : ?><span class="gl-soldout"><?php esc_html_e( 'Sold out', 'gulnum-luxe' ); ?></span><?php endif; ?>
-		</a>
+		<div class="gl-card-media">
+			<a href="<?php echo esc_url( $url ); ?>" tabindex="-1" aria-hidden="true"><?php echo $img . $alt; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core image markup ?></a>
+			<?php if ( ! $product->is_in_stock() ) : ?>
+				<span class="gl-badge gl-badge-out"><?php esc_html_e( 'Sold out', 'gulnum-luxe' ); ?></span>
+			<?php elseif ( $product->is_on_sale() ) : ?>
+				<span class="gl-badge gl-badge-sale"><?php esc_html_e( 'Sale', 'gulnum-luxe' ); ?></span>
+			<?php elseif ( gl_is_new( $product ) ) : ?>
+				<span class="gl-badge"><?php esc_html_e( 'New in', 'gulnum-luxe' ); ?></span>
+			<?php endif; ?>
+			<?php if ( $simple ) : ?>
+				<a class="gl-quick add_to_cart_button ajax_add_to_cart" href="<?php echo esc_url( $product->add_to_cart_url() ); ?>" data-product_id="<?php echo (int) $product->get_id(); ?>" data-quantity="1" rel="nofollow" aria-label="<?php echo esc_attr( sprintf( __( 'Add %s to bag', 'gulnum-luxe' ), $product->get_name() ) ); ?>"><?php esc_html_e( 'Add to bag', 'gulnum-luxe' ); ?></a>
+			<?php elseif ( $product->is_in_stock() ) : ?>
+				<a class="gl-quick" href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Choose size', 'gulnum-luxe' ); ?></a>
+			<?php endif; ?>
+		</div>
 		<div class="gl-card-body">
 			<h3 class="gl-card-title"><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $product->get_name() ); ?></a></h3>
-			<?php if ( $cats ) : ?><p class="gl-card-cat"><?php echo wp_kses_post( wp_strip_all_tags( $cats ) ); ?></p><?php endif; ?>
 			<p class="gl-card-price"><?php echo wp_kses_post( $product->get_price_html() ); ?></p>
 		</div>
 	</article>

@@ -8,55 +8,68 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-$pages = array(
-	'shipping-policy'  => __( 'Shipping', 'gulnum-luxe' ),
+$help = array(
+	'contact-us'       => __( 'Contact us', 'gulnum-luxe' ),
+	'shipping-policy'  => __( 'Delivery', 'gulnum-luxe' ),
 	'returns-exchange' => __( 'Returns & exchange', 'gulnum-luxe' ),
-	'privacy-policy'   => __( 'Privacy', 'gulnum-luxe' ),
 	'faqs'             => __( 'FAQs', 'gulnum-luxe' ),
-	'contact-us'       => __( 'Contact', 'gulnum-luxe' ),
+	'privacy-policy'   => __( 'Privacy policy', 'gulnum-luxe' ),
 );
+$company = array(
+	'about-us' => __( 'About Gulnum', 'gulnum-luxe' ),
+);
+$link = function ( $slug, $label ) {
+	$p = get_page_by_path( $slug );
+	if ( $p && 'publish' === $p->post_status ) {
+		echo '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( $label ) . '</a></li>';
+	}
+};
+$account_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : wp_login_url();
 ?>
 <footer class="gl-footer">
-	<div class="gl-footer-pattern" aria-hidden="true"></div>
-	<div class="gl-wrap gl-footer-grid">
-		<div class="gl-footer-brand">
-			<?php gl_logo( 'light' ); ?>
-			<p><?php esc_html_e( 'Pakistani frocks, cordsets and everyday pret. Delivered with cash on delivery across Pakistan.', 'gulnum-luxe' ); ?></p>
-			<p class="gl-urdu gl-footer-urdu" lang="ur" dir="rtl">گلنم</p>
-		</div>
-		<div>
-			<h2 class="gl-footer-h"><?php esc_html_e( 'Shop', 'gulnum-luxe' ); ?></h2>
-			<?php gl_nav( 'footer' ); ?>
-		</div>
-		<div>
-			<h2 class="gl-footer-h"><?php esc_html_e( 'Help', 'gulnum-luxe' ); ?></h2>
-			<ul class="gl-menu">
-				<?php
-				foreach ( $pages as $slug => $label ) {
-					$p = get_page_by_path( $slug );
-					if ( $p && 'publish' === $p->post_status ) {
-						echo '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( $label ) . '</a></li>';
-					}
-				}
-				?>
-				<li><a href="<?php echo esc_url( gl_wa_url( __( 'Hi Gulnum, I need help with sizing.', 'gulnum-luxe' ) ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Size help on WhatsApp', 'gulnum-luxe' ); ?></a></li>
-			</ul>
-		</div>
-		<div class="gl-footer-contact">
-			<h2 class="gl-footer-h"><?php esc_html_e( 'Talk to us', 'gulnum-luxe' ); ?></h2>
-			<a class="gl-footer-phone" href="tel:+<?php echo esc_attr( gl( 'whatsapp' ) ); ?>"><?php echo esc_html( gl( 'phone' ) ); ?></a>
-			<p><?php echo esc_html( gl( 'hours' ) ); ?></p>
-			<p><a href="mailto:<?php echo esc_attr( gl( 'email' ) ); ?>"><?php echo esc_html( gl( 'email' ) ); ?></a></p>
-			<div class="gl-social">
-				<?php if ( gl( 'instagram' ) ) : ?><a href="<?php echo esc_url( gl( 'instagram' ) ); ?>" target="_blank" rel="noopener" aria-label="Instagram"><?php echo gl_icon( 'insta', 20 ); // phpcs:ignore ?></a><?php endif; ?>
-				<?php if ( gl( 'facebook' ) ) : ?><a href="<?php echo esc_url( gl( 'facebook' ) ); ?>" target="_blank" rel="noopener" aria-label="Facebook"><?php echo gl_icon( 'fb', 20 ); // phpcs:ignore ?></a><?php endif; ?>
-				<a href="<?php echo esc_url( gl_wa_url() ); ?>" target="_blank" rel="noopener" aria-label="WhatsApp"><?php echo gl_icon( 'wa', 20 ); // phpcs:ignore ?></a>
+	<div class="gl-wrap">
+		<div class="gl-footer-top">
+			<?php gl_logo(); ?>
+			<div class="gl-footer-contact">
+				<a href="tel:+<?php echo esc_attr( gl( 'whatsapp' ) ); ?>"><?php echo gl_icon( 'phone', 16 ); // phpcs:ignore ?><?php echo esc_html( gl( 'phone' ) ); ?></a>
+				<span><?php echo esc_html( gl( 'hours' ) ); ?></span>
+				<a href="mailto:<?php echo esc_attr( gl( 'email' ) ); ?>"><?php echo esc_html( gl( 'email' ) ); ?></a>
 			</div>
 		</div>
-	</div>
-	<div class="gl-wrap gl-footer-base">
-		<p>© <?php echo esc_html( gmdate( 'Y' ) ); ?> Gulnum. <?php esc_html_e( 'All rights reserved.', 'gulnum-luxe' ); ?></p>
-		<p><?php esc_html_e( 'Cash on delivery · Bank transfer', 'gulnum-luxe' ); ?></p>
+		<div class="gl-footer-grid">
+			<div>
+				<h2 class="gl-footer-h"><?php esc_html_e( 'Company', 'gulnum-luxe' ); ?></h2>
+				<ul class="gl-menu">
+					<?php foreach ( $company as $s => $l ) { $link( $s, $l ); } ?>
+					<li><a href="<?php echo esc_url( function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' ) ); ?>"><?php esc_html_e( 'Shop all', 'gulnum-luxe' ); ?></a></li>
+				</ul>
+			</div>
+			<div>
+				<h2 class="gl-footer-h"><?php esc_html_e( 'Customer support', 'gulnum-luxe' ); ?></h2>
+				<ul class="gl-menu">
+					<?php foreach ( $help as $s => $l ) { $link( $s, $l ); } ?>
+					<li><a href="<?php echo esc_url( $account_url ); ?>"><?php esc_html_e( 'Track my order', 'gulnum-luxe' ); ?></a></li>
+				</ul>
+			</div>
+			<div>
+				<h2 class="gl-footer-h"><?php esc_html_e( 'Connect', 'gulnum-luxe' ); ?></h2>
+				<ul class="gl-menu">
+					<?php if ( gl( 'instagram' ) ) : ?><li><a href="<?php echo esc_url( gl( 'instagram' ) ); ?>" target="_blank" rel="noopener">Instagram</a></li><?php endif; ?>
+					<?php if ( gl( 'facebook' ) ) : ?><li><a href="<?php echo esc_url( gl( 'facebook' ) ); ?>" target="_blank" rel="noopener">Facebook</a></li><?php endif; ?>
+					<li><a href="<?php echo esc_url( gl_wa_url() ); ?>" target="_blank" rel="noopener">WhatsApp</a></li>
+				</ul>
+			</div>
+			<div class="gl-footer-pay">
+				<h2 class="gl-footer-h"><?php esc_html_e( 'We accept', 'gulnum-luxe' ); ?></h2>
+				<ul class="gl-paylist">
+					<li><?php esc_html_e( 'Cash on delivery', 'gulnum-luxe' ); ?></li>
+					<li><?php esc_html_e( 'Bank transfer', 'gulnum-luxe' ); ?></li>
+				</ul>
+			</div>
+		</div>
+		<div class="gl-footer-base">
+			<p>© <?php echo esc_html( gmdate( 'Y' ) ); ?> Gulnum. <?php esc_html_e( 'All rights reserved.', 'gulnum-luxe' ); ?></p>
+		</div>
 	</div>
 </footer>
 

@@ -19,9 +19,9 @@ function gl_defaults() {
 		'facebook'       => 'https://www.facebook.com/people/Gulnum/61592781964746/',
 		'free_ship'      => 30000,
 		'ship_fee'       => 250,
-		'hero_title'     => 'Pret you will reach for every day.',
+		'hero_title'     => 'The new season edit',
 		'hero_text'      => 'Frocks and cordsets in prints and colours you will wear for years. Cash on delivery anywhere in Pakistan.',
-		'story_title'    => 'Chosen print by print, checked piece by piece.',
+		'story_title'    => 'Printed frocks and cordsets for every day',
 		'story_text'     => 'Every print is picked by our studio, and every piece is checked by hand before it is packed and sent to you. If the size is not right, we exchange it.',
 	);
 }

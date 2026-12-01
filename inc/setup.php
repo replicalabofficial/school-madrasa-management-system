@@ -33,14 +33,14 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		wp_enqueue_style( 'gl-fonts', 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap', array(), null );
+		wp_enqueue_style( 'gl-fonts', 'https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap', array(), null );
 		wp_enqueue_style( 'gl-site', GL_URI . '/assets/css/site.css', array(), GL_VERSION );
 		wp_enqueue_script( 'gl-site', GL_URI . '/assets/js/site.js', array(), GL_VERSION, true );
 		wp_localize_script(
 			'gl-site',
 			'GL',
 			array(
-				'reduceMotion' => false,
+				'added' => __( 'Added to bag', 'gulnum-luxe' ),
 			)
 		);
 	}
