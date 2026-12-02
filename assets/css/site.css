@@ -557,3 +557,49 @@ html body .gl-services-in > div:hover svg{transform: translateY(-4px);}
 html body .gl-services h3{margin: 0; font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;}
 html body .gl-services p{margin: 0; font-size: 13px; color: var(--muted);}
 @media (prefers-reduced-motion: reduce){html body .gl-duo-item img, html body .gl-look-item img{transition: none;}}
+html body .gl-about .gl-about-hero{height: clamp(380px, 62vw, 720px);}
+html body .gl-about .gl-about-hero img{object-position: 50% 30%;}
+html body .gl-about .gl-about-hero::after{background: linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.5));}
+html body .gl-about-hero-copy{align-content: center; gap: 14px; padding: 0 20px;}
+html body .gl-about-hero-sub{margin: 0; font-size: clamp(15px, 1.4vw, 18px); max-width: 40ch; opacity: .92; animation: glRise 1.1s var(--ease) .6s both;}
+html body .gl-about-intro-in{display: grid; gap: 30px;}
+@media (min-width: 900px){html body .gl-about-intro-in{grid-template-columns: 1.1fr 1fr; gap: 90px; align-items: start;}}
+html body .gl-about-lead{margin: 0; font-size: clamp(24px, 2.8vw, 38px); line-height: 1.3; font-weight: 400; color: var(--black); letter-spacing: -.005em;}
+html body .gl-about-text{margin: 0; max-width: 56ch;}
+html body .gl-about-text p{color: #444; font-size: 16px; line-height: 1.8; margin: 0 0 18px;}
+html body .gl-about-mosaic{display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 2px; height: clamp(220px, 38vw, 520px);}
+html body .gl-about-mosaic img{width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%;}
+@media (max-width: 599px){html body .gl-about-mosaic{grid-template-columns: 1fr 1fr; height: auto;}
+html body .gl-about-mosaic img{aspect-ratio: 3 / 4;}
+html body .gl-about-mosaic img:nth-child(2){display: none;}}
+html body .gl-process-head{display: grid; gap: 12px; margin-bottom: 40px;}
+@media (min-width: 900px){html body .gl-process-head{grid-template-columns: 1fr 1fr; align-items: end; gap: 80px;}}
+html body .gl-process-head .gl-story-h{margin: 0; max-width: 18ch;}
+html body .gl-process-head p{margin: 0; color: var(--muted); max-width: 44ch;}
+html body .gl-process-list{list-style: none; margin: 0; padding: 0; display: grid; gap: 30px 20px; grid-template-columns: 1fr;}
+@media (min-width: 600px){html body .gl-process-list{grid-template-columns: repeat(2, 1fr);}}
+@media (min-width: 1000px){html body .gl-process-list{grid-template-columns: repeat(4, 1fr);}}
+html body .gl-step{position: relative; display: grid; gap: 8px; align-content: start;}
+html body .gl-step-img{display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--soft); margin-bottom: 10px;}
+html body .gl-step-img img{width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform 1.1s var(--ease);}
+html body .gl-step:hover .gl-step-img img{transform: scale(1.05);}
+html body .gl-step-n{font-size: 13px; font-weight: 500; color: var(--rose); letter-spacing: .1em; padding-top: 12px; border-top: 1px solid var(--black);}
+html body .gl-step h3{margin: 0; font-size: 15px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;}
+html body .gl-step p{margin: 0; color: var(--muted); font-size: 14px;}
+html body .gl-values{background: var(--rose-mist);}
+html body .gl-values-in{display: grid; gap: 40px; align-items: center;}
+@media (min-width: 900px){html body .gl-values-in{grid-template-columns: 1fr 1.1fr; gap: 90px;}}
+html body .gl-values-media{aspect-ratio: 4 / 5; overflow: hidden; max-height: 640px;}
+html body .gl-values-media img{width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%;}
+html body .gl-values-list{margin: 26px 0 0; display: grid; border-top: 1px solid rgba(0,0,0,.14);}
+html body .gl-values-list > div{padding: 20px 0; border-bottom: 1px solid rgba(0,0,0,.14);}
+html body .gl-values-list dt{font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px;}
+html body .gl-values-list dd{margin: 0; color: #444; max-width: 50ch;}
+html body .gl-about-cta-band{position: relative; height: clamp(340px, 42vw, 540px); overflow: hidden; color: #fff;}
+html body .gl-about-cta-band img{width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;}
+html body .gl-about-cta-band::after{content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.38);}
+html body .gl-about-cta-copy{position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 24px; text-align: center; padding: 0 20px;}
+html body .gl-about-cta-btns{display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;}
+html body .gl-btn-outline-light{background: transparent; color: #fff; border-color: #fff;}
+html body .gl-btn-outline-light:hover{color: #fff; border-color: var(--rose);}
+@media (prefers-reduced-motion: reduce){html body .gl-about-hero-sub{animation: none;}}
