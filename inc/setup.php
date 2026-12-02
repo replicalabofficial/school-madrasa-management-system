@@ -41,6 +41,9 @@ add_action(
 			'GL',
 			array(
 				'added' => __( 'Added to bag', 'gulnum-luxe' ),
+				'cart'  => function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/cart/' ),
+				'view'  => __( 'View bag', 'gulnum-luxe' ),
+				'top'   => __( 'Back to top', 'gulnum-luxe' ),
 			)
 		);
 	}

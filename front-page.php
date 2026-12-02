@@ -24,7 +24,7 @@ $reviews  = gl_get_reviews( 8 );
 			</a>
 		<?php endforeach; ?>
 		<div class="gl-banner-copy">
-			<h1 class="gl-banner-title"><?php echo esc_html( gl( 'hero_title' ) ); ?></h1>
+			<h1 class="gl-banner-title gl-split"><?php echo gl_split_words( gl( 'hero_title' ) ); // phpcs:ignore -- escaped inside ?></h1>
 			<a class="gl-btn gl-btn-light" href="<?php echo esc_url( $shop_url ); ?>"><?php esc_html_e( 'Shop now', 'gulnum-luxe' ); ?></a>
 		</div>
 		<?php if ( count( $hero ) > 1 ) : ?>
@@ -35,6 +35,25 @@ $reviews  = gl_get_reviews( 8 );
 			</div>
 		<?php endif; ?>
 	</section>
+
+	<?php
+	$gl_tick = array(
+		sprintf( __( 'Free delivery over %s', 'gulnum-luxe' ), gl_money( gl( 'free_ship' ) ) ),
+		__( 'Cash on delivery across Pakistan', 'gulnum-luxe' ),
+		__( '7-day easy exchange', 'gulnum-luxe' ),
+		__( 'Order on WhatsApp', 'gulnum-luxe' ) . ' ' . gl( 'phone' ),
+		__( 'New styles every season', 'gulnum-luxe' ),
+	);
+	?>
+	<div class="gl-ticker" aria-label="<?php esc_attr_e( 'Store benefits', 'gulnum-luxe' ); ?>">
+		<div class="gl-ticker-track">
+			<?php for ( $k = 0; $k < 2; $k++ ) : ?>
+				<ul class="gl-ticker-list" <?php echo $k ? 'aria-hidden="true"' : ''; ?>>
+					<?php foreach ( $gl_tick as $t ) : ?><li><?php echo esc_html( $t ); ?></li><?php endforeach; ?>
+				</ul>
+			<?php endfor; ?>
+		</div>
+	</div>
 
 	<section class="gl-section gl-cats" aria-labelledby="gl-cats-title">
 		<div class="gl-wrap">

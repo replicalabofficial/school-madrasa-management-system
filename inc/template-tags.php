@@ -251,3 +251,14 @@ function gl_account_url() {
 	}
 	return wp_login_url();
 }
+
+/**
+ * Wrap each word in spans so the hero headline can rise in word by word.
+ */
+function gl_split_words( $text ) {
+	$out = array();
+	foreach ( preg_split( '/\s+/', trim( (string) $text ) ) as $i => $w ) {
+		$out[] = '<span class="gl-w"><span style="--i:' . (int) $i . '">' . esc_html( $w ) . '</span></span>';
+	}
+	return implode( ' ', $out );
+}

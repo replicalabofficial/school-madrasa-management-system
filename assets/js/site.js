@@ -118,4 +118,79 @@
 			if (btn && btn[0]) { btn[0].textContent = btn[0].textContent.replace(/.*/, (window.GL && GL.added) || 'Added'); }
 		});
 	}
+
+	/* Page entrance: hero copy rises in once fonts/images are ready */
+	var root = document.documentElement;
+	root.classList.add('gl-js');
+	requestAnimationFrame(function () { setTimeout(function () { root.classList.add('gl-loaded'); }, 80); });
+
+	/* Banner progress: restart the active dot's fill on each slide */
+	if (banner) {
+		var bar = function () { $$('.gl-banner-dots button', banner).forEach(function (d) { d.classList.remove('run'); if (d.getAttribute('aria-pressed') === 'true' && !reduce) { void d.offsetWidth; d.classList.add('run'); } }); };
+		new MutationObserver(bar).observe(banner, { subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
+		bar();
+	}
+
+	if (!reduce && 'IntersectionObserver' in window) {
+		/* Image curtain reveal */
+		var cio = new IntersectionObserver(function (entries) {
+			entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); cio.unobserve(en.target); } });
+		}, { threshold: 0.12 });
+		$$('.gl-tile-img, .gl-feature-in, .gl-about-hero, .gl-page-hero').forEach(function (el, i) { el.classList.add('gl-curtain'); el.style.setProperty('--cd', (i % 4) * 0.1 + 's'); cio.observe(el); });
+		/* Shop grid, contact cards, policy blocks */
+		$$('.woocommerce ul.products li.product, .gl-contact-card, .gl-promise-in > *, .gl-faq, .gl-row-head .gl-title, .gl-cats .gl-title').forEach(function (el, i) {
+			if (el.classList.contains('gl-reveal')) return;
+			el.classList.add('gl-reveal'); el.style.setProperty('--d', (i % 4) * 0.08 + 's'); io.observe(el);
+		});
+		setTimeout(function () { $$('.gl-curtain:not(.in)').forEach(function (el) { el.classList.add('in'); }); }, 4000);
+
+		/* Gentle parallax on the feature banner */
+		var feat = $('.gl-feature-in img');
+		if (feat && window.matchMedia('(min-width: 760px)').matches) {
+			var ticking = false;
+			var par = function () {
+				var r = feat.parentNode.getBoundingClientRect(), vh = window.innerHeight;
+				if (r.bottom > 0 && r.top < vh) { var p = (r.top + r.height / 2 - vh / 2) / vh; feat.style.setProperty('--py', (p * -60).toFixed(1) + 'px'); }
+				ticking = false;
+			};
+			window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(par); } }, { passive: true });
+			par();
+		}
+	}
+
+	/* Back to top with scroll progress ring */
+	var tb = document.createElement('button');
+	tb.type = 'button'; tb.className = 'gl-top'; tb.setAttribute('aria-label', (window.GL && GL.top) || 'Back to top');
+	tb.innerHTML = '<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" class="gl-top-track"/><circle cx="22" cy="22" r="20" class="gl-top-ring"/><path d="M16 25l6-6 6 6"/></svg>';
+	document.body.appendChild(tb);
+	var ring = $('.gl-top-ring', tb), C = 2 * Math.PI * 20;
+	ring.style.strokeDasharray = C;
+	var prog = function () {
+		var h = document.documentElement.scrollHeight - window.innerHeight, p = h > 0 ? window.scrollY / h : 0;
+		ring.style.strokeDashoffset = C * (1 - p);
+		tb.classList.toggle('on', window.scrollY > 600);
+	};
+	window.addEventListener('scroll', prog, { passive: true }); prog();
+	tb.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+
+	/* Added-to-bag toast */
+	var toast = null, tt = null;
+	var showToast = function (name) {
+		if (!toast) {
+			toast = document.createElement('div'); toast.className = 'gl-toast'; toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
+			document.body.appendChild(toast);
+		}
+		toast.innerHTML = '<span class="gl-toast-tick" aria-hidden="true"></span><span class="gl-toast-txt"></span><a class="gl-toast-link"></a>';
+		$('.gl-toast-txt', toast).textContent = ((window.GL && GL.added) || 'Added to bag') + (name ? ': ' + name : '');
+		var a = $('.gl-toast-link', toast); a.href = (window.GL && GL.cart) || '/cart/'; a.textContent = (window.GL && GL.view) || 'View bag';
+		toast.classList.remove('on'); void toast.offsetWidth; toast.classList.add('on');
+		clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 4200);
+	};
+	if (window.jQuery) {
+		window.jQuery(document.body).on('added_to_cart', function (e, frags, hash, btn) {
+			var card = btn && btn[0] && btn[0].closest('.gl-card, li.product');
+			var t = card && card.querySelector('.gl-card-title, .woocommerce-loop-product__title');
+			showToast(t ? t.textContent.trim() : '');
+		});
+	}
 })();
