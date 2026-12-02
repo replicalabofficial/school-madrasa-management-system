@@ -74,7 +74,6 @@ $account_url = gl_account_url();
 	</div>
 </footer>
 
-<a class="gl-wa-float" href="<?php echo esc_url( gl_wa_url() ); ?>" target="_blank" rel="noopener" aria-label="<?php esc_attr_e( 'Chat on WhatsApp', 'gulnum-luxe' ); ?>"><?php echo gl_icon( 'wa', 26 ); // phpcs:ignore ?></a>
 <?php wp_footer(); ?>
 </body>
 </html>
