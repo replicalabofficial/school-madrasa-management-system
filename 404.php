@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 get_header();
-$shop = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
+$shop = gl_shop_url();
 ?>
 <main id="main" class="gl-main">
 	<div class="gl-wrap gl-page gl-404">

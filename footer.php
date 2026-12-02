@@ -24,7 +24,7 @@ $link = function ( $slug, $label ) {
 		echo '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( $label ) . '</a></li>';
 	}
 };
-$account_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : wp_login_url();
+$account_url = gl_account_url();
 ?>
 <footer class="gl-footer">
 	<div class="gl-wrap">
@@ -41,7 +41,7 @@ $account_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalin
 				<h2 class="gl-footer-h"><?php esc_html_e( 'Company', 'gulnum-luxe' ); ?></h2>
 				<ul class="gl-menu">
 					<?php foreach ( $company as $s => $l ) { $link( $s, $l ); } ?>
-					<li><a href="<?php echo esc_url( function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' ) ); ?>"><?php esc_html_e( 'Shop all', 'gulnum-luxe' ); ?></a></li>
+					<li><a href="<?php echo esc_url( gl_shop_url() ); ?>"><?php esc_html_e( 'Shop all', 'gulnum-luxe' ); ?></a></li>
 				</ul>
 			</div>
 			<div>

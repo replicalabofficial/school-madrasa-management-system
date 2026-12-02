@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 $cart_url    = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/' );
-$account_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : wp_login_url();
+$account_url = gl_account_url();
 $count       = function_exists( 'gl_cart_count' ) ? gl_cart_count() : 0;
 $total       = function_exists( 'gl_cart_total' ) ? gl_cart_total() : '';
 $menu        = gl_menu_items();

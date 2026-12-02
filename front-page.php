@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 get_header();
 $hero     = gl_hero_images();
-$shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
+$shop_url = gl_shop_url();
 $tiles    = gl_category_tiles();
 $rows     = function_exists( 'gl_home_rows' ) ? gl_home_rows() : array();
 $reviews  = gl_get_reviews( 8 );

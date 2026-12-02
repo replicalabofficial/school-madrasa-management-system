@@ -38,6 +38,7 @@ function gl_icon( $name, $size = 20 ) {
 		'insta'  => '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8"/>',
 		'fb'     => '<path d="M14.5 8.5h2.5V5h-2.5a4 4 0 0 0-4 4v2H8v3.5h2.5V21H14v-6.5h2.6l.4-3.5h-3V9.3c0-.5.3-.8.5-.8z"/>',
 		'arrow'  => '<path d="M5 12h14M13 6l6 6-6 6"/>',
+		'mail'   => '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/>',
 	);
 	if ( ! isset( $paths[ $name ] ) ) {
 		return '';
@@ -46,10 +47,7 @@ function gl_icon( $name, $size = 20 ) {
 }
 
 function gl_menu_fallback() {
-	$items = array( array( __( 'Home', 'gulnum-luxe' ), home_url( '/' ) ) );
-	if ( function_exists( 'wc_get_page_permalink' ) ) {
-		$items[] = array( __( 'Shop all', 'gulnum-luxe' ), wc_get_page_permalink( 'shop' ) );
-	}
+	$items = array( array( __( 'Home', 'gulnum-luxe' ), home_url( '/' ) ), array( __( 'Shop all', 'gulnum-luxe' ), gl_shop_url() ) );
 	foreach ( gl_shop_categories( 3 ) as $t ) {
 		$items[] = array( $t['name'], $t['url'] );
 	}
@@ -143,36 +141,37 @@ function gl_stars( $n ) {
  * New in · Frocks · Cordsets · Shop all · About from the store.
  */
 function gl_menu_items() {
-	$items = array();
-	if ( has_nav_menu( 'primary' ) ) {
-		$locs = get_nav_menu_locations();
-		$tree = wp_get_nav_menu_items( $locs['primary'] );
-		$by   = array();
-		foreach ( (array) $tree as $m ) {
-			$by[ (int) $m->menu_item_parent ][] = $m;
-		}
-		foreach ( $by[0] ?? array() as $m ) {
-			$children = array();
-			foreach ( $by[ (int) $m->ID ] ?? array() as $c ) {
-				$children[] = array( 'label' => $c->title, 'url' => $c->url );
-			}
-			$items[] = array( 'label' => $m->title, 'url' => $m->url, 'children' => $children );
-		}
-		return $items;
-	}
-	$shop     = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
+	$shop     = gl_shop_url();
 	$children = array( array( 'label' => __( 'Shop all', 'gulnum-luxe' ), 'url' => $shop ) );
 	foreach ( gl_category_tiles() as $t ) {
 		$children[] = array( 'label' => $t['name'], 'url' => $t['url'] );
 	}
-	$items[] = array( 'label' => __( 'New in', 'gulnum-luxe' ), 'url' => $shop, 'children' => $children );
-	$items[] = array( 'label' => __( 'Frocks', 'gulnum-luxe' ), 'url' => gl_find_url( 'frock' ), 'children' => array() );
-	$items[] = array( 'label' => __( 'Cordsets', 'gulnum-luxe' ), 'url' => gl_find_url( 'cordset' ), 'children' => array() );
-	$about   = get_page_by_path( 'about-us' );
-	if ( $about ) {
-		$items[] = array( 'label' => __( 'About', 'gulnum-luxe' ), 'url' => get_permalink( $about ), 'children' => array() );
+	$items = array(
+		array( 'label' => __( 'New in', 'gulnum-luxe' ), 'url' => $shop, 'children' => $children ),
+		array( 'label' => __( 'Frocks', 'gulnum-luxe' ), 'url' => gl_find_url( 'frock' ), 'children' => array() ),
+		array( 'label' => __( 'Cordsets', 'gulnum-luxe' ), 'url' => gl_find_url( 'cordset' ), 'children' => array() ),
+	);
+	$labels = array( 'home', 'new in', 'frocks', 'frock', 'cordsets', 'cordset', 'shop', 'shop all' );
+	$extra  = array();
+	if ( has_nav_menu( 'primary' ) ) {
+		// Anything added in Appearance → Menus → Main menu shows after the store links.
+		$locs = get_nav_menu_locations();
+		foreach ( (array) wp_get_nav_menu_items( $locs['primary'] ) as $m ) {
+			if ( (int) $m->menu_item_parent || in_array( strtolower( trim( $m->title ) ), $labels, true ) ) {
+				continue;
+			}
+			$extra[] = array( 'label' => $m->title, 'url' => $m->url, 'children' => array() );
+		}
 	}
-	return $items;
+	if ( ! $extra ) {
+		foreach ( array( 'about-us' => __( 'About', 'gulnum-luxe' ), 'contact-us' => __( 'Contact', 'gulnum-luxe' ) ) as $slug => $label ) {
+			$p = get_page_by_path( $slug );
+			if ( $p && 'publish' === $p->post_status ) {
+				$extra[] = array( 'label' => $label, 'url' => get_permalink( $p ), 'children' => array() );
+			}
+		}
+	}
+	return array_merge( $items, $extra );
 }
 
 /**
@@ -217,9 +216,38 @@ function gl_category_tiles() {
 		if ( in_array( $slug, $seen, true ) || in_array( sanitize_title( $f[0] ), $seen, true ) ) {
 			continue;
 		}
-		$url = 'new-arrival' === $slug && function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : gl_find_url( $slug );
+		$url = 'new-arrival' === $slug ? gl_shop_url() : gl_find_url( $slug );
 		$out[] = array( 'name' => $f[0], 'url' => $url, 'img' => GL_IMG . $f[1] );
 	}
 	$cache = $out;
 	return $out;
+}
+
+/**
+ * Shop page link that works even when WooCommerce → Settings → Products → Shop page is not set.
+ */
+function gl_shop_url() {
+	if ( function_exists( 'wc_get_page_id' ) && wc_get_page_id( 'shop' ) > 0 && get_post_status( wc_get_page_id( 'shop' ) ) === 'publish' ) {
+		return get_permalink( wc_get_page_id( 'shop' ) );
+	}
+	if ( post_type_exists( 'product' ) ) {
+		return add_query_arg( 'post_type', 'product', home_url( '/' ) );
+	}
+	return home_url( '/' );
+}
+
+/**
+ * My Account link that works even when WooCommerce → Settings → Advanced → My account page is not set.
+ */
+function gl_account_url() {
+	if ( function_exists( 'wc_get_page_id' ) && wc_get_page_id( 'myaccount' ) > 0 && get_post_status( wc_get_page_id( 'myaccount' ) ) === 'publish' ) {
+		return get_permalink( wc_get_page_id( 'myaccount' ) );
+	}
+	foreach ( array( 'my-account', 'accounts', 'account' ) as $slug ) {
+		$p = get_page_by_path( $slug );
+		if ( $p && 'publish' === $p->post_status ) {
+			return get_permalink( $p );
+		}
+	}
+	return wp_login_url();
 }

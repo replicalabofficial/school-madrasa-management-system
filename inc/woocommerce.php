@@ -107,7 +107,7 @@ add_filter(
  * Product rows for the homepage: New in, then each style that has products, then Bestsellers.
  */
 function gl_home_rows() {
-	$shop = wc_get_page_permalink( 'shop' );
+	$shop = gl_shop_url();
 	$rows = array();
 	$new  = wc_get_products( array( 'limit' => 10, 'status' => 'publish', 'orderby' => 'date', 'order' => 'DESC', 'visibility' => 'catalog' ) );
 	if ( $new ) {
@@ -124,7 +124,9 @@ function gl_home_rows() {
 		}
 	}
 	$best = wc_get_products( array( 'limit' => 10, 'status' => 'publish', 'orderby' => 'popularity', 'visibility' => 'catalog' ) );
-	if ( count( $best ) >= 4 ) {
+	// Only worth a second row when the store has more products than the "New in" row shows.
+	$total = (int) ( wp_count_posts( 'product' )->publish ?? 0 );
+	if ( count( $best ) >= 4 && $total > 10 ) {
 		$rows[] = array( 'title' => __( 'Bestsellers', 'gulnum-luxe' ), 'url' => add_query_arg( 'orderby', 'popularity', $shop ), 'products' => $best );
 	}
 	return $rows;
