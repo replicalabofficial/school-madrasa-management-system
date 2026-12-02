@@ -27,7 +27,7 @@ $menu        = gl_menu_items();
 
 <div class="gl-promo">
 	<div class="gl-promo-track">
-		<p><?php echo esc_html( sprintf( __( 'Free delivery on orders above %s', 'gulnum-luxe' ), gl_money( gl( 'free_ship' ) ) ) ); ?></p>
+		<p><?php esc_html_e( 'The new season edit is here', 'gulnum-luxe' ); ?></p>
 		<p><?php esc_html_e( 'Cash on delivery all over Pakistan', 'gulnum-luxe' ); ?></p>
 		<p><?php esc_html_e( '30-day size exchange', 'gulnum-luxe' ); ?></p>
 	</div>

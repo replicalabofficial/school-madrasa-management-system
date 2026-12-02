@@ -38,7 +38,7 @@ $reviews  = gl_get_reviews( 8 );
 
 	<?php
 	$gl_tick = array(
-		sprintf( __( 'Free delivery over %s', 'gulnum-luxe' ), gl_money( gl( 'free_ship' ) ) ),
+		__( 'Delivery to your doorstep', 'gulnum-luxe' ),
 		__( 'Cash on delivery across Pakistan', 'gulnum-luxe' ),
 		__( '30-day size exchange', 'gulnum-luxe' ),
 		__( 'Order on WhatsApp', 'gulnum-luxe' ) . ' ' . gl( 'phone' ),
@@ -189,10 +189,10 @@ $reviews  = gl_get_reviews( 8 );
 
 	<section class="gl-services" aria-label="<?php esc_attr_e( 'Why shop with us', 'gulnum-luxe' ); ?>">
 		<div class="gl-wrap gl-services-in">
-			<div><?php echo gl_icon( 'truck', 30 ); // phpcs:ignore ?><h3><?php esc_html_e( 'Nationwide delivery', 'gulnum-luxe' ); ?></h3><p><?php echo esc_html( sprintf( __( 'Free above %s', 'gulnum-luxe' ), gl_money( gl( 'free_ship' ) ) ) ); ?></p></div>
+			<div><?php echo gl_icon( 'truck', 30 ); // phpcs:ignore ?><h3><?php esc_html_e( 'Nationwide delivery', 'gulnum-luxe' ); ?></h3><p><?php esc_html_e( 'To every city in Pakistan', 'gulnum-luxe' ); ?></p></div>
 			<div><?php echo gl_icon( 'cash', 30 ); // phpcs:ignore ?><h3><?php esc_html_e( 'Cash on delivery', 'gulnum-luxe' ); ?></h3><p><?php esc_html_e( 'Pay when your order arrives', 'gulnum-luxe' ); ?></p></div>
 			<div><?php echo gl_icon( 'swap', 30 ); // phpcs:ignore ?><h3><?php esc_html_e( 'Easy size exchange', 'gulnum-luxe' ); ?></h3><p><?php esc_html_e( 'Within 30 days of delivery', 'gulnum-luxe' ); ?></p></div>
-			<div><?php echo gl_icon( 'wa', 30 ); // phpcs:ignore ?><h3><?php esc_html_e( 'Help on WhatsApp', 'gulnum-luxe' ); ?></h3><p><?php echo esc_html( gl( 'hours' ) ); ?></p></div>
+			<div><?php echo gl_icon( 'wa', 30 ); // phpcs:ignore ?><h3><?php esc_html_e( 'Help on WhatsApp', 'gulnum-luxe' ); ?></h3><p><?php esc_html_e( 'Size and order help, quick replies', 'gulnum-luxe' ); ?></p></div>
 		</div>
 	</section>
 
@@ -204,7 +204,7 @@ $reviews  = gl_get_reviews( 8 );
 			</div>
 			<dl class="gl-visit-facts">
 				<div><dt><?php esc_html_e( 'Call', 'gulnum-luxe' ); ?></dt><dd><a href="tel:+<?php echo esc_attr( gl( 'whatsapp' ) ); ?>"><?php echo esc_html( gl( 'phone' ) ); ?></a></dd></div>
-				<div><dt><?php esc_html_e( 'Hours', 'gulnum-luxe' ); ?></dt><dd><?php echo esc_html( gl( 'hours' ) ); ?></dd></div>
+				<div><dt><?php esc_html_e( 'WhatsApp', 'gulnum-luxe' ); ?></dt><dd><a href="<?php echo esc_url( gl_wa_url() ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Message us', 'gulnum-luxe' ); ?></a></dd></div>
 				<div><dt><?php esc_html_e( 'Email', 'gulnum-luxe' ); ?></dt><dd><a href="mailto:<?php echo esc_attr( gl( 'email' ) ); ?>"><?php echo esc_html( gl( 'email' ) ); ?></a></dd></div>
 			</dl>
 			<a class="gl-btn" href="<?php echo esc_url( gl_wa_url( __( 'Hi Gulnum, can you help me choose a size?', 'gulnum-luxe' ) ) ); ?>" target="_blank" rel="noopener"><?php echo gl_icon( 'wa', 18 ); // phpcs:ignore ?><?php esc_html_e( 'Chat on WhatsApp', 'gulnum-luxe' ); ?></a>

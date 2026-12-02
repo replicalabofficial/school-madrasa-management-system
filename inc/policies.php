@@ -54,7 +54,7 @@ function gl_policies() {
 				array( 'Do you offer Cash on Delivery?', 'Yes. Cash on Delivery is available on all orders across Pakistan.' ),
 				array( 'How long does delivery take?', 'Delivery usually takes 2–3 working days in major cities and 3–5 working days in other areas of Pakistan.' ),
 				array( 'Can I exchange my order?', 'Yes. Unworn, unwashed items with all tags attached can be exchanged within 30 days of delivery. Please tell us within 3 days of delivery. Discounted items cannot be exchanged. See our Returns & Exchange policy for details.' ),
-				array( 'How can I contact you?', 'WhatsApp us at {phone} or email {email}. We reply {hours}.' ),
+				array( 'How can I contact you?', 'WhatsApp us at {phone} or email {email}. We usually reply within a few hours.' ),
 			),
 		),
 	);

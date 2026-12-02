@@ -68,7 +68,7 @@ add_action(
 	function () {
 		echo '<ul class="gl-pdp-promises">';
 		echo '<li>' . gl_icon( 'cash', 18 ) . esc_html__( 'Cash on delivery anywhere in Pakistan', 'gulnum-luxe' ) . '</li>';
-		echo '<li>' . gl_icon( 'truck', 18 ) . esc_html( sprintf( __( 'Free delivery above %s', 'gulnum-luxe' ), gl_money( gl( 'free_ship' ) ) ) ) . '</li>';
+		echo '<li>' . gl_icon( 'truck', 18 ) . esc_html__( 'Delivery to every city in Pakistan', 'gulnum-luxe' ) . '</li>';
 		echo '<li>' . gl_icon( 'swap', 18 ) . esc_html__( 'Size exchange within 30 days', 'gulnum-luxe' ) . '</li>';
 		echo '</ul>';
 		$name = get_the_title();

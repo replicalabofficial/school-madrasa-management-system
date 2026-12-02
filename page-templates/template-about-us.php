@@ -83,7 +83,7 @@ $contact = get_page_by_path( 'contact-us' );
 				<dl class="gl-values-list">
 					<div><dt><?php esc_html_e( 'Honest pictures', 'gulnum-luxe' ); ?></dt><dd><?php esc_html_e( 'What you see on the site is what arrives. If something looks different, tell us and we will make it right.', 'gulnum-luxe' ); ?></dd></div>
 					<div><dt><?php esc_html_e( 'Fair prices', 'gulnum-luxe' ); ?></dt><dd><?php esc_html_e( 'Good fabric and neat stitching at a price you can buy again and again.', 'gulnum-luxe' ); ?></dd></div>
-					<div><dt><?php esc_html_e( 'Real people to talk to', 'gulnum-luxe' ); ?></dt><dd><?php echo esc_html( sprintf( __( 'Call or WhatsApp us on %1$s, %2$s.', 'gulnum-luxe' ), gl( 'phone' ), gl( 'hours' ) ) ); ?></dd></div>
+					<div><dt><?php esc_html_e( 'Real people to talk to', 'gulnum-luxe' ); ?></dt><dd><?php echo esc_html( sprintf( __( 'Call or WhatsApp us on %s and a real person will help you.', 'gulnum-luxe' ), gl( 'phone' ) ) ); ?></dd></div>
 				</dl>
 			</div>
 		</div>
@@ -91,10 +91,10 @@ $contact = get_page_by_path( 'contact-us' );
 
 	<section class="gl-services" aria-label="<?php esc_attr_e( 'Why shop with us', 'gulnum-luxe' ); ?>">
 		<div class="gl-wrap gl-services-in">
-			<div><?php echo gl_icon( 'truck', 30 ); // phpcs:ignore ?><h3><?php esc_html_e( 'Nationwide delivery', 'gulnum-luxe' ); ?></h3><p><?php echo esc_html( sprintf( __( 'Free above %s', 'gulnum-luxe' ), gl_money( gl( 'free_ship' ) ) ) ); ?></p></div>
+			<div><?php echo gl_icon( 'truck', 30 ); // phpcs:ignore ?><h3><?php esc_html_e( 'Nationwide delivery', 'gulnum-luxe' ); ?></h3><p><?php esc_html_e( 'To every city in Pakistan', 'gulnum-luxe' ); ?></p></div>
 			<div><?php echo gl_icon( 'cash', 30 ); // phpcs:ignore ?><h3><?php esc_html_e( 'Cash on delivery', 'gulnum-luxe' ); ?></h3><p><?php esc_html_e( 'Pay when your order arrives', 'gulnum-luxe' ); ?></p></div>
 			<div><?php echo gl_icon( 'swap', 30 ); // phpcs:ignore ?><h3><?php esc_html_e( 'Easy size exchange', 'gulnum-luxe' ); ?></h3><p><?php esc_html_e( 'Within 30 days of delivery', 'gulnum-luxe' ); ?></p></div>
-			<div><?php echo gl_icon( 'wa', 30 ); // phpcs:ignore ?><h3><?php esc_html_e( 'Help on WhatsApp', 'gulnum-luxe' ); ?></h3><p><?php echo esc_html( gl( 'hours' ) ); ?></p></div>
+			<div><?php echo gl_icon( 'wa', 30 ); // phpcs:ignore ?><h3><?php esc_html_e( 'Help on WhatsApp', 'gulnum-luxe' ); ?></h3><p><?php esc_html_e( 'Size and order help, quick replies', 'gulnum-luxe' ); ?></p></div>
 		</div>
 	</section>
 
