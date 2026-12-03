@@ -11,8 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function gl_defaults() {
 	return array(
-		'phone'          => '0322 3841218',
-		'whatsapp'       => '923223841218',
+		'phone'          => '0303 3102207',
+		'whatsapp'       => '923033102207',
 		'email'          => 'complaint@gulnum.com',
 		'hours'          => 'Mon–Sat, 10 AM – 8 PM',
 		'instagram'      => 'https://www.instagram.com/gulnumwear/',
@@ -29,8 +29,8 @@ function gl_defaults() {
 function gl( $key ) {
 	$d = gl_defaults();
 	$v = get_theme_mod( 'gl_' . $key, isset( $d[ $key ] ) ? $d[ $key ] : '' );
-	// Old contact details saved before Dec 2026 fall back to the current ones.
-	$old = array( 'phone' => array( '0303 3102207', '03033102207' ), 'whatsapp' => array( '923033102207' ), 'email' => array( 'gulnum2025@gmail.com' ) );
+	// Gulnum's WhatsApp Business number is 0303 3102207; other numbers saved earlier fall back to it.
+	$old = array( 'phone' => array( '0322 3841218', '03223841218' ), 'whatsapp' => array( '923223841218' ), 'email' => array( 'gulnum2025@gmail.com' ) );
 	if ( isset( $old[ $key ] ) && in_array( trim( (string) $v ), $old[ $key ], true ) ) {
 		$v = $d[ $key ];
 	}
@@ -107,3 +107,15 @@ function gl_hero_images() {
 	}
 	return $out;
 }
+
+/**
+ * The Click to Chat plugin's floating WhatsApp button opens Gulnum's WhatsApp
+ * Business number, the same one used everywhere else on the site.
+ */
+function gl_ctc_number( $opts ) {
+	if ( is_array( $opts ) ) {
+		$opts['number'] = gl( 'whatsapp' );
+	}
+	return $opts;
+}
+add_filter( 'option_ht_ctc_chat_options', 'gl_ctc_number', 99 );
