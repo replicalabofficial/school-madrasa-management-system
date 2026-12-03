@@ -663,3 +663,18 @@ html body .gl-contact-faq .gl-faq{background: #fff;}
 @media (prefers-reduced-motion: reduce){html body .gl-contact-hero-copy .gl-banner-title, html body .gl-contact-hero-copy p{animation: none;}}
 html body .gl-contact-faq .gl-faq{padding: 0 22px; margin-bottom: 8px; border: 0;}
 html body .gl-contact-faq-in, html body .gl-contact .gl-drops-in{max-width: 1180px; margin-left: auto; margin-right: auto;}
+html body .gl-about-hero-copy .gl-banner-title.gl-split{animation: none;}
+html body .gl-scroll-cue{position: absolute; left: 50%; bottom: 26px; z-index: 3; width: 26px; height: 42px; margin-left: -13px; border: 1.5px solid rgba(255,255,255,.85); border-radius: 14px;}
+html body .gl-scroll-cue span{position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; margin-left: -1.5px; border-radius: 2px; background: #fff; animation: glCue 1.8s var(--ease) infinite;}
+@keyframes glCue{ 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+html body .gl-about-quote{margin: 0; padding-left: clamp(18px, 2vw, 28px); border-left: 2px solid var(--rose);}
+html body .gl-about-quote blockquote{margin: 0;}
+html body .gl-about-quote figcaption{margin-top: 18px; font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--rose);}
+html body .gl-about-cols{padding-bottom: 0;}
+html body .gl-about-reviews{background: var(--soft);}
+html body .gl-center{text-align: center; margin-left: auto !important; margin-right: auto !important;}
+html body .gl-about-reviews .gl-story-h{margin-bottom: 36px; max-width: none;}
+html body .gl-about-reviews-grid{display: grid; gap: 16px;}
+@media (min-width: 900px){html body .gl-about-reviews-grid{grid-template-columns: repeat(3, 1fr); gap: 20px;}}
+html body .gl-about-reviews-grid .gl-review{margin: 0; height: 100%; background: #fff;}
+@media (prefers-reduced-motion: reduce){html body .gl-scroll-cue span{animation: none;}}
