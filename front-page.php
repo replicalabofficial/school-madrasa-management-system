@@ -101,14 +101,13 @@ $reviews  = gl_get_reviews( 8 );
 				<div class="gl-wrap gl-duo-grid">
 					<?php
 					$duo = array(
-						array( __( 'Printed frocks', 'gulnum-luxe' ), __( 'Flowing, tiered and easy to wear', 'gulnum-luxe' ), 'frock_mustard_hd_1794854282136.jpg', 'Frocks' ),
-						array( __( 'Cordsets', 'gulnum-luxe' ), __( 'Matching sets, ready to go', 'gulnum-luxe' ), 'product_olive_coat_set_1794830487495.jpg', 'Cordsets' ),
+						array( __( 'Printed frocks', 'gulnum-luxe' ), __( 'Flowing, tiered and easy to wear', 'gulnum-luxe' ), 'frock_mustard_hd_1794854282136.jpg', array( 'frocks', 'frock' ) ),
+						array( __( 'Co-ord Sets', 'gulnum-luxe' ), __( 'Matching sets, ready to go', 'gulnum-luxe' ), 'product_olive_coat_set_1794830487495.jpg', array( 'co-ord-sets', 'co-ord-set', 'coord-sets', 'cordsets', 'cordset' ) ),
 					);
 					foreach ( $duo as $d ) :
-						$term = get_term_by( 'name', $d[3], 'product_cat' );
-						$u    = ( $term && ! is_wp_error( $term ) ) ? get_term_link( $term ) : $shop_url;
+						$u = gl_find_url( $d[3] );
 						?>
-						<a class="gl-duo-item" href="<?php echo esc_url( is_wp_error( $u ) ? $shop_url : $u ); ?>">
+						<a class="gl-duo-item" href="<?php echo esc_url( $u ); ?>">
 							<img src="<?php echo esc_url( GL_IMG . $d[2] ); ?>" alt="" loading="lazy">
 							<span class="gl-duo-copy">
 								<span class="gl-duo-title"><?php echo esc_html( $d[0] ); ?></span>
@@ -132,7 +131,7 @@ $reviews  = gl_get_reviews( 8 );
 				<h2 id="gl-story-title" class="gl-story-h"><?php esc_html_e( 'Made for the way you dress every day', 'gulnum-luxe' ); ?></h2>
 				<p><?php esc_html_e( 'Every Gulnum piece starts with a soft, breathable fabric and a print we choose by hand. We cut for comfort, finish the seams neatly and stitch it ready to wear, so it arrives at your door and goes straight into your wardrobe.', 'gulnum-luxe' ); ?></p>
 				<ul class="gl-story-points">
-					<li><strong><?php esc_html_e( 'Ready to wear', 'gulnum-luxe' ); ?></strong><span><?php esc_html_e( 'Fully stitched, sizes XS to XL', 'gulnum-luxe' ); ?></span></li>
+					<li><strong><?php esc_html_e( 'Ready to wear', 'gulnum-luxe' ); ?></strong><span><?php esc_html_e( 'Fully stitched, sizes S to XL', 'gulnum-luxe' ); ?></span></li>
 					<li><strong><?php esc_html_e( 'Soft fabrics', 'gulnum-luxe' ); ?></strong><span><?php esc_html_e( 'Lawn, cotton and linen blends', 'gulnum-luxe' ); ?></span></li>
 					<li><strong><?php esc_html_e( 'Size help', 'gulnum-luxe' ); ?></strong><span><?php esc_html_e( 'Ask us on WhatsApp before you order', 'gulnum-luxe' ); ?></span></li>
 				</ul>
@@ -203,8 +202,7 @@ $reviews  = gl_get_reviews( 8 );
 				<p><?php esc_html_e( 'Send us your height and usual size on WhatsApp and we will suggest the right fit. You can also place your order with us directly.', 'gulnum-luxe' ); ?></p>
 			</div>
 			<dl class="gl-visit-facts">
-				<div><dt><?php esc_html_e( 'Call', 'gulnum-luxe' ); ?></dt><dd><a href="tel:+<?php echo esc_attr( gl( 'whatsapp' ) ); ?>"><?php echo esc_html( gl( 'phone' ) ); ?></a></dd></div>
-				<div><dt><?php esc_html_e( 'WhatsApp', 'gulnum-luxe' ); ?></dt><dd><a href="<?php echo esc_url( gl_wa_url() ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Message us', 'gulnum-luxe' ); ?></a></dd></div>
+				<div><dt><?php esc_html_e( 'WhatsApp', 'gulnum-luxe' ); ?></dt><dd><a href="<?php echo esc_url( gl_wa_url() ); ?>" target="_blank" rel="noopener"><?php echo esc_html( gl( 'phone' ) ); ?></a></dd></div>
 				<div><dt><?php esc_html_e( 'Email', 'gulnum-luxe' ); ?></dt><dd><a href="mailto:<?php echo esc_attr( gl( 'email' ) ); ?>"><?php echo esc_html( gl( 'email' ) ); ?></a></dd></div>
 			</dl>
 			<a class="gl-btn" href="<?php echo esc_url( gl_wa_url( __( 'Hi Gulnum, can you help me choose a size?', 'gulnum-luxe' ) ) ); ?>" target="_blank" rel="noopener"><?php echo gl_icon( 'wa', 18 ); // phpcs:ignore ?><?php esc_html_e( 'Chat on WhatsApp', 'gulnum-luxe' ); ?></a>

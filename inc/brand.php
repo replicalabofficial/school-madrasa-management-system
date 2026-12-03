@@ -11,17 +11,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function gl_defaults() {
 	return array(
-		'phone'          => '0303 3102207',
-		'whatsapp'       => '923033102207',
-		'email'          => 'gulnum2025@gmail.com',
+		'phone'          => '0322 3841218',
+		'whatsapp'       => '923223841218',
+		'email'          => 'complaint@gulnum.com',
 		'hours'          => 'Mon–Sat, 10 AM – 8 PM',
 		'instagram'      => 'https://www.instagram.com/gulnumwear/',
 		'facebook'       => 'https://www.facebook.com/people/Gulnum/61592781964746/',
 		'free_ship'      => 30000,
 		'ship_fee'       => 250,
 		'hero_title'     => 'The new season edit',
-		'hero_text'      => 'Frocks and cordsets in prints and colours you will wear for years. Cash on delivery anywhere in Pakistan.',
-		'story_title'    => 'Printed frocks and cordsets for every day',
+		'hero_text'      => 'Frocks and co-ord sets in prints and colours you will wear for years. Cash on delivery anywhere in Pakistan.',
+		'story_title'    => 'Printed frocks and co-ord sets for every day',
 		'story_text'     => 'Every print is picked by our studio, and every piece is checked by hand before it is packed and sent to you. If the size is not right, we exchange it.',
 	);
 }
@@ -29,6 +29,11 @@ function gl_defaults() {
 function gl( $key ) {
 	$d = gl_defaults();
 	$v = get_theme_mod( 'gl_' . $key, isset( $d[ $key ] ) ? $d[ $key ] : '' );
+	// Old contact details saved before Dec 2026 fall back to the current ones.
+	$old = array( 'phone' => array( '0303 3102207', '03033102207' ), 'whatsapp' => array( '923033102207' ), 'email' => array( 'gulnum2025@gmail.com' ) );
+	if ( isset( $old[ $key ] ) && in_array( trim( (string) $v ), $old[ $key ], true ) ) {
+		$v = $d[ $key ];
+	}
 	if ( 'phone' === $key ) {
 		$digits = preg_replace( '/\D+/', '', (string) $v );
 		if ( 11 === strlen( $digits ) && '03' === substr( $digits, 0, 2 ) ) {

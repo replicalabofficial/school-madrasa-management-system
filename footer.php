@@ -31,8 +31,7 @@ $account_url = gl_account_url();
 		<div class="gl-footer-top">
 			<?php gl_logo(); ?>
 			<div class="gl-footer-contact">
-				<a href="tel:+<?php echo esc_attr( gl( 'whatsapp' ) ); ?>"><?php echo gl_icon( 'phone', 16 ); // phpcs:ignore ?><?php echo esc_html( gl( 'phone' ) ); ?></a>
-				<a href="<?php echo esc_url( gl_wa_url() ); ?>" target="_blank" rel="noopener"><?php echo gl_icon( 'wa', 16 ); // phpcs:ignore ?><?php esc_html_e( 'WhatsApp us', 'gulnum-luxe' ); ?></a>
+				<a href="<?php echo esc_url( gl_wa_url() ); ?>" target="_blank" rel="noopener"><?php echo gl_icon( 'wa', 16 ); // phpcs:ignore ?><?php echo esc_html( gl( 'phone' ) ); ?></a>
 				<a href="mailto:<?php echo esc_attr( gl( 'email' ) ); ?>"><?php echo esc_html( gl( 'email' ) ); ?></a>
 			</div>
 		</div>

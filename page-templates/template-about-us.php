@@ -19,7 +19,7 @@ $contact = get_page_by_path( 'contact-us' );
 		<img src="<?php echo esc_url( GL_IMG . 'hero_slide_cordset_archway_1794849787829.jpg' ); ?>" alt="" width="1376" height="768" fetchpriority="high">
 		<div class="gl-about-hero-copy">
 			<h1 class="gl-banner-title"><?php the_title(); ?></h1>
-			<p class="gl-about-hero-sub"><?php esc_html_e( 'Everyday frocks and cordsets, designed and stitched in Pakistan.', 'gulnum-luxe' ); ?></p>
+			<p class="gl-about-hero-sub"><?php esc_html_e( 'Everyday frocks and co-ord sets, designed and stitched in Pakistan.', 'gulnum-luxe' ); ?></p>
 		</div>
 	</section>
 
@@ -83,7 +83,7 @@ $contact = get_page_by_path( 'contact-us' );
 				<dl class="gl-values-list">
 					<div><dt><?php esc_html_e( 'Honest pictures', 'gulnum-luxe' ); ?></dt><dd><?php esc_html_e( 'What you see on the site is what arrives. If something looks different, tell us and we will make it right.', 'gulnum-luxe' ); ?></dd></div>
 					<div><dt><?php esc_html_e( 'Fair prices', 'gulnum-luxe' ); ?></dt><dd><?php esc_html_e( 'Good fabric and neat stitching at a price you can buy again and again.', 'gulnum-luxe' ); ?></dd></div>
-					<div><dt><?php esc_html_e( 'Real people to talk to', 'gulnum-luxe' ); ?></dt><dd><?php echo esc_html( sprintf( __( 'Call or WhatsApp us on %s and a real person will help you.', 'gulnum-luxe' ), gl( 'phone' ) ) ); ?></dd></div>
+					<div><dt><?php esc_html_e( 'Real people to talk to', 'gulnum-luxe' ); ?></dt><dd><?php echo esc_html( sprintf( __( 'WhatsApp us on %s and a real person will help you.', 'gulnum-luxe' ), gl( 'phone' ) ) ); ?></dd></div>
 				</dl>
 			</div>
 		</div>

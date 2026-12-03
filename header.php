@@ -35,9 +35,8 @@ $menu        = gl_menu_items();
 
 <div class="gl-utility">
 	<div class="gl-wrap gl-utility-in">
-		<a href="tel:+<?php echo esc_attr( gl( 'whatsapp' ) ); ?>"><?php echo gl_icon( 'phone', 13 ); // phpcs:ignore ?><span><?php echo esc_html( gl( 'phone' ) ); ?></span></a>
+		<a href="<?php echo esc_url( gl_wa_url() ); ?>" target="_blank" rel="noopener"><?php echo gl_icon( 'wa', 13 ); // phpcs:ignore ?><span><?php echo esc_html( gl( 'phone' ) ); ?></span></a>
 		<div class="gl-utility-right">
-			<a href="<?php echo esc_url( gl_wa_url() ); ?>" target="_blank" rel="noopener"><?php echo gl_icon( 'wa', 13 ); // phpcs:ignore ?><span><?php esc_html_e( 'WhatsApp', 'gulnum-luxe' ); ?></span></a>
 			<a href="<?php echo esc_url( $account_url ); ?>"><?php echo is_user_logged_in() ? esc_html__( 'My account', 'gulnum-luxe' ) : esc_html__( 'Sign in', 'gulnum-luxe' ); ?></a>
 		</div>
 	</div>
@@ -87,7 +86,7 @@ $menu        = gl_menu_items();
 	<div class="gl-search" id="gl-search" hidden>
 		<form class="gl-wrap gl-search-form" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<label class="screen-reader-text" for="gl-s"><?php esc_html_e( 'Search the shop', 'gulnum-luxe' ); ?></label>
-			<input id="gl-s" type="search" name="s" placeholder="<?php esc_attr_e( 'Search frocks, cordsets, colours', 'gulnum-luxe' ); ?>" value="<?php echo esc_attr( get_search_query() ); ?>">
+			<input id="gl-s" type="search" name="s" placeholder="<?php esc_attr_e( 'Search frocks, co-ord sets, colours', 'gulnum-luxe' ); ?>" value="<?php echo esc_attr( get_search_query() ); ?>">
 			<?php if ( class_exists( 'WooCommerce' ) ) : ?><input type="hidden" name="post_type" value="product"><?php endif; ?>
 			<button class="gl-btn" type="submit"><?php esc_html_e( 'Search', 'gulnum-luxe' ); ?></button>
 		</form>
@@ -117,8 +116,8 @@ $menu        = gl_menu_items();
 			<?php endforeach; ?>
 		</ul>
 		<div class="gl-drawer-foot">
-			<a href="tel:+<?php echo esc_attr( gl( 'whatsapp' ) ); ?>"><?php echo gl_icon( 'phone', 16 ); // phpcs:ignore ?><?php echo esc_html( gl( 'phone' ) ); ?></a>
-			<a href="<?php echo esc_url( gl_wa_url() ); ?>" target="_blank" rel="noopener"><?php echo gl_icon( 'wa', 16 ); // phpcs:ignore ?><?php esc_html_e( 'WhatsApp us', 'gulnum-luxe' ); ?></a>
+			<a href="<?php echo esc_url( gl_wa_url() ); ?>" target="_blank" rel="noopener"><?php echo gl_icon( 'wa', 16 ); // phpcs:ignore ?><?php echo esc_html( sprintf( __( 'WhatsApp %s', 'gulnum-luxe' ), gl( 'phone' ) ) ); ?></a>
+			<a href="mailto:<?php echo esc_attr( gl( 'email' ) ); ?>"><?php echo gl_icon( 'mail', 16 ); // phpcs:ignore ?><?php echo esc_html( gl( 'email' ) ); ?></a>
 			<a href="<?php echo esc_url( $account_url ); ?>"><?php echo gl_icon( 'user', 16 ); // phpcs:ignore ?><?php esc_html_e( 'My account', 'gulnum-luxe' ); ?></a>
 		</div>
 	</div>
