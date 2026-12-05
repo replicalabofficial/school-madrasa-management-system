@@ -20,8 +20,8 @@ function gl_defaults() {
 		'free_ship'      => 30000,
 		'ship_fee'       => 250,
 		'hero_title'     => 'The new season edit',
-		'hero_text'      => 'Frocks and co-ord sets in prints and colours you will wear for years. Cash on delivery anywhere in Pakistan.',
-		'story_title'    => 'Printed frocks and co-ord sets for every day',
+		'hero_text'      => 'Frock sets and coat sets in prints and colours you will wear for years. Cash on delivery anywhere in Pakistan.',
+		'story_title'    => 'Printed frock sets and coat sets for every day',
 		'story_text'     => 'Every print is picked by our studio, and every piece is checked by hand before it is packed and sent to you. If the size is not right, we exchange it.',
 	);
 }

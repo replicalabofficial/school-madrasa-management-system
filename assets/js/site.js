@@ -138,7 +138,7 @@
 		}, { threshold: 0.12 });
 		$$('.gl-tile-img, .gl-feature-in, .gl-story-media, .gl-contact-photo, .gl-step-img, .gl-values-media, .gl-about-mosaic, .gl-about-cta-band, .gl-about-hero, .gl-page-hero').forEach(function (el, i) { el.classList.add('gl-curtain'); el.style.setProperty('--cd', (i % 4) * 0.1 + 's'); cio.observe(el); });
 		/* Shop grid, contact cards, policy blocks */
-		$$('.gl-about-reviews-grid .gl-review, .gl-about-quote figcaption, .gl-contact-side > *, .gl-contact-formbox, .gl-contact-faq-in > div > *, .gl-about-lead, .gl-about-text, .gl-process-head > *, .gl-step-n, .gl-step h3, .gl-step p, .gl-values-copy > *, .gl-values-list > div, .gl-about-cta-copy > *, .gl-duo-item, .gl-story-copy > *, .gl-look-item, .gl-services-in > div, .gl-drops-in > *, .gl-look-head, .woocommerce ul.products li.product, .gl-contact-card, .gl-promise-in > *, .gl-faq, .gl-row-head .gl-title, .gl-cats .gl-title').forEach(function (el, i) {
+		$$('.gl-brand-head > *, .gl-about-style, .gl-about-reviews-grid .gl-review, .gl-about-quote figcaption, .gl-contact-side > *, .gl-contact-formbox, .gl-contact-faq-in > div > *, .gl-about-lead, .gl-about-text, .gl-process-head > *, .gl-step-n, .gl-step h3, .gl-step p, .gl-values-copy > *, .gl-values-list > div, .gl-about-cta-copy > *, .gl-duo-item, .gl-story-copy > *, .gl-look-item, .gl-services-in > div, .gl-drops-in > *, .gl-look-head, .woocommerce ul.products li.product, .gl-contact-card, .gl-promise-in > *, .gl-faq, .gl-row-head .gl-title, .gl-cats .gl-title').forEach(function (el, i) {
 			if (el.classList.contains('gl-reveal')) return;
 			el.classList.add('gl-reveal'); el.style.setProperty('--d', (i % 4) * 0.08 + 's'); io.observe(el);
 		});

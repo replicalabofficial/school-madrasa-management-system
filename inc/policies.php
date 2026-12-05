@@ -49,7 +49,7 @@ function gl_policies() {
 			'title'    => 'Frequently Asked Questions',
 			'summary'  => 'Answers to common questions regarding garment sizing, fabric care, shipping, and online orders.',
 			'sections' => array(
-				array( 'How do I choose the right size?', 'Our frocks and co-ord sets are tailored in S (Small), M (Medium), L (Large), and XL (Extra Large). Each product page includes fabric details and an interactive Size Guide with garment measurements in inches.' ),
+				array( 'How do I choose the right size?', 'Our frock sets and coat sets are tailored in S (Small), M (Medium), L (Large), and XL (Extra Large). Each product page includes fabric details and an interactive Size Guide with garment measurements in inches.' ),
 				array( 'How does shipping and delivery work?', 'Standard nationwide shipping is {fee} across Pakistan, with complimentary doorstep delivery automatically applied on orders totaling {free} or more.' ),
 				array( 'Do you offer Cash on Delivery?', 'Yes. Cash on Delivery is available on all orders across Pakistan.' ),
 				array( 'How long does delivery take?', 'Delivery usually takes 2–3 working days in major cities and 3–5 working days in other areas of Pakistan.' ),

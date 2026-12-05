@@ -15,13 +15,11 @@ $shop    = gl_shop_url();
 $contact = get_page_by_path( 'contact-us' );
 ?>
 <main id="main" class="gl-main gl-about">
-	<section class="gl-about-hero">
-		<img src="<?php echo esc_url( GL_IMG . 'hero_slide_cordset_archway_1794849787829.jpg' ); ?>" alt="" width="1376" height="768" fetchpriority="high">
+	<section class="gl-about-hero gl-about-hero-text">
 		<div class="gl-about-hero-copy">
 			<h1 class="gl-banner-title gl-split"><?php echo gl_split_words( get_the_title() ); // phpcs:ignore -- escaped inside ?></h1>
-			<p class="gl-about-hero-sub"><?php esc_html_e( 'Everyday frocks and co-ord sets, designed and stitched in Pakistan.', 'gulnum-luxe' ); ?></p>
+			<p class="gl-about-hero-sub"><?php esc_html_e( 'Everyday frock sets and coat sets, designed and stitched in Pakistan.', 'gulnum-luxe' ); ?></p>
 		</div>
-		<a class="gl-scroll-cue" href="#gl-about-intro" aria-label="<?php esc_attr_e( 'Scroll to our story', 'gulnum-luxe' ); ?>"><span></span></a>
 	</section>
 
 	<section id="gl-about-intro" class="gl-section gl-about-intro">
@@ -46,33 +44,19 @@ $contact = get_page_by_path( 'contact-us' );
 		</div>
 	</section>
 
-	<section class="gl-about-mosaic" aria-hidden="true">
-		<img src="<?php echo esc_url( GL_IMG . 'frock_earthtone_hd_1794854282369.jpg' ); ?>" alt="" loading="lazy">
-		<img src="<?php echo esc_url( GL_IMG . 'hero_slide_festive_courtyard_1794849787685.jpg' ); ?>" alt="" loading="lazy">
-		<img src="<?php echo esc_url( GL_IMG . 'product_olive_coat_set_1794830487495.jpg' ); ?>" alt="" loading="lazy">
-	</section>
 
 	<section class="gl-section gl-about-cols" aria-labelledby="gl-cols-title">
 		<div class="gl-wrap">
 			<div class="gl-process-head">
 				<h2 id="gl-cols-title" class="gl-story-h"><?php esc_html_e( 'Two styles, made to mix', 'gulnum-luxe' ); ?></h2>
-				<p><?php esc_html_e( 'Flowing printed frocks for easy days, and matching co-ord sets for when you want to look put together in minutes.', 'gulnum-luxe' ); ?></p>
+				<p><?php esc_html_e( 'Flowing frock sets for easy days, and coat sets for when you want to look put together in minutes.', 'gulnum-luxe' ); ?></p>
 			</div>
-			<div class="gl-duo-grid">
-				<?php
-				$cols = array(
-					array( __( 'Frocks', 'gulnum-luxe' ), __( 'Tiered, printed and easy to wear', 'gulnum-luxe' ), 'frock_mustard_hd_1794854282136.jpg', array( 'frocks', 'frock' ) ),
-					array( __( 'Co-ord Sets', 'gulnum-luxe' ), __( 'Matching pieces, ready to go', 'gulnum-luxe' ), 'product_olive_coat_set_1794830487495.jpg', array( 'co-ord-sets', 'co-ord-set', 'coord-sets', 'cordsets', 'cordset' ) ),
-				);
-				foreach ( $cols as $c ) :
-					?>
-					<a class="gl-duo-item" href="<?php echo esc_url( gl_find_url( $c[3] ) ); ?>">
-						<img src="<?php echo esc_url( GL_IMG . $c[2] ); ?>" alt="" loading="lazy">
-						<span class="gl-duo-copy">
-							<span class="gl-duo-title"><?php echo esc_html( $c[0] ); ?></span>
-							<span class="gl-duo-sub"><?php echo esc_html( $c[1] ); ?></span>
-							<span class="gl-duo-link"><?php esc_html_e( 'Shop now', 'gulnum-luxe' ); ?></span>
-						</span>
+			<div class="gl-about-styles">
+				<?php foreach ( gl_category_tiles() as $i => $c ) : ?>
+					<a class="gl-about-style" href="<?php echo esc_url( $c['url'] ); ?>">
+						<span class="gl-about-style-n"><?php echo esc_html( $c['name'] ); ?></span>
+						<span class="gl-about-style-d"><?php echo esc_html( 0 === $i ? __( 'Tiered, printed and easy to wear, for long days and family gatherings.', 'gulnum-luxe' ) : __( 'Matching coat and trouser sets that look put together in minutes.', 'gulnum-luxe' ) ); ?></span>
+						<span class="gl-cc-go"><?php esc_html_e( 'Shop now', 'gulnum-luxe' ); ?></span>
 					</a>
 				<?php endforeach; ?>
 			</div>
@@ -96,7 +80,6 @@ $contact = get_page_by_path( 'contact-us' );
 				foreach ( $steps as $i => $st ) :
 					?>
 					<li class="gl-step">
-						<span class="gl-step-img"><img src="<?php echo esc_url( GL_IMG . $st[2] ); ?>" alt="" loading="lazy"></span>
 						<span class="gl-step-n"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
 						<h3><?php echo esc_html( $st[0] ); ?></h3>
 						<p><?php echo esc_html( $st[1] ); ?></p>
@@ -106,9 +89,8 @@ $contact = get_page_by_path( 'contact-us' );
 		</div>
 	</section>
 
-	<section class="gl-section gl-values" aria-labelledby="gl-values-title">
+	<section class="gl-section gl-values gl-values-plain" aria-labelledby="gl-values-title">
 		<div class="gl-wrap gl-values-in">
-			<div class="gl-values-media"><img src="<?php echo esc_url( GL_IMG . 'product_pearl_arrival_1794830488187.jpg' ); ?>" alt="" loading="lazy"></div>
 			<div class="gl-values-copy">
 				<h2 id="gl-values-title" class="gl-story-h"><?php esc_html_e( 'What we promise you', 'gulnum-luxe' ); ?></h2>
 				<dl class="gl-values-list">
@@ -138,20 +120,6 @@ $contact = get_page_by_path( 'contact-us' );
 	</section>
 	<?php endif; ?>
 
-	<section class="gl-look" aria-labelledby="gl-alook-title">
-		<div class="gl-wrap gl-look-head">
-			<h2 id="gl-alook-title" class="gl-title"><?php esc_html_e( 'Follow us on Instagram', 'gulnum-luxe' ); ?></h2>
-			<a class="gl-seeall" href="<?php echo esc_url( gl( 'instagram' ) ); ?>" target="_blank" rel="noopener">@gulnumwear</a>
-		</div>
-		<div class="gl-look-grid">
-			<?php foreach ( array( 'frock_magenta_hd_1794854283744.jpg', 'hero_slide_festive_courtyard_1794849787685.jpg', 'frock_earthtone_hd_1794854282369.jpg', 'product_charcoal_coat_1794830488605.jpg', 'frock_beige_hd_1794854283629.jpg', 'product_maroon_frock_1794830486385.jpg' ) as $l ) : ?>
-				<a class="gl-look-item" href="<?php echo esc_url( gl( 'instagram' ) ); ?>" target="_blank" rel="noopener" aria-label="<?php esc_attr_e( 'Open Gulnum on Instagram', 'gulnum-luxe' ); ?>">
-					<img src="<?php echo esc_url( GL_IMG . $l ); ?>" alt="" loading="lazy">
-					<span class="gl-look-ic"><?php echo gl_icon( 'insta', 26 ); // phpcs:ignore ?></span>
-				</a>
-			<?php endforeach; ?>
-		</div>
-	</section>
 
 	<section class="gl-services" aria-label="<?php esc_attr_e( 'Why shop with us', 'gulnum-luxe' ); ?>">
 		<div class="gl-wrap gl-services-in">
@@ -162,8 +130,7 @@ $contact = get_page_by_path( 'contact-us' );
 		</div>
 	</section>
 
-	<section class="gl-about-cta-band">
-		<img src="<?php echo esc_url( GL_IMG . 'hero_pakistani_couture_1794830485318.jpg' ); ?>" alt="" loading="lazy">
+	<section class="gl-about-cta-band gl-about-cta-plain">
 		<div class="gl-about-cta-copy">
 			<h2 class="gl-feature-title"><?php esc_html_e( 'Find your next favourite', 'gulnum-luxe' ); ?></h2>
 			<div class="gl-about-cta-btns">

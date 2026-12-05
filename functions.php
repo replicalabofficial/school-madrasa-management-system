@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GL_VERSION', '2.8.1' );
+define( 'GL_VERSION', '2.9.0' );
 define( 'GL_DIR', get_template_directory() );
 define( 'GL_URI', get_template_directory_uri() );
 // Brand photos already on the server (uploaded with the previous Gulnum theme).

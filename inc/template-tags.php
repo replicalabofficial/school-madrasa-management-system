@@ -137,7 +137,7 @@ function gl_stars( $n ) {
 }
 
 /**
- * Main menu: Home, Frocks, Co-ord Sets, About Us, Contact Us.
+ * Main menu: Home, Frock Sets, Coat Sets, About Us, Contact Us.
  * Extra items added in Appearance → Menus → Main menu appear after these.
  */
 function gl_menu_items() {
@@ -154,7 +154,7 @@ function gl_menu_items() {
 		}
 	}
 	if ( has_nav_menu( 'primary' ) ) {
-		$skip = array( 'home', 'new in', 'new arrival', 'frocks', 'frock', 'cordsets', 'cordset', 'co-ord sets', 'co-ord set', 'coord sets', 'shop', 'shop all', 'about', 'about us', 'contact', 'contact us' );
+		$skip = array( 'home', 'new in', 'new arrival', 'frocks', 'frock', 'frock sets', 'frock set', 'coat sets', 'coat set', 'cordsets', 'cordset', 'co-ord sets', 'co-ord set', 'coord sets', 'shop', 'shop all', 'about', 'about us', 'contact', 'contact us' );
 		$locs = get_nav_menu_locations();
 		foreach ( (array) wp_get_nav_menu_items( $locs['primary'] ) as $m ) {
 			if ( (int) $m->menu_item_parent || in_array( strtolower( trim( $m->title ) ), $skip, true ) ) {
@@ -185,13 +185,13 @@ function gl_find_url( $slugs ) {
 }
 
 /**
- * The store's two styles. Create product categories "Frocks" (slug frocks) and
- * "Co-ord Sets" (slug co-ord-sets) in WP Admin and these link to them automatically.
+ * The store's two styles. Create product categories "Frock Sets" (slug frock-sets) and
+ * "Coat Sets" (slug coat-sets) in WP Admin and these link to them automatically.
  */
 function gl_category_tiles() {
 	return array(
-		array( 'name' => __( 'Frocks', 'gulnum-luxe' ), 'url' => gl_find_url( array( 'frocks', 'frock' ) ), 'img' => GL_IMG . 'category_frock_1794830485631.jpg' ),
-		array( 'name' => __( 'Co-ord Sets', 'gulnum-luxe' ), 'url' => gl_find_url( array( 'co-ord-sets', 'co-ord-set', 'coord-sets', 'cordsets', 'cordset' ) ), 'img' => GL_IMG . 'category_coat_set_1794830485775.jpg' ),
+		array( 'name' => __( 'Frock Sets', 'gulnum-luxe' ), 'url' => gl_find_url( array( 'frock-sets', 'frock-set', 'frocks', 'frock' ) ), 'img' => GL_IMG . 'category_frock_1794830485631.jpg' ),
+		array( 'name' => __( 'Coat Sets', 'gulnum-luxe' ), 'url' => gl_find_url( array( 'coat-sets', 'coat-set', 'co-ord-sets', 'co-ord-set', 'coord-sets', 'cordsets', 'cordset' ) ), 'img' => GL_IMG . 'category_coat_set_1794830485775.jpg' ),
 	);
 }
 

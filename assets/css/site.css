@@ -678,3 +678,47 @@ html body .gl-about-reviews-grid{display: grid; gap: 16px;}
 @media (min-width: 900px){html body .gl-about-reviews-grid{grid-template-columns: repeat(3, 1fr); gap: 20px;}}
 html body .gl-about-reviews-grid .gl-review{margin: 0; height: 100%; background: #fff;}
 @media (prefers-reduced-motion: reduce){html body .gl-scroll-cue span{animation: none;}}
+html body .gl-about .gl-about-hero.gl-about-hero-text{height: auto; min-height: clamp(260px, 34vw, 420px); display: grid; place-items: center; background: var(--rose-mist); color: var(--black);}
+html body .gl-about .gl-about-hero.gl-about-hero-text::after{display: none;}
+html body .gl-about-hero-text .gl-about-hero-copy{position: relative; inset: auto; padding: 60px 20px; color: var(--black);}
+html body .gl-about-hero-text .gl-banner-title{color: var(--black);}
+html body .gl-about-hero-text .gl-about-hero-sub{color: #555; opacity: 1;}
+html body .gl-about-styles{display: grid; gap: 16px;}
+@media (min-width: 760px){html body .gl-about-styles{grid-template-columns: 1fr 1fr; gap: 20px;}}
+html body .gl-about-style{display: grid; gap: 12px; align-content: start; padding: clamp(28px, 3.4vw, 48px); border: 1px solid var(--line); color: var(--black); transition: border-color .4s, background .4s, transform .4s var(--ease);}
+html body .gl-about-style:hover{border-color: var(--black); background: var(--rose-mist); transform: translateY(-3px); color: var(--black);}
+html body .gl-about-style-n{font-size: clamp(22px, 2.4vw, 30px); font-weight: 500; letter-spacing: .1em; text-transform: uppercase;}
+html body .gl-about-style-d{color: #555; max-width: 42ch;}
+html body .gl-about-style .gl-cc-go{justify-self: start; margin-top: 8px;}
+html body .gl-about-style:hover .gl-cc-go{background-size: 40% 1px;}
+html body .gl-about-cols{padding-bottom: clamp(48px, 6vw, 90px);}
+html body .gl-process{background: var(--soft);}
+html body .gl-step{padding: 0 0 4px;}
+html body .gl-step-n{font-size: 34px; font-weight: 400; letter-spacing: 0; padding-top: 18px;}
+html body .gl-values-plain .gl-values-in{grid-template-columns: 1fr;}
+html body .gl-values-plain .gl-story-h{max-width: none;}
+@media (min-width: 900px){html body .gl-values-plain .gl-values-list{grid-template-columns: repeat(3, 1fr); gap: 0 40px; border-top: 0;}
+html body .gl-values-plain .gl-values-list > div{border-top: 1px solid rgba(0,0,0,.14); border-bottom: 0;}}
+html body .gl-about-cta-plain{height: auto; background: var(--black); padding: clamp(56px, 7vw, 100px) 0;}
+html body .gl-about-cta-plain::after{display: none;}
+html body .gl-about-cta-plain .gl-about-cta-copy{position: relative; inset: auto;}
+html body .gl-brand{padding: clamp(56px, 7vw, 100px) 0 clamp(48px, 6vw, 90px); background: var(--rose-mist); overflow: hidden;}
+html body .gl-brand-head{display: grid; justify-items: center; gap: 10px; text-align: center; margin-bottom: clamp(30px, 4vw, 50px);}
+html body .gl-brand-name{margin: 0; font-size: clamp(56px, 11vw, 150px); font-weight: 300; line-height: .9; letter-spacing: .06em; text-transform: lowercase; color: var(--black);}
+html body .gl-brand-line{margin: 0; font-size: 13px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--rose-deep);}
+html body .gl-marquee{overflow: hidden; padding: 8px 0;}
+html body .gl-marquee-track{display: flex; gap: 14px; width: max-content; animation: glMarq 55s linear infinite;}
+html body .gl-marquee.is-rev .gl-marquee-track{animation-direction: reverse; animation-duration: 65s;}
+html body .gl-marquee:hover .gl-marquee-track{animation-play-state: paused;}
+@keyframes glMarq{ from { transform: translateX(0); } to { transform: translateX(calc(-50% - 7px)); } }
+html body .gl-marquee-item{position: relative; flex: none; display: block; width: clamp(170px, 19vw, 280px); aspect-ratio: 3 / 4; overflow: hidden; background: var(--soft); color: #fff;}
+html body .gl-marquee-item img{width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform 1s var(--ease);}
+html body .gl-marquee-item::after{content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,.5));}
+html body .gl-marquee-item span{position: absolute; left: 14px; bottom: 12px; z-index: 2; font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;}
+html body .gl-marquee-item:hover img{transform: scale(1.06);}
+html body .gl-marquee-item:hover{color: #fff;}
+@media (prefers-reduced-motion: reduce){html body .gl-marquee-track{animation: none;}
+html body .gl-marquee{overflow-x: auto;}}
+html body .gl-brand-head{gap: clamp(18px, 2.4vw, 30px);}
+html body .gl-brand-name{line-height: 1.05;}
+html body .gl-about-hero-text .gl-banner-title{text-shadow: none;}

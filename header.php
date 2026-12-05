@@ -86,7 +86,7 @@ $menu        = gl_menu_items();
 	<div class="gl-search" id="gl-search" hidden>
 		<form class="gl-wrap gl-search-form" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<label class="screen-reader-text" for="gl-s"><?php esc_html_e( 'Search the shop', 'gulnum-luxe' ); ?></label>
-			<input id="gl-s" type="search" name="s" placeholder="<?php esc_attr_e( 'Search frocks, co-ord sets, colours', 'gulnum-luxe' ); ?>" value="<?php echo esc_attr( get_search_query() ); ?>">
+			<input id="gl-s" type="search" name="s" placeholder="<?php esc_attr_e( 'Search frock sets, coat sets, colours', 'gulnum-luxe' ); ?>" value="<?php echo esc_attr( get_search_query() ); ?>">
 			<?php if ( class_exists( 'WooCommerce' ) ) : ?><input type="hidden" name="post_type" value="product"><?php endif; ?>
 			<button class="gl-btn" type="submit"><?php esc_html_e( 'Search', 'gulnum-luxe' ); ?></button>
 		</form>

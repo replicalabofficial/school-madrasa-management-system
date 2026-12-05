@@ -67,7 +67,7 @@ add_filter(
 
 function gl_meta_description() {
 	if ( is_front_page() ) {
-		return __( 'Gulnum: printed frocks and co-ord sets for women. Ready to wear, cash on delivery across Pakistan and easy size exchange.', 'gulnum-luxe' );
+		return __( 'Gulnum: printed frock sets and coat sets for women. Ready to wear, cash on delivery across Pakistan and easy size exchange.', 'gulnum-luxe' );
 	}
 	if ( function_exists( 'is_product' ) && is_product() ) {
 		$p = wc_get_product( get_queried_object_id() );
