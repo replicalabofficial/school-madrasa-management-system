@@ -35,7 +35,13 @@ add_action(
 	function () {
 		wp_enqueue_style( 'gl-fonts', 'https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap', array(), null );
 		wp_enqueue_style( 'gl-site', GL_URI . '/assets/css/site.css', array(), GL_VERSION );
-		wp_enqueue_script( 'gl-site', GL_URI . '/assets/js/site.js', array(), GL_VERSION, true );
+		$deps = array();
+		if ( class_exists( 'WooCommerce' ) ) {
+			// Keeps the header count and the cart drawer up to date on every page.
+			wp_enqueue_script( 'wc-cart-fragments' );
+			$deps = array( 'jquery', 'wc-cart-fragments' );
+		}
+		wp_enqueue_script( 'gl-site', GL_URI . '/assets/js/site.js', $deps, GL_VERSION, true );
 		wp_localize_script(
 			'gl-site',
 			'GL',

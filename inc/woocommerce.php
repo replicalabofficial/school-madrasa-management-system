@@ -62,20 +62,195 @@ function gl_cart_count() {
 	return ( function_exists( 'WC' ) && WC()->cart ) ? (int) WC()->cart->get_cart_contents_count() : 0;
 }
 
-// Store promises shown on the product page, under "Add to cart".
+/* ---------- Product page: title, reviews, price, sizes + size guide, Add to cart, badges, details ---------- */
+add_action(
+	'wp',
+	function () {
+		if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+			return;
+		}
+		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_meta', 40 );
+		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_sharing', 50 );
+		remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_product_data_tabs', 10 );
+		remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_upsell_display', 15 );
+	}
+);
+
+// Rating summary under the title links to the reviews section.
+add_filter(
+	'woocommerce_product_review_comment_form_args',
+	function ( $a ) {
+		$a['title_reply'] = __( 'Write a review', 'gulnum-luxe' );
+		return $a;
+	}
+);
+
+function gl_size_guide_link() {
+	echo '<button type="button" class="gl-size-link" data-gl-open="gl-size-guide">' . esc_html__( 'Size Chart & Guide', 'gulnum-luxe' ) . '</button>';
+}
+add_action( 'woocommerce_before_single_variation', 'gl_size_guide_link', 5 );
+
+// Size guide modal (product pages only).
+add_action(
+	'wp_footer',
+	function () {
+		if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+			return;
+		}
+		?>
+		<dialog id="gl-size-guide" class="gl-modal" aria-labelledby="gl-sg-title">
+			<div class="gl-modal-in">
+				<button type="button" class="gl-modal-x" data-gl-close aria-label="<?php esc_attr_e( 'Close', 'gulnum-luxe' ); ?>">×</button>
+				<h2 id="gl-sg-title"><?php esc_html_e( 'Size Chart & Guide', 'gulnum-luxe' ); ?></h2>
+				<p><?php esc_html_e( 'Our frocks and coat sets come in four sizes. If you are between two sizes, choose the larger one for an easy fit.', 'gulnum-luxe' ); ?></p>
+				<table class="gl-sg-table">
+					<thead><tr><th><?php esc_html_e( 'Size', 'gulnum-luxe' ); ?></th><th><?php esc_html_e( 'Usually fits', 'gulnum-luxe' ); ?></th></tr></thead>
+					<tbody>
+						<tr><td>S</td><td><?php esc_html_e( 'Small', 'gulnum-luxe' ); ?></td></tr>
+						<tr><td>M</td><td><?php esc_html_e( 'Medium', 'gulnum-luxe' ); ?></td></tr>
+						<tr><td>L</td><td><?php esc_html_e( 'Large', 'gulnum-luxe' ); ?></td></tr>
+						<tr><td>XL</td><td><?php esc_html_e( 'Extra large', 'gulnum-luxe' ); ?></td></tr>
+					</tbody>
+				</table>
+				<p class="gl-sg-help"><?php esc_html_e( 'Not sure? Send us your height and usual size on WhatsApp and we will suggest the right one.', 'gulnum-luxe' ); ?></p>
+				<a class="gl-btn" href="<?php echo esc_url( gl_wa_url( __( 'Hi Gulnum, please help me choose a size.', 'gulnum-luxe' ) ) ); ?>" target="_blank" rel="noopener"><?php echo gl_icon( 'wa', 18 ); // phpcs:ignore ?><?php esc_html_e( 'Ask on WhatsApp', 'gulnum-luxe' ); ?></a>
+			</div>
+		</dialog>
+		<?php
+	}
+);
+
+// Badges and details under "Add to cart".
 add_action(
 	'woocommerce_single_product_summary',
 	function () {
-		echo '<ul class="gl-pdp-promises">';
-		echo '<li>' . gl_icon( 'cash', 18 ) . esc_html__( 'Cash on delivery anywhere in Pakistan', 'gulnum-luxe' ) . '</li>';
-		echo '<li>' . gl_icon( 'truck', 18 ) . esc_html__( 'Delivery to every city in Pakistan', 'gulnum-luxe' ) . '</li>';
-		echo '<li>' . gl_icon( 'swap', 18 ) . esc_html__( 'Size exchange within 30 days', 'gulnum-luxe' ) . '</li>';
+		global $product;
+		echo '<ul class="gl-pdp-badges">';
+		echo '<li>' . gl_icon( 'star', 20 ) . esc_html__( 'Premium fabric', 'gulnum-luxe' ) . '</li>';
+		echo '<li>' . gl_icon( 'check', 20 ) . esc_html__( 'Neat stitching', 'gulnum-luxe' ) . '</li>';
+		echo '<li>' . gl_icon( 'swap', 20 ) . esc_html__( 'Easy exchange', 'gulnum-luxe' ) . '</li>';
+		echo '<li>' . gl_icon( 'cash', 20 ) . esc_html__( 'Cash on delivery', 'gulnum-luxe' ) . '</li>';
 		echo '</ul>';
-		$name = get_the_title();
-		echo '<a class="gl-btn gl-btn-ghost gl-pdp-wa" href="' . esc_url( gl_wa_url( sprintf( __( 'Hi Gulnum, I have a question about "%s".', 'gulnum-luxe' ), $name ) ) ) . '" target="_blank" rel="noopener">' . gl_icon( 'wa', 18 ) . esc_html__( 'Ask about this on WhatsApp', 'gulnum-luxe' ) . '</a>';
+
+		$desc = $product ? $product->get_description() : '';
+		echo '<div class="gl-acc">';
+		if ( '' !== trim( wp_strip_all_tags( $desc ) ) ) {
+			echo '<details open><summary>' . esc_html__( 'Description', 'gulnum-luxe' ) . '</summary><div class="gl-acc-body">' . wp_kses_post( wpautop( gl_strip_codes( $desc ) ) ) . '</div></details>';
+		}
+		echo '<details><summary>' . esc_html__( 'Delivery', 'gulnum-luxe' ) . '</summary><div class="gl-acc-body"><ul>';
+		echo '<li>' . esc_html__( 'Delivery usually takes 2–3 working days in major cities and 3–5 working days in other areas of Pakistan.', 'gulnum-luxe' ) . '</li>';
+		echo '<li>' . esc_html__( 'Cash on delivery is available on all orders.', 'gulnum-luxe' ) . '</li>';
+		echo '<li>' . esc_html( sprintf( __( 'Delivery charge: %s per order.', 'gulnum-luxe' ), wp_strip_all_tags( gl_money( gl( 'ship_fee' ) ) ) ) ) . '</li>';
+		echo '</ul></div></details>';
+		$ret = get_page_by_path( 'returns-exchange' );
+		echo '<details><summary>' . esc_html__( 'Returns & Exchange', 'gulnum-luxe' ) . '</summary><div class="gl-acc-body"><p>' . esc_html__( 'If the size is not right, you can exchange it within 30 days of delivery. Items must be unworn, with tags attached.', 'gulnum-luxe' ) . '</p>';
+		if ( $ret ) {
+			echo '<p><a href="' . esc_url( get_permalink( $ret ) ) . '">' . esc_html__( 'Read the full policy', 'gulnum-luxe' ) . '</a></p>';
+		}
+		echo '</div></details>';
+		echo '<details><summary>' . esc_html__( 'Care Instructions', 'gulnum-luxe' ) . '</summary><div class="gl-acc-body"><ul>';
+		echo '<li>' . esc_html__( 'Wash gently in cold water, with similar colours.', 'gulnum-luxe' ) . '</li>';
+		echo '<li>' . esc_html__( 'Do not bleach. Dry in the shade.', 'gulnum-luxe' ) . '</li>';
+		echo '<li>' . esc_html__( 'Iron on the reverse side at medium heat.', 'gulnum-luxe' ) . '</li>';
+		echo '</ul></div></details>';
+		echo '</div>';
+		echo '<a class="gl-pdp-wa" href="' . esc_url( gl_wa_url( sprintf( __( 'Hi Gulnum, I have a question about "%s".', 'gulnum-luxe' ), get_the_title() ) ) ) . '" target="_blank" rel="noopener">' . gl_icon( 'wa', 18 ) . esc_html__( 'Questions? Chat with us on WhatsApp', 'gulnum-luxe' ) . '</a>';
 	},
 	35
 );
+
+// Customer reviews as a full-width section under the product.
+add_action(
+	'woocommerce_after_single_product_summary',
+	function () {
+		if ( ! comments_open() && ! get_comments_number() ) {
+			return;
+		}
+		echo '<section id="reviews" class="gl-pdp-reviews"><h2 class="gl-title">' . esc_html__( 'Customer Reviews', 'gulnum-luxe' ) . '</h2>';
+		comments_template();
+		echo '</section>';
+	},
+	12
+);
+add_filter( 'woocommerce_product_related_products_heading', function () { return __( 'You might also like', 'gulnum-luxe' ); } );
+
+// No quantity box on the product page; one piece per click, like most fashion stores.
+add_filter(
+	'woocommerce_quantity_input_args',
+	function ( $args ) {
+		if ( function_exists( 'is_product' ) && is_product() ) {
+			$args['classes'][] = 'gl-qty-hidden';
+		}
+		return $args;
+	}
+);
+add_filter( 'woocommerce_product_single_add_to_cart_text', function () { return __( 'Add to cart', 'gulnum-luxe' ); } );
+
+/* ---------- Cart drawer ("Your Cart") ---------- */
+function gl_mini_cart_html() {
+	ob_start();
+	echo '<div class="gl-mini-cart">';
+	if ( function_exists( 'woocommerce_mini_cart' ) && function_exists( 'WC' ) && WC()->cart ) {
+		woocommerce_mini_cart();
+	}
+	echo '</div>';
+	return ob_get_clean();
+}
+add_filter(
+	'woocommerce_add_to_cart_fragments',
+	function ( $f ) {
+		$f['div.gl-mini-cart'] = gl_mini_cart_html();
+		return $f;
+	}
+);
+add_action(
+	'wp_footer',
+	function () {
+		if ( ! function_exists( 'WC' ) || ! WC()->cart || ( function_exists( 'is_checkout' ) && ( is_checkout() || is_cart() ) ) ) {
+			return;
+		}
+		?>
+		<div class="gl-cd-scrim" data-gl-cart-close hidden></div>
+		<aside id="gl-cart-drawer" class="gl-cd" aria-label="<?php esc_attr_e( 'Your cart', 'gulnum-luxe' ); ?>" aria-hidden="true">
+			<div class="gl-cd-head">
+				<h2><?php esc_html_e( 'Your Cart', 'gulnum-luxe' ); ?> <span class="gl-cart-count" data-count="<?php echo (int) gl_cart_count(); ?>"><?php echo (int) gl_cart_count(); ?></span></h2>
+				<button type="button" class="gl-cd-x" data-gl-cart-close aria-label="<?php esc_attr_e( 'Close cart', 'gulnum-luxe' ); ?>">×</button>
+			</div>
+			<?php echo gl_mini_cart_html(); // phpcs:ignore ?>
+		</aside>
+		<?php
+	}
+);
+// Drawer buttons: "View cart" and "Checkout".
+remove_action( 'woocommerce_widget_shopping_cart_buttons', 'woocommerce_widget_shopping_cart_button_view_cart', 10 );
+remove_action( 'woocommerce_widget_shopping_cart_buttons', 'woocommerce_widget_shopping_cart_proceed_to_checkout', 20 );
+add_action(
+	'woocommerce_widget_shopping_cart_buttons',
+	function () {
+		echo '<a href="' . esc_url( wc_get_checkout_url() ) . '" class="gl-btn gl-cd-checkout">' . esc_html__( 'Checkout', 'gulnum-luxe' ) . '</a>';
+		echo '<a href="' . esc_url( wc_get_cart_url() ) . '" class="gl-cd-view">' . esc_html__( 'View cart', 'gulnum-luxe' ) . '</a>';
+	}
+);
+remove_action( 'woocommerce_widget_shopping_cart_total', 'woocommerce_widget_shopping_cart_subtotal', 10 );
+add_action(
+	'woocommerce_widget_shopping_cart_total',
+	function () {
+		echo '<span class="gl-cd-est">' . esc_html__( 'Estimated total', 'gulnum-luxe' ) . '</span> <span class="gl-cd-sum">' . wp_kses_post( WC()->cart ? WC()->cart->get_cart_subtotal() : '' ) . '</span><small class="gl-cd-note">' . esc_html__( 'Delivery is calculated at checkout.', 'gulnum-luxe' ) . '</small>';
+	}
+);
+
+/* ---------- Checkout ---------- */
+add_filter(
+	'woocommerce_checkout_fields',
+	function ( $f ) {
+		unset( $f['billing']['billing_company'], $f['order']['order_comments']['label'] );
+		if ( isset( $f['order']['order_comments'] ) ) {
+			$f['order']['order_comments']['placeholder'] = __( 'Notes about your order (optional)', 'gulnum-luxe' );
+		}
+		return $f;
+	}
+);
+add_filter( 'woocommerce_order_button_text', function () { return __( 'Complete order', 'gulnum-luxe' ); } );
 
 // Remove the default WooCommerce breadcrumb spacing clutter on product pages; keep it on archives.
 add_filter(
@@ -113,21 +288,9 @@ function gl_home_rows() {
 	if ( $new ) {
 		$rows[] = array( 'title' => __( 'New in', 'gulnum-luxe' ), 'url' => $shop, 'products' => $new );
 	}
-	foreach ( gl_shop_categories( 2 ) as $c ) {
-		$t = get_term_by( 'name', $c['name'], 'product_cat' );
-		if ( ! $t ) {
-			continue;
-		}
-		$ps = wc_get_products( array( 'limit' => 10, 'status' => 'publish', 'category' => array( $t->slug ), 'visibility' => 'catalog' ) );
-		if ( count( $ps ) >= 3 ) {
-			$rows[] = array( 'title' => $c['name'], 'url' => $c['url'], 'products' => $ps );
-		}
-	}
-	$best = wc_get_products( array( 'limit' => 10, 'status' => 'publish', 'orderby' => 'popularity', 'visibility' => 'catalog' ) );
-	// Only worth a second row when the store has more products than the "New in" row shows.
-	$total = (int) ( wp_count_posts( 'product' )->publish ?? 0 );
-	if ( count( $best ) >= 4 && $total > 10 ) {
-		$rows[] = array( 'title' => __( 'Bestsellers', 'gulnum-luxe' ), 'url' => add_query_arg( 'orderby', 'popularity', $shop ), 'products' => $best );
+	$best = wc_get_products( array( 'limit' => 10, 'status' => 'publish', 'orderby' => 'popularity', 'order' => 'DESC', 'visibility' => 'catalog' ) );
+	if ( $best ) {
+		$rows[] = array( 'title' => __( 'Best sellers', 'gulnum-luxe' ), 'url' => add_query_arg( 'orderby', 'popularity', $shop ), 'products' => $best );
 	}
 	return $rows;
 }
@@ -170,3 +333,110 @@ function gl_product_card( $product ) {
 	</article>
 	<?php
 }
+
+/**
+ * One-time setup: create the store's two categories, Frock and Coat Set, and move
+ * products that were only in the leftover "Activewear" category into Frock.
+ * The client can change categories later in WP Admin → Products.
+ */
+add_action(
+	'init',
+	function () {
+		if ( ! taxonomy_exists( 'product_cat' ) || get_option( 'gl_cats_v1' ) ) {
+			return;
+		}
+		$ids = array();
+		foreach ( array( 'frock' => 'Frock', 'coat-set' => 'Coat Set' ) as $slug => $name ) {
+			$t = get_term_by( 'slug', $slug, 'product_cat' );
+			if ( ! $t ) {
+				$r = wp_insert_term( $name, 'product_cat', array( 'slug' => $slug ) );
+				if ( is_wp_error( $r ) ) {
+					return;
+				}
+				$ids[ $slug ] = (int) $r['term_id'];
+			} else {
+				$ids[ $slug ] = (int) $t->term_id;
+			}
+		}
+		$old = get_term_by( 'slug', 'activewear', 'product_cat' );
+		if ( $old ) {
+			$posts = get_posts( array( 'post_type' => 'product', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids', 'tax_query' => array( array( 'taxonomy' => 'product_cat', 'terms' => $old->term_id ) ) ) );
+			foreach ( $posts as $pid ) {
+				wp_set_object_terms( $pid, $ids['frock'], 'product_cat', true );
+				wp_remove_object_terms( $pid, (int) $old->term_id, 'product_cat' );
+			}
+		}
+		update_option( 'gl_cats_v1', 1, false );
+	},
+	20
+);
+
+/**
+ * Breadcrumbs never show "Activewear" or "Uncategorized"; a product page reads Home / Frock / product name.
+ */
+add_filter(
+	'woocommerce_get_breadcrumb',
+	function ( $crumbs ) {
+		$out = array();
+		foreach ( $crumbs as $c ) {
+			$n = strtolower( wp_strip_all_tags( $c[0] ) );
+			if ( in_array( $n, array( 'activewear', 'uncategorized' ), true ) ) {
+				$f = get_term_by( 'slug', 'frock', 'product_cat' );
+				if ( $f ) {
+					$out[] = array( $f->name, get_term_link( $f ) );
+				}
+				continue;
+			}
+			$out[] = $c;
+		}
+		return $out;
+	},
+	20
+);
+
+// No "Pay in 3 installments" / buy-now-pay-later messages on product and cart pages.
+add_filter( 'wcpay_payment_method_messaging_enabled', '__return_false' );
+add_action(
+	'wp',
+	function () {
+		foreach ( array( 'woocommerce_single_product_summary', 'woocommerce_proceed_to_checkout', 'woocommerce_cart_totals_after_order_total' ) as $hook ) {
+			global $wp_filter;
+			if ( empty( $wp_filter[ $hook ] ) ) {
+				continue;
+			}
+			foreach ( $wp_filter[ $hook ]->callbacks as $prio => $cbs ) {
+				foreach ( $cbs as $cb ) {
+					$f = $cb['function'];
+					$name = is_array( $f ) ? ( is_object( $f[0] ) ? get_class( $f[0] ) : (string) $f[0] ) . '::' . $f[1] : ( is_string( $f ) ? $f : '' );
+					if ( $name && preg_match( '/bnpl|messaging|afterpay|klarna|affirm|installment/i', $name ) ) {
+						remove_action( $hook, $f, $prio );
+					}
+				}
+			}
+		}
+	},
+	99
+);
+
+// No local pickup: remove pickup rates and the block checkout's "Pickup" choice.
+add_filter(
+	'woocommerce_package_rates',
+	function ( $rates ) {
+		foreach ( $rates as $k => $r ) {
+			if ( in_array( $r->get_method_id(), array( 'local_pickup', 'pickup_location' ), true ) ) {
+				unset( $rates[ $k ] );
+			}
+		}
+		return $rates;
+	},
+	99
+);
+add_filter(
+	'option_woocommerce_pickup_location_settings',
+	function ( $v ) {
+		if ( is_array( $v ) ) {
+			$v['enabled'] = 'no';
+		}
+		return $v;
+	}
+);

@@ -24,17 +24,18 @@ function gl_contact_handle() {
 	$name    = sanitize_text_field( wp_unslash( $_POST['gl_name'] ?? '' ) );
 	$email   = sanitize_email( wp_unslash( $_POST['gl_email'] ?? '' ) );
 	$phone   = sanitize_text_field( wp_unslash( $_POST['gl_phone'] ?? '' ) );
+	$subject = sanitize_text_field( wp_unslash( $_POST['gl_subject'] ?? '' ) );
 	$message = sanitize_textarea_field( wp_unslash( $_POST['gl_message'] ?? '' ) );
 	if ( '' === $name || '' === $message || ( '' === $email && '' === $phone ) ) {
 		wp_safe_redirect( add_query_arg( 'gl_sent', 'missing', $back ) . '#gl-contact-form' );
 		exit;
 	}
-	$body  = "Name: {$name}\nEmail: {$email}\nPhone: {$phone}\n\n{$message}\n\n— Sent from the contact page on " . home_url( '/' );
+	$body  = "Name: {$name}\nEmail: {$email}\nPhone: {$phone}\nSubject: {$subject}\n\n{$message}\n\n— Sent from the contact page on " . home_url( '/' );
 	$heads = array();
 	if ( $email ) {
 		$heads[] = 'Reply-To: ' . $name . ' <' . $email . '>';
 	}
-	$ok = wp_mail( gl( 'email' ), sprintf( 'New message from %s (gulnum.com)', $name ), $body, $heads );
+	$ok = wp_mail( gl( 'email' ), ( $subject ? $subject . ' — ' : '' ) . sprintf( 'Message from %s (gulnum.com)', $name ), $body, $heads );
 	wp_safe_redirect( add_query_arg( 'gl_sent', $ok ? '1' : 'error', $back ) . '#gl-contact-form' );
 	exit;
 }
@@ -56,10 +57,11 @@ function gl_contact_form() {
 		<?php wp_nonce_field( 'gl_contact', 'gl_contact_nonce' ); ?>
 		<p class="gl-hp" aria-hidden="true"><label>Website <input type="text" name="gl_website" tabindex="-1" autocomplete="off"></label></p>
 		<div class="gl-form-grid">
-			<p><label for="gl_name"><?php esc_html_e( 'Name', 'gulnum-luxe' ); ?> *</label><input id="gl_name" name="gl_name" type="text" required autocomplete="name"></p>
+			<p><label for="gl_name"><?php esc_html_e( 'Your name', 'gulnum-luxe' ); ?> *</label><input id="gl_name" name="gl_name" type="text" required autocomplete="name"></p>
+			<p><label for="gl_email"><?php esc_html_e( 'Your email', 'gulnum-luxe' ); ?> *</label><input id="gl_email" name="gl_email" type="email" required autocomplete="email"></p>
 			<p><label for="gl_phone"><?php esc_html_e( 'Phone', 'gulnum-luxe' ); ?></label><input id="gl_phone" name="gl_phone" type="tel" autocomplete="tel" placeholder="03xx xxxxxxx"></p>
-			<p class="gl-span"><label for="gl_email"><?php esc_html_e( 'Email', 'gulnum-luxe' ); ?></label><input id="gl_email" name="gl_email" type="email" autocomplete="email"></p>
-			<p class="gl-span"><label for="gl_message"><?php esc_html_e( 'Message', 'gulnum-luxe' ); ?> *</label><textarea id="gl_message" name="gl_message" rows="5" required placeholder="<?php esc_attr_e( 'Order number, size question, exchange request…', 'gulnum-luxe' ); ?>"></textarea></p>
+			<p><label for="gl_subject"><?php esc_html_e( 'Subject', 'gulnum-luxe' ); ?></label><input id="gl_subject" name="gl_subject" type="text" placeholder="<?php esc_attr_e( 'Order, size, exchange…', 'gulnum-luxe' ); ?>"></p>
+			<p class="gl-span"><label for="gl_message"><?php esc_html_e( 'Your message', 'gulnum-luxe' ); ?> *</label><textarea id="gl_message" name="gl_message" rows="6" required></textarea></p>
 		</div>
 		<button class="gl-btn" type="submit"><?php esc_html_e( 'Send message', 'gulnum-luxe' ); ?></button>
 	</form>

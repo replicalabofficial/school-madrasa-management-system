@@ -35,6 +35,7 @@ function gl_icon( $name, $size = 20 ) {
 		'swap'   => '<path d="M4 9h13l-3.5-3.5M20 15H7l3.5 3.5"/>',
 		'cash'   => '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/>',
 		'star'   => '<path d="m12 3.2 2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.4-4.2 6-.9z"/>',
+		'check'  => '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
 		'insta'  => '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8"/>',
 		'fb'     => '<path d="M14.5 8.5h2.5V5h-2.5a4 4 0 0 0-4 4v2H8v3.5h2.5V21H14v-6.5h2.6l.4-3.5h-3V9.3c0-.5.3-.8.5-.8z"/>',
 		'arrow'  => '<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -137,7 +138,7 @@ function gl_stars( $n ) {
 }
 
 /**
- * Main menu: Home, Frock Sets, Coat Sets, About Us, Contact Us.
+ * Main menu: Home, Frock, Coat Set, About Us, Contact Us.
  * Extra items added in Appearance → Menus → Main menu appear after these.
  */
 function gl_menu_items() {
@@ -185,13 +186,12 @@ function gl_find_url( $slugs ) {
 }
 
 /**
- * The store's two styles. Create product categories "Frock Sets" (slug frock-sets) and
- * "Coat Sets" (slug coat-sets) in WP Admin and these link to them automatically.
+ * The store's two styles: product categories "Frock" (slug frock) and "Coat Set" (slug coat-set).
  */
 function gl_category_tiles() {
 	return array(
-		array( 'name' => __( 'Frock Sets', 'gulnum-luxe' ), 'url' => gl_find_url( array( 'frock-sets', 'frock-set', 'frocks', 'frock' ) ), 'img' => GL_IMG . 'category_frock_1794830485631.jpg' ),
-		array( 'name' => __( 'Coat Sets', 'gulnum-luxe' ), 'url' => gl_find_url( array( 'coat-sets', 'coat-set', 'co-ord-sets', 'co-ord-set', 'coord-sets', 'cordsets', 'cordset' ) ), 'img' => GL_IMG . 'category_coat_set_1794830485775.jpg' ),
+		array( 'name' => __( 'Frock', 'gulnum-luxe' ), 'url' => gl_find_url( array( 'frock', 'frocks', 'frock-sets', 'frock-set' ) ), 'img' => GL_IMG . 'category_frock_1794830485631.jpg' ),
+		array( 'name' => __( 'Coat Set', 'gulnum-luxe' ), 'url' => gl_find_url( array( 'coat-set', 'coat-sets', 'co-ord-sets', 'co-ord-set', 'coord-sets', 'cordsets', 'cordset' ) ), 'img' => GL_IMG . 'category_coat_set_1794830485775.jpg' ),
 	);
 }
 

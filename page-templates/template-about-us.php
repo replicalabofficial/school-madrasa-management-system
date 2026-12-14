@@ -18,25 +18,28 @@ $contact = get_page_by_path( 'contact-us' );
 	<section class="gl-about-hero gl-about-hero-text">
 		<div class="gl-about-hero-copy">
 			<h1 class="gl-banner-title gl-split"><?php echo gl_split_words( get_the_title() ); // phpcs:ignore -- escaped inside ?></h1>
-			<p class="gl-about-hero-sub"><?php esc_html_e( 'Everyday frock sets and coat sets, designed and stitched in Pakistan.', 'gulnum-luxe' ); ?></p>
+			<p class="gl-about-hero-sub"><?php esc_html_e( 'Everyday frocks and coat sets, designed and stitched in Pakistan.', 'gulnum-luxe' ); ?></p>
 		</div>
 	</section>
 
 	<section id="gl-about-intro" class="gl-section gl-about-intro">
 		<div class="gl-wrap gl-about-intro-in">
-			<figure class="gl-about-quote">
-				<blockquote><p class="gl-about-lead"><?php esc_html_e( 'Gulnum began with a simple idea: clothes you reach for every morning should feel as good as the ones you save for special days.', 'gulnum-luxe' ); ?></p></blockquote>
-				<figcaption><?php esc_html_e( 'The Gulnum studio', 'gulnum-luxe' ); ?></figcaption>
-			</figure>
+			<div class="gl-about-quote">
+				<h2 class="gl-about-kicker"><?php esc_html_e( 'Our story', 'gulnum-luxe' ); ?></h2>
+				<p class="gl-about-lead"><?php esc_html_e( 'Gulnum began with a simple idea: the clothes you reach for every morning should feel as good as the ones you save for special days.', 'gulnum-luxe' ); ?></p>
+			</div>
 			<div class="gl-content gl-about-text">
 				<?php
 				while ( have_posts() ) :
 					the_post();
-					if ( '' !== trim( wp_strip_all_tags( get_the_content() ) ) ) {
+					$own = trim( wp_strip_all_tags( get_the_content() ) );
+					// The page's own text is used once the client has written a full story (80+ words) in WP Admin.
+					if ( str_word_count( $own ) >= 80 ) {
 						the_content();
 					} else {
-						echo '<p>' . esc_html__( 'We design printed frocks and coordinated sets for women who want to look put together without the fuss. Each style is chosen for its fabric first: soft, breathable and comfortable through a long day.', 'gulnum-luxe' ) . '</p>';
-						echo '<p>' . esc_html__( 'Every piece arrives fully stitched and ready to wear. If the size is not right, we exchange it. If you are unsure, message us on WhatsApp and we will help you choose before you order.', 'gulnum-luxe' ) . '</p>';
+						echo '<p>' . esc_html__( 'Gulnum is a Pakistani women\'s clothing label for everyday eastern wear. We design printed frocks and coat sets for women who want to look graceful and put together without spending hours getting ready.', 'gulnum-luxe' ) . '</p>';
+						echo '<p>' . esc_html__( 'Every style starts with the fabric. We choose soft, breathable materials that stay comfortable through a long day, then pair them with prints and colours that feel fresh season after season. Each piece is cut for an easy, modest fit and finished with neat stitching.', 'gulnum-luxe' ) . '</p>';
+						echo '<p>' . esc_html__( 'Your order arrives fully stitched and ready to wear, anywhere in Pakistan, with cash on delivery. If the size is not right, we exchange it. If you are unsure, our team on WhatsApp will help you choose before you order.', 'gulnum-luxe' ) . '</p>';
 					}
 				endwhile;
 				?>
@@ -49,7 +52,7 @@ $contact = get_page_by_path( 'contact-us' );
 		<div class="gl-wrap">
 			<div class="gl-process-head">
 				<h2 id="gl-cols-title" class="gl-story-h"><?php esc_html_e( 'Two styles, made to mix', 'gulnum-luxe' ); ?></h2>
-				<p><?php esc_html_e( 'Flowing frock sets for easy days, and coat sets for when you want to look put together in minutes.', 'gulnum-luxe' ); ?></p>
+				<p><?php esc_html_e( 'Flowing frocks for easy days, and coat sets for when you want to look put together in minutes.', 'gulnum-luxe' ); ?></p>
 			</div>
 			<div class="gl-about-styles">
 				<?php foreach ( gl_category_tiles() as $i => $c ) : ?>

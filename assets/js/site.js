@@ -79,7 +79,7 @@
 			});
 			dots.forEach(function (d, i) { d.setAttribute('aria-pressed', i === cur ? 'true' : 'false'); });
 		};
-		var start = function () { if (reduce || slides.length < 2) return; clearInterval(timer); timer = setInterval(function () { show(cur + 1); }, 6000); };
+		var start = function () { if (slides.length < 2) return; clearInterval(timer); timer = setInterval(function () { show(cur + 1); }, 6000); };
 		dots.forEach(function (d, i) { d.addEventListener('click', function () { show(i); start(); }); });
 		document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(timer); else start(); });
 		start();
@@ -173,24 +173,49 @@
 	window.addEventListener('scroll', prog, { passive: true }); prog();
 	tb.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
 
-	/* Added-to-bag toast */
-	var toast = null, tt = null;
-	var showToast = function (name) {
-		if (!toast) {
-			toast = document.createElement('div'); toast.className = 'gl-toast'; toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
-			document.body.appendChild(toast);
-		}
-		toast.innerHTML = '<span class="gl-toast-tick" aria-hidden="true"></span><span class="gl-toast-txt"></span><a class="gl-toast-link"></a>';
-		$('.gl-toast-txt', toast).textContent = ((window.GL && GL.added) || 'Added to bag') + (name ? ': ' + name : '');
-		var a = $('.gl-toast-link', toast); a.href = (window.GL && GL.cart) || '/cart/'; a.textContent = (window.GL && GL.view) || 'View bag';
-		toast.classList.remove('on'); void toast.offsetWidth; toast.classList.add('on');
-		clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 4200);
+	/* Cart drawer: opens from the bag icon and after "Add to cart" */
+	var cd = $('#gl-cart-drawer'), scrim = $('.gl-cd-scrim');
+	var openCart = function () {
+		if (!cd) return false;
+		cd.classList.add('on'); cd.setAttribute('aria-hidden', 'false'); if (scrim) { scrim.hidden = false; requestAnimationFrame(function () { scrim.classList.add('on'); }); }
+		document.documentElement.classList.add('gl-lock');
+		var x = $('.gl-cd-x', cd); if (x) x.focus();
+		return true;
 	};
+	var closeCart = function () {
+		if (!cd) return;
+		cd.classList.remove('on'); cd.setAttribute('aria-hidden', 'true'); if (scrim) { scrim.classList.remove('on'); setTimeout(function () { scrim.hidden = true; }, 350); }
+		document.documentElement.classList.remove('gl-lock');
+	};
+	$$('.gl-bag').forEach(function (b) { b.addEventListener('click', function (e) { if (openCart()) e.preventDefault(); }); });
+	document.addEventListener('click', function (e) { if (e.target.closest('[data-gl-cart-close]')) closeCart(); });
+	document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cd && cd.classList.contains('on')) closeCart(); });
 	if (window.jQuery) {
-		window.jQuery(document.body).on('added_to_cart', function (e, frags, hash, btn) {
-			var card = btn && btn[0] && btn[0].closest('.gl-card, li.product');
-			var t = card && card.querySelector('.gl-card-title, .woocommerce-loop-product__title');
-			showToast(t ? t.textContent.trim() : '');
+		window.jQuery(document.body).on('added_to_cart', function () { openCart(); });
+	}
+	/* Product page "Add to cart" without reloading, then open the drawer */
+	var pform = $('form.cart');
+	if (pform && cd && window.jQuery && window.fetch && !pform.classList.contains('grouped_form')) {
+		pform.addEventListener('submit', function (e) {
+			var btn = $('.single_add_to_cart_button', pform);
+			if (!btn || btn.classList.contains('disabled')) return;
+			e.preventDefault();
+			var fd = new FormData(pform);
+			if (!fd.get('add-to-cart') && btn.value) fd.append('add-to-cart', btn.value);
+			btn.classList.add('loading');
+			fetch(window.location.href, { method: 'POST', body: fd, credentials: 'same-origin' }).then(function () {
+				window.jQuery(document.body).trigger('wc_fragment_refresh');
+				window.jQuery(document.body).one('wc_fragments_refreshed', function () { btn.classList.remove('loading'); openCart(); });
+				setTimeout(function () { btn.classList.remove('loading'); }, 4000);
+			}).catch(function () { btn.classList.remove('loading'); pform.submit(); });
 		});
 	}
+
+	/* Size guide */
+	document.addEventListener('click', function (e) {
+		var o = e.target.closest('[data-gl-open]');
+		if (o) { var d = document.getElementById(o.getAttribute('data-gl-open')); if (d && d.showModal) d.showModal(); }
+		if (e.target.closest('[data-gl-close]')) { var dl = e.target.closest('dialog'); if (dl) dl.close(); }
+		if (e.target.tagName === 'DIALOG') e.target.close();
+	});
 })();

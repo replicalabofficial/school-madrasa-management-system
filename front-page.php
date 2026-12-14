@@ -1,6 +1,6 @@
 <?php
 /**
- * Homepage: main banner, shop by category (Frock Sets, Coat Sets), brand strip that scrolls on its own.
+ * Homepage: main banner (changes on its own), shop by category (Frock, Coat Set), New in, Best sellers, customer reviews.
  *
  * @package GulnumLuxe
  */
@@ -23,7 +23,6 @@ $tiles    = gl_category_tiles();
 		<?php endforeach; ?>
 		<div class="gl-banner-copy">
 			<h1 class="gl-banner-title gl-split"><?php echo gl_split_words( gl( 'hero_title' ) ); // phpcs:ignore -- escaped inside ?></h1>
-			<a class="gl-btn gl-btn-light" href="<?php echo esc_url( $shop_url ); ?>"><?php esc_html_e( 'Shop now', 'gulnum-luxe' ); ?></a>
 		</div>
 		<?php if ( count( $hero ) > 1 ) : ?>
 			<div class="gl-banner-dots">
@@ -48,36 +47,44 @@ $tiles    = gl_category_tiles();
 		</div>
 	</section>
 
-	<section class="gl-brand" aria-labelledby="gl-brand-title">
-		<div class="gl-wrap gl-brand-head">
-			<h2 id="gl-brand-title" class="gl-brand-name">Gulnum</h2>
-			<p class="gl-brand-line"><?php esc_html_e( 'Frock sets and coat sets, made for every day', 'gulnum-luxe' ); ?></p>
-		</div>
-		<?php
-		$frocks = array( 'frock_mustard_hd_1794854282136.jpg', 'frock_beige_hd_1794854283629.jpg', 'frock_magenta_hd_1794854283744.jpg', 'frock_earthtone_hd_1794854282369.jpg', 'product_maroon_frock_1794830486385.jpg' );
-		$coats  = array( 'category_coat_set_1794830485775.jpg', 'product_olive_coat_set_1794830487495.jpg', 'product_charcoal_coat_1794830488605.jpg' );
-		$mix    = array();
-		for ( $i = 0; $i < 8; $i++ ) {
-			$mix[] = array( $frocks[ $i % count( $frocks ) ], __( 'Frock Set', 'gulnum-luxe' ), $tiles[0]['url'] );
-			$mix[] = array( $coats[ $i % count( $coats ) ], __( 'Coat Set', 'gulnum-luxe' ), $tiles[1]['url'] );
-		}
-		$rows_mix = array( array_slice( $mix, 0, 8 ), array_reverse( array_slice( $mix, 8, 8 ) ) );
-		foreach ( $rows_mix as $ri => $row ) :
-			?>
-			<div class="gl-marquee<?php echo $ri ? ' is-rev' : ''; ?>">
-				<div class="gl-marquee-track">
-					<?php for ( $k = 0; $k < 2; $k++ ) : ?>
-						<?php foreach ( $row as $m ) : ?>
-							<a class="gl-marquee-item" href="<?php echo esc_url( $m[2] ); ?>" <?php echo $k ? 'aria-hidden="true" tabindex="-1"' : ''; ?>>
-								<img src="<?php echo esc_url( GL_IMG . $m[0] ); ?>" alt="" loading="lazy">
-								<span><?php echo esc_html( $m[1] ); ?></span>
-							</a>
-						<?php endforeach; ?>
-					<?php endfor; ?>
+	<?php
+	$rows    = function_exists( 'gl_home_rows' ) ? gl_home_rows() : array();
+	$reviews = gl_get_reviews( 8 );
+	foreach ( $rows as $ri => $row ) :
+		?>
+		<section class="gl-section gl-row" aria-labelledby="gl-row-<?php echo (int) $ri; ?>">
+			<div class="gl-wrap">
+				<div class="gl-row-head">
+					<h2 id="gl-row-<?php echo (int) $ri; ?>" class="gl-title"><?php echo esc_html( $row['title'] ); ?></h2>
+					<div class="gl-row-tools">
+						<a class="gl-seeall" href="<?php echo esc_url( $row['url'] ); ?>"><?php esc_html_e( 'See all', 'gulnum-luxe' ); ?></a>
+						<button class="gl-arrow" type="button" data-dir="-1" aria-label="<?php esc_attr_e( 'Previous', 'gulnum-luxe' ); ?>">‹</button>
+						<button class="gl-arrow" type="button" data-dir="1" aria-label="<?php esc_attr_e( 'Next', 'gulnum-luxe' ); ?>">›</button>
+					</div>
+				</div>
+				<div class="gl-rail">
+					<?php foreach ( $row['products'] as $p ) { gl_product_card( $p ); } ?>
 				</div>
 			</div>
-		<?php endforeach; ?>
+		</section>
+	<?php endforeach; ?>
+
+	<?php if ( $reviews ) : ?>
+	<section class="gl-section gl-reviews" aria-labelledby="gl-reviews-title">
+		<div class="gl-wrap">
+			<h2 id="gl-reviews-title" class="gl-title"><?php esc_html_e( 'Customer reviews', 'gulnum-luxe' ); ?></h2>
+			<div class="gl-rail gl-rail-reviews">
+				<?php foreach ( $reviews as $r ) : ?>
+					<figure class="gl-review">
+						<?php echo gl_stars( $r['rating'] ); // phpcs:ignore ?>
+						<blockquote><p><?php echo esc_html( wp_trim_words( $r['text'], 40 ) ); ?></p></blockquote>
+						<figcaption><strong><?php echo esc_html( $r['name'] ); ?></strong><?php if ( $r['city'] ) : ?>, <?php echo esc_html( $r['city'] ); ?><?php endif; ?><?php if ( ! empty( $r['item'] ) ) : ?><span class="gl-review-item"><?php echo esc_html( $r['item'] ); ?></span><?php endif; ?></figcaption>
+					</figure>
+				<?php endforeach; ?>
+			</div>
+		</div>
 	</section>
+	<?php endif; ?>
 </main>
 <?php
 get_footer();

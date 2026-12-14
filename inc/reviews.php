@@ -92,5 +92,23 @@ function gl_get_reviews( $limit = 6 ) {
 			'item'   => get_post_meta( $p->ID, '_gulnum_review_item', true ),
 		);
 	}
+	// Also use approved product reviews that customers leave on product pages.
+	if ( count( $out ) < $limit && function_exists( 'wc_get_product' ) ) {
+		$cs = get_comments( array( 'post_type' => 'product', 'status' => 'approve', 'type' => 'review', 'number' => $limit - count( $out ) ) );
+		foreach ( $cs as $c ) {
+			$text = trim( wp_strip_all_tags( $c->comment_content ) );
+			if ( '' === $text ) {
+				continue;
+			}
+			$r     = (int) get_comment_meta( $c->comment_ID, 'rating', true );
+			$out[] = array(
+				'name'   => $c->comment_author,
+				'text'   => $text,
+				'rating' => $r ? max( 1, min( 5, $r ) ) : 5,
+				'city'   => '',
+				'item'   => get_the_title( $c->comment_post_ID ),
+			);
+		}
+	}
 	return $out;
 }
