@@ -21,9 +21,7 @@ $tiles    = gl_category_tiles();
 				<img src="<?php echo esc_url( $src ); ?>" alt="<?php echo 0 === $i ? esc_attr__( 'Gulnum new collection', 'gulnum-luxe' ) : ''; ?>" <?php echo 0 === $i ? 'fetchpriority="high"' : 'loading="lazy"'; ?> width="1376" height="768">
 			</a>
 		<?php endforeach; ?>
-		<div class="gl-banner-copy">
-			<h1 class="gl-banner-title gl-split"><?php echo gl_split_words( gl( 'hero_title' ) ); // phpcs:ignore -- escaped inside ?></h1>
-		</div>
+		<h1 class="screen-reader-text"><?php echo esc_html( get_bloginfo( 'name' ) . ' – ' . get_bloginfo( 'description' ) ); ?></h1>
 		<?php if ( count( $hero ) > 1 ) : ?>
 			<div class="gl-banner-dots">
 				<?php foreach ( $hero as $i => $src ) : ?>

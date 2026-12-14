@@ -870,3 +870,5 @@ html body .gl-sizes.is-err .gl-size-opt span{border-color: #c0392b;}
 html body .gl-size-err{margin: 4px 0 0; color: #c0392b; font-size: 13px;}
 html body .gl-sizes .gl-size-link{margin: 0;}
 html body .woocommerce div.product form.cart{display: flex; flex-direction: row; flex-wrap: wrap; align-items: stretch;}
+html body .screen-reader-text{position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;}
+html body .gl-banner::after{background: linear-gradient(180deg, transparent 75%, rgba(0, 0, 0, .25));}
