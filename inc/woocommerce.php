@@ -308,7 +308,7 @@ function gl_product_card( $product ) {
 	$img = $product->get_image_id() ? wp_get_attachment_image( $product->get_image_id(), 'woocommerce_thumbnail', false, array( 'class' => 'gl-main-img', 'loading' => 'lazy' ) ) : wc_placeholder_img( 'woocommerce_thumbnail' );
 	$ids = $product->get_gallery_image_ids();
 	$alt = ! empty( $ids[0] ) ? wp_get_attachment_image( $ids[0], 'woocommerce_thumbnail', false, array( 'class' => 'gl-alt-img', 'alt' => '', 'aria-hidden' => 'true', 'loading' => 'lazy' ) ) : '';
-	$simple = $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock();
+	$simple = ! gl_needs_size( $product ) && $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock();
 	?>
 	<article class="gl-card">
 		<div class="gl-card-media">
@@ -439,4 +439,92 @@ add_filter(
 		}
 		return $v;
 	}
+);
+
+/* ---------- Size buttons (S, M, L, XL) for products that have no size options of their own ---------- */
+function gl_sizes() {
+	return apply_filters( 'gl_sizes', array( 'S', 'M', 'L', 'XL' ) );
+}
+function gl_needs_size( $product ) {
+	return $product && $product->is_type( 'simple' );
+}
+add_action(
+	'woocommerce_before_add_to_cart_button',
+	function () {
+		global $product;
+		if ( ! gl_needs_size( $product ) ) {
+			return;
+		}
+		echo '<fieldset class="gl-sizes"><legend>' . esc_html__( 'Size', 'gulnum-luxe' ) . ' <span class="gl-size-chosen" aria-live="polite"></span></legend><div class="gl-size-opts">';
+		foreach ( gl_sizes() as $sz ) {
+			echo '<label class="gl-size-opt"><input type="radio" name="gl_size" value="' . esc_attr( $sz ) . '" required><span>' . esc_html( $sz ) . '</span></label>';
+		}
+		echo '</div>';
+		gl_size_guide_link();
+		echo '<p class="gl-size-err" role="alert" hidden>' . esc_html__( 'Please choose a size.', 'gulnum-luxe' ) . '</p></fieldset>';
+	},
+	5
+);
+add_filter(
+	'woocommerce_add_to_cart_validation',
+	function ( $ok, $product_id ) {
+		$p = wc_get_product( $product_id );
+		if ( gl_needs_size( $p ) ) {
+			$sz = isset( $_REQUEST['gl_size'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['gl_size'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+			if ( ! in_array( $sz, gl_sizes(), true ) ) {
+				wc_add_notice( __( 'Please choose a size.', 'gulnum-luxe' ), 'error' );
+				return false;
+			}
+		}
+		return $ok;
+	},
+	10,
+	2
+);
+add_filter(
+	'woocommerce_add_cart_item_data',
+	function ( $data, $product_id ) {
+		if ( isset( $_REQUEST['gl_size'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			$sz = sanitize_text_field( wp_unslash( $_REQUEST['gl_size'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+			if ( in_array( $sz, gl_sizes(), true ) ) {
+				$data['gl_size'] = $sz;
+			}
+		}
+		return $data;
+	},
+	10,
+	2
+);
+add_filter(
+	'woocommerce_get_item_data',
+	function ( $items, $cart_item ) {
+		if ( ! empty( $cart_item['gl_size'] ) ) {
+			$items[] = array( 'key' => __( 'Size', 'gulnum-luxe' ), 'value' => $cart_item['gl_size'] );
+		}
+		return $items;
+	},
+	10,
+	2
+);
+add_action(
+	'woocommerce_checkout_create_order_line_item',
+	function ( $item, $key, $values ) {
+		if ( ! empty( $values['gl_size'] ) ) {
+			$item->add_meta_data( __( 'Size', 'gulnum-luxe' ), $values['gl_size'], true );
+		}
+	},
+	10,
+	3
+);
+// In product grids, a product that needs a size opens its page instead of adding straight to the cart.
+add_filter(
+	'woocommerce_loop_add_to_cart_link',
+	function ( $html, $product ) {
+		if ( gl_needs_size( $product ) && $product->is_in_stock() ) {
+			return '<a class="button gl-choose" href="' . esc_url( $product->get_permalink() ) . '">' . esc_html__( 'Choose size', 'gulnum-luxe' ) . '</a>';
+		}
+		return $html;
+	},
+	10,
+	2
 );

@@ -199,6 +199,8 @@
 		pform.addEventListener('submit', function (e) {
 			var btn = $('.single_add_to_cart_button', pform);
 			if (!btn || btn.classList.contains('disabled')) return;
+			var szs = $('.gl-sizes', pform);
+			if (szs && !$('input[name="gl_size"]:checked', pform)) { e.preventDefault(); var er = $('.gl-size-err', szs); if (er) er.hidden = false; szs.classList.add('is-err'); return; }
 			e.preventDefault();
 			var fd = new FormData(pform);
 			if (!fd.get('add-to-cart') && btn.value) fd.append('add-to-cart', btn.value);
@@ -211,6 +213,9 @@
 		});
 	}
 
+	document.addEventListener('change', function (e) {
+		if (e.target.name === 'gl_size') { var fs = e.target.closest('.gl-sizes'); if (fs) { fs.classList.remove('is-err'); var er = $('.gl-size-err', fs); if (er) er.hidden = true; var c = $('.gl-size-chosen', fs); if (c) c.textContent = e.target.value; } }
+	});
 	/* Size guide */
 	document.addEventListener('click', function (e) {
 		var o = e.target.closest('[data-gl-open]');
