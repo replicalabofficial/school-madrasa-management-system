@@ -33,7 +33,10 @@ $tiles    = gl_category_tiles();
 
 	<section class="gl-section gl-cats" aria-labelledby="gl-cats-title">
 		<div class="gl-wrap">
-			<h2 id="gl-cats-title" class="gl-title"><?php esc_html_e( 'Shop by category', 'gulnum-luxe' ); ?></h2>
+			<div class="gl-sec-head">
+				<h2 id="gl-cats-title" class="gl-title"><?php esc_html_e( 'Shop by Category', 'gulnum-luxe' ); ?></h2>
+				<p class="gl-sec-sub"><?php esc_html_e( 'Two styles, made for every day', 'gulnum-luxe' ); ?></p>
+			</div>
 			<div class="gl-tiles">
 				<?php foreach ( $tiles as $t ) : ?>
 					<a class="gl-tile" href="<?php echo esc_url( $t['url'] ); ?>">
@@ -53,7 +56,10 @@ $tiles    = gl_category_tiles();
 		<section class="gl-section gl-row" aria-labelledby="gl-row-<?php echo (int) $ri; ?>">
 			<div class="gl-wrap">
 				<div class="gl-row-head">
-					<h2 id="gl-row-<?php echo (int) $ri; ?>" class="gl-title"><?php echo esc_html( $row['title'] ); ?></h2>
+					<div>
+						<h2 id="gl-row-<?php echo (int) $ri; ?>" class="gl-title"><?php echo esc_html( $row['title'] ); ?></h2>
+						<?php if ( ! empty( $row['sub'] ) ) : ?><p class="gl-sec-sub"><?php echo esc_html( $row['sub'] ); ?></p><?php endif; ?>
+					</div>
 					<div class="gl-row-tools">
 						<a class="gl-seeall" href="<?php echo esc_url( $row['url'] ); ?>"><?php esc_html_e( 'See all', 'gulnum-luxe' ); ?></a>
 						<button class="gl-arrow" type="button" data-dir="-1" aria-label="<?php esc_attr_e( 'Previous', 'gulnum-luxe' ); ?>">‹</button>
@@ -70,7 +76,10 @@ $tiles    = gl_category_tiles();
 	<?php if ( $reviews ) : ?>
 	<section class="gl-section gl-reviews" aria-labelledby="gl-reviews-title">
 		<div class="gl-wrap">
-			<h2 id="gl-reviews-title" class="gl-title"><?php esc_html_e( 'Customer reviews', 'gulnum-luxe' ); ?></h2>
+			<div class="gl-sec-head">
+				<h2 id="gl-reviews-title" class="gl-title"><?php esc_html_e( 'What Our Customers Say', 'gulnum-luxe' ); ?></h2>
+				<p class="gl-sec-sub"><?php esc_html_e( 'Kind words from women who shop Gulnum', 'gulnum-luxe' ); ?></p>
+			</div>
 			<div class="gl-rail gl-rail-reviews">
 				<?php foreach ( $reviews as $r ) : ?>
 					<figure class="gl-review">

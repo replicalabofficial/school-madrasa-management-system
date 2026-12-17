@@ -286,11 +286,11 @@ function gl_home_rows() {
 	$rows = array();
 	$new  = wc_get_products( array( 'limit' => 10, 'status' => 'publish', 'orderby' => 'date', 'order' => 'DESC', 'visibility' => 'catalog' ) );
 	if ( $new ) {
-		$rows[] = array( 'title' => __( 'New in', 'gulnum-luxe' ), 'url' => $shop, 'products' => $new );
+		$rows[] = array( 'title' => __( 'New Arrivals', 'gulnum-luxe' ), 'sub' => __( 'Fresh prints, just in', 'gulnum-luxe' ), 'url' => $shop, 'products' => $new );
 	}
 	$best = wc_get_products( array( 'limit' => 10, 'status' => 'publish', 'orderby' => 'popularity', 'order' => 'DESC', 'visibility' => 'catalog' ) );
 	if ( $best ) {
-		$rows[] = array( 'title' => __( 'Best sellers', 'gulnum-luxe' ), 'url' => add_query_arg( 'orderby', 'popularity', $shop ), 'products' => $best );
+		$rows[] = array( 'title' => __( 'Best Sellers', 'gulnum-luxe' ), 'sub' => __( 'The styles our customers love most', 'gulnum-luxe' ), 'url' => add_query_arg( 'orderby', 'popularity', $shop ), 'products' => $best );
 	}
 	return $rows;
 }

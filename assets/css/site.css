@@ -944,3 +944,29 @@ html body .gl-c2-h::after{background: var(--gold);}
 html body .gl-seeall{color: var(--black);}
 html body a:hover{color: #7E0F45;}
 html body .gl-footer a:hover, html body .gl-trust a:hover{color: #fff;}
+/* ===== Typography and section polish ===== */
+html body{font-size: 16px; line-height: 1.7; letter-spacing: .005em;}
+html body .gl-sec-head{text-align: center; margin-bottom: clamp(28px, 3.4vw, 44px);}
+html body .gl-sec-head .gl-title{margin: 0;}
+html body .gl-title{position: relative; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; color: var(--black);}
+html body .gl-sec-head .gl-title::after{content: ""; display: block; width: 46px; height: 2px; margin: 14px auto 0; background: var(--gold);}
+html body .gl-row-head .gl-title::after{content: ""; display: block; width: 40px; height: 2px; margin-top: 12px; background: var(--gold);}
+html body .gl-sec-sub{margin: 12px 0 0; font-size: 15px; letter-spacing: .04em; color: var(--muted);}
+html body .gl-row-head{align-items: flex-end; margin-bottom: 26px;}
+html body .gl-cats .gl-title, html body .gl-reviews .gl-title{text-align: center;}
+html body .gl-section{padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px);}
+html body .gl-row + .gl-row{padding-top: 0;}
+html body .gl-card{background: var(--card); box-shadow: 0 1px 0 var(--line);}
+html body .gl-card-body{padding: 16px 14px 18px;}
+html body .gl-card-title{margin: 0 0 6px; font-family: var(--serif); font-size: 19px; font-weight: 600; line-height: 1.25; letter-spacing: .005em;}
+html body .gl-card-title a{color: var(--black);}
+html body .gl-card-price{font-size: 15px; font-weight: 500; color: var(--ink);}
+html body .gl-card-price ins{color: #7E0F45; font-weight: 600;}
+html body .gl-tile-name{margin-top: 14px; font-size: clamp(24px, 2.4vw, 30px);}
+html body .gl-review{padding: 26px 24px;}
+html body .gl-review blockquote p{font-family: var(--serif); font-size: 19px; font-style: italic; line-height: 1.5; color: var(--ink);}
+html body .gl-stars .on{color: var(--gold);}
+html body .gl-nav a, html body .gl-nav-link{font-size: 13px; letter-spacing: .16em;}
+html body p{text-wrap: pretty;}
+html body h1, html body h2, html body h3{text-wrap: balance;}
+@media (max-width: 599px){html body .gl-row-head{gap: 12px;} html body .gl-row-head .gl-sec-sub{font-size: 13px;}}
