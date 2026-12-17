@@ -924,3 +924,23 @@ html body .gl-c2-title{font-size: clamp(36px, 5vw, 58px);}
 html body .woocommerce div.product .product_title{font-size: clamp(28px, 3vw, 38px);}
 html body .gl-tile-name{font-family: var(--serif); font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; letter-spacing: .02em; text-transform: none;}
 @media (prefers-reduced-motion: reduce){html body .gl-trust-stat{transition: none;}}
+/* ===== Pearl & plum theme: warm pearl background, deep plum ink, gold accents ===== */
+:root{--black: #2B0D1E; --ink: #2E2329; --muted: #7A6870; --line: #E7D8CE; --soft: #EFE3DA; --rose-mist: #F3E2E6; --bg: #F7EFE9; --card: #FCF8F4; --white: #FCF8F4; --chalk: #FCF8F4; --paper: #F7EFE9; --gold: #B8914A;}
+html body{background: var(--bg); color: var(--ink);}
+html body .gl-header, html body .gl-mega, html body .gl-search, html body .gl-drawer-panel, html body .gl-cd, html body .gl-modal{background: var(--bg);}
+html body .gl-promo{background: #4a1430; color: #f6e9ee;}
+html body .gl-util{background: var(--bg);}
+html body .gl-arrow, html body .gl-badge, html body .gl-top{background: var(--card);}
+html body .gl-review, html body .gl-about-reviews-grid .gl-review, html body .gl-contact-faq .gl-faq, html body .gl-ab-list li, html body .gl-c2-social a, html body .gl-ab-join, html body .gl-size-opt span{background: var(--card);}
+html body .gl-form input, html body .gl-form textarea, html body .gl-search-form input[type="search"], html body .woocommerce form .form-row input.input-text, html body .woocommerce form .form-row textarea, html body .woocommerce form .form-row select, html body.woocommerce-checkout form .form-row input.input-text, html body.woocommerce-checkout form .form-row textarea{background: #fffdfb !important; border-color: var(--line) !important;}
+html body .woocommerce table.shop_table, html body .woocommerce .cart-collaterals .cart_totals, html body .woocommerce-checkout-review-order, html body.woocommerce-checkout #payment, html body .woocommerce-checkout #payment div.payment_box, html body .wc-block-components-sidebar-layout .wc-block-components-sidebar{background: var(--card) !important;}
+html body.woocommerce-checkout form.checkout #order_review_heading, html body.woocommerce-checkout form.checkout #order_review{background: var(--soft);}
+html body .gl-card-media, html body .gl-tile-img, html body .woocommerce ul.products li.product a img{background: #f1e7e0;}
+html body .gl-size-opt input:checked + span{background: var(--black); color: #fff;}
+html body .gl-c2-head, html body .gl-ab-trust{background: var(--soft);}
+html body .gl-ab-head{border-bottom-color: var(--line);}
+html body .gl-title, html body .gl-ab-title, html body .gl-ab-label, html body .gl-ab-h2, html body .gl-c2-title{color: var(--black);}
+html body .gl-c2-h::after{background: var(--gold);}
+html body .gl-seeall{color: var(--black);}
+html body a:hover{color: #7E0F45;}
+html body .gl-footer a:hover, html body .gl-trust a:hover{color: #fff;}
