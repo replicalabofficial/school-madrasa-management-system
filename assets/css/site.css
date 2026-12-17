@@ -978,3 +978,24 @@ html body .gl-header.is-stuck .gl-logo{--lh: 58px;}}
 html body .gl-header .gl-logo-box img{filter: brightness(.7) contrast(1.5) saturate(1.6) sepia(.15) drop-shadow(0 1px 0 rgba(255,255,255,.7));}
 html body .gl-header .gl-logo{transition: transform .4s var(--ease);}
 html body .gl-header .gl-logo:hover{transform: scale(1.03);}
+/* Logo v2: larger, a soft gold sheen that sweeps across the letters on load and on hover */
+html body .gl-header .gl-logo{--lh: 60px;}
+html body .gl-header.is-stuck .gl-logo{--lh: 46px;}
+@media (min-width: 1100px){html body .gl-header .gl-logo{--lh: 92px;}
+html body .gl-header.is-stuck .gl-logo{--lh: 62px;}}
+html body .gl-header .gl-logo-box img{filter: brightness(.68) contrast(1.55) saturate(1.7) sepia(.2) drop-shadow(0 1px 0 rgba(255,255,255,.8)) drop-shadow(0 6px 10px rgba(74,20,48,.12));}
+html body .gl-header .gl-logo-box::after{content: ""; position: absolute; inset: 0; pointer-events: none;
+	background: linear-gradient(105deg, transparent 35%, rgba(255,248,225,.95) 48%, rgba(255,255,255,.2) 54%, transparent 62%) no-repeat;
+	background-size: 250% 100%; background-position: 130% 0;
+	-webkit-mask-image: url("../../../gulnum/assets/images/gulnum-logo.png"); mask-image: url("../../../gulnum/assets/images/gulnum-logo.png");
+	-webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+	-webkit-mask-size: auto calc(var(--lh) * 2.0705); mask-size: auto calc(var(--lh) * 2.0705);
+	-webkit-mask-position: calc(var(--lh) * -1.2372) calc(var(--lh) * -.5128); mask-position: calc(var(--lh) * -1.2372) calc(var(--lh) * -.5128);
+	animation: glSheen 1.6s var(--ease) .5s 1 both;}
+html body .gl-header .gl-logo:hover .gl-logo-box::after{animation: glSheen 1.2s var(--ease) 1 both;}
+@keyframes glSheen{ from { background-position: 130% 0; } to { background-position: -40% 0; } }
+html body .gl-header .gl-logo:hover{transform: none;}
+@media (prefers-reduced-motion: reduce){html body .gl-header .gl-logo-box::after{animation: none; display: none;}}
+html body .gl-header .gl-logo-box{height: calc(var(--lh) * 1.06); width: calc(var(--lh) * 2.43);}
+html body .gl-header .gl-logo-box img{left: calc(var(--lh) * -1.2072); top: calc(var(--lh) * -.4828);}
+html body .gl-header .gl-logo-box::after{-webkit-mask-position: calc(var(--lh) * -1.2072) calc(var(--lh) * -.4828); mask-position: calc(var(--lh) * -1.2072) calc(var(--lh) * -.4828);}
