@@ -102,7 +102,7 @@ add_action(
 			<div class="gl-modal-in">
 				<button type="button" class="gl-modal-x" data-gl-close aria-label="<?php esc_attr_e( 'Close', 'gulnum-luxe' ); ?>">×</button>
 				<h2 id="gl-sg-title"><?php esc_html_e( 'Size Chart & Guide', 'gulnum-luxe' ); ?></h2>
-				<p><?php esc_html_e( 'Our frocks and coat sets come in four sizes. If you are between two sizes, choose the larger one for an easy fit.', 'gulnum-luxe' ); ?></p>
+				<p><?php esc_html_e( 'Our Frocks and Coat Sets come in four sizes. If you are between two sizes, choose the larger one for an easy fit.', 'gulnum-luxe' ); ?></p>
 				<table class="gl-sg-table">
 					<thead><tr><th><?php esc_html_e( 'Size', 'gulnum-luxe' ); ?></th><th><?php esc_html_e( 'Usually fits', 'gulnum-luxe' ); ?></th></tr></thead>
 					<tbody>

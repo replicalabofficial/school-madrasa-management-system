@@ -2,7 +2,8 @@
 /**
  * Template Name: About Us — Gulnum Story
  *
- * The text in the intro comes from the page editor in WP Admin, so the client can change it.
+ * A text page in the style of a brand "About us": intro, about Gulnum, vision,
+ * what customers can count on, new arrivals on WhatsApp, purpose, contact.
  *
  * @package GulnumLuxe
  */
@@ -11,137 +12,63 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 get_header();
-$shop    = gl_shop_url();
 $contact = get_page_by_path( 'contact-us' );
 ?>
-<main id="main" class="gl-main gl-about">
-	<section class="gl-about-hero gl-about-hero-text">
-		<div class="gl-about-hero-copy">
-			<h1 class="gl-banner-title gl-split"><?php echo gl_split_words( get_the_title() ); // phpcs:ignore -- escaped inside ?></h1>
-			<p class="gl-about-hero-sub"><?php esc_html_e( 'Everyday frocks and coat sets, designed and stitched in Pakistan.', 'gulnum-luxe' ); ?></p>
+<main id="main" class="gl-main gl-ab">
+	<header class="gl-ab-head">
+		<div class="gl-ab-wrap">
+			<nav class="gl-crumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'gulnum-luxe' ); ?>"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'gulnum-luxe' ); ?></a><span class="sep" aria-hidden="true">/</span><?php the_title(); ?></nav>
+			<h1 class="gl-ab-title"><?php the_title(); ?></h1>
+			<p class="gl-ab-lead"><?php esc_html_e( 'Gulnum is a Pakistani women\'s clothing brand for everyday eastern wear. We design Frocks and Coat Sets that are vibrant, modest and comfortable, and we sell them online to customers in every city of Pakistan. Every piece is chosen for its fabric first, finished with neat stitching and delivered ready to wear, so that dressing well never has to take time.', 'gulnum-luxe' ); ?></p>
 		</div>
-	</section>
+	</header>
 
-	<section id="gl-about-intro" class="gl-section gl-about-intro">
-		<div class="gl-wrap gl-about-intro-in">
-			<div class="gl-about-quote">
-				<h2 class="gl-about-kicker"><?php esc_html_e( 'Our story', 'gulnum-luxe' ); ?></h2>
-				<p class="gl-about-lead"><?php esc_html_e( 'Gulnum began with a simple idea: the clothes you reach for every morning should feel as good as the ones you save for special days.', 'gulnum-luxe' ); ?></p>
-			</div>
-			<div class="gl-content gl-about-text">
-				<?php
-				while ( have_posts() ) :
-					the_post();
-					$own = trim( wp_strip_all_tags( get_the_content() ) );
-					// The page's own text is used once the client has written a full story (80+ words) in WP Admin.
-					if ( str_word_count( $own ) >= 80 ) {
-						the_content();
-					} else {
-						echo '<p>' . esc_html__( 'Gulnum is a Pakistani women\'s clothing label for everyday eastern wear. We design printed frocks and coat sets for women who want to look graceful and put together without spending hours getting ready.', 'gulnum-luxe' ) . '</p>';
-						echo '<p>' . esc_html__( 'Every style starts with the fabric. We choose soft, breathable materials that stay comfortable through a long day, then pair them with prints and colours that feel fresh season after season. Each piece is cut for an easy, modest fit and finished with neat stitching.', 'gulnum-luxe' ) . '</p>';
-						echo '<p>' . esc_html__( 'Your order arrives fully stitched and ready to wear, anywhere in Pakistan, with cash on delivery. If the size is not right, we exchange it. If you are unsure, our team on WhatsApp will help you choose before you order.', 'gulnum-luxe' ) . '</p>';
-					}
-				endwhile;
-				?>
-			</div>
-		</div>
-	</section>
+	<div class="gl-ab-wrap gl-ab-body">
+		<section class="gl-ab-sec">
+			<h2 class="gl-ab-label"><?php esc_html_e( 'About Gulnum', 'gulnum-luxe' ); ?></h2>
+			<p><?php esc_html_e( 'Gulnum started with a simple belief: the clothes you reach for every morning should feel as good as the ones you save for special days. We work closely with the people who print, cut and stitch our clothes, and we check every order by hand before it leaves us.', 'gulnum-luxe' ); ?></p>
+		</section>
 
+		<section class="gl-ab-sec">
+			<h2 class="gl-ab-label"><?php esc_html_e( 'Our Vision', 'gulnum-luxe' ); ?></h2>
+			<p><?php esc_html_e( 'We want every woman to find eastern wear that suits her day, her taste and her budget. Our designs take their colours and prints from Pakistani tradition and shape them into cuts that are easy to wear today.', 'gulnum-luxe' ); ?></p>
+			<p><?php esc_html_e( 'Comfort comes first. We choose soft, breathable fabrics that stay comfortable through a long day at home, at work or with family, and we keep our fits modest and relaxed.', 'gulnum-luxe' ); ?></p>
+			<p><?php esc_html_e( 'Our range is focused on two styles. Our Frocks are flowing, tiered and printed. Our Coat Sets are matching pieces that look put together in minutes. Each new collection adds fresh prints and colours to both.', 'gulnum-luxe' ); ?></p>
+			<p><?php esc_html_e( 'Quality is checked at every step, from the first print to the parcel at your door. If something is not right, we make it right.', 'gulnum-luxe' ); ?></p>
+		</section>
 
-	<section class="gl-section gl-about-cols" aria-labelledby="gl-cols-title">
-		<div class="gl-wrap">
-			<div class="gl-process-head">
-				<h2 id="gl-cols-title" class="gl-story-h"><?php esc_html_e( 'Two styles, made to mix', 'gulnum-luxe' ); ?></h2>
-				<p><?php esc_html_e( 'Flowing frocks for easy days, and coat sets for when you want to look put together in minutes.', 'gulnum-luxe' ); ?></p>
-			</div>
-			<div class="gl-about-styles">
-				<?php foreach ( gl_category_tiles() as $i => $c ) : ?>
-					<a class="gl-about-style" href="<?php echo esc_url( $c['url'] ); ?>">
-						<span class="gl-about-style-n"><?php echo esc_html( $c['name'] ); ?></span>
-						<span class="gl-about-style-d"><?php echo esc_html( 0 === $i ? __( 'Tiered, printed and easy to wear, for long days and family gatherings.', 'gulnum-luxe' ) : __( 'Matching coat and trouser sets that look put together in minutes.', 'gulnum-luxe' ) ); ?></span>
-						<span class="gl-cc-go"><?php esc_html_e( 'Shop now', 'gulnum-luxe' ); ?></span>
-					</a>
-				<?php endforeach; ?>
-			</div>
-		</div>
-	</section>
+		<section class="gl-ab-trust" aria-labelledby="gl-ab-trust-h">
+			<p class="gl-ab-kicker"><?php esc_html_e( 'Trusted by women across Pakistan', 'gulnum-luxe' ); ?></p>
+			<h2 id="gl-ab-trust-h" class="gl-ab-h2"><?php esc_html_e( 'Style that fits your every day', 'gulnum-luxe' ); ?></h2>
+			<ul class="gl-ab-list">
+				<li><?php echo gl_icon( 'swap', 20 ); // phpcs:ignore ?><?php esc_html_e( 'Easy 30-day size exchange', 'gulnum-luxe' ); ?></li>
+				<li><?php echo gl_icon( 'cash', 20 ); // phpcs:ignore ?><?php esc_html_e( 'Cash on delivery available', 'gulnum-luxe' ); ?></li>
+				<li><?php echo gl_icon( 'truck', 20 ); // phpcs:ignore ?><?php esc_html_e( 'Ships across Pakistan', 'gulnum-luxe' ); ?></li>
+				<li><?php echo gl_icon( 'check', 20 ); // phpcs:ignore ?><?php esc_html_e( 'Every order checked by hand', 'gulnum-luxe' ); ?></li>
+				<li><?php echo gl_icon( 'wa', 20 ); // phpcs:ignore ?><?php esc_html_e( 'Help on WhatsApp before and after you order', 'gulnum-luxe' ); ?></li>
+			</ul>
+		</section>
 
-	<section class="gl-section gl-process" aria-labelledby="gl-process-title">
-		<div class="gl-wrap">
-			<div class="gl-process-head">
-				<h2 id="gl-process-title" class="gl-story-h"><?php esc_html_e( 'How a Gulnum piece comes together', 'gulnum-luxe' ); ?></h2>
-				<p><?php esc_html_e( 'From the first print to the parcel at your door, every step is handled with care.', 'gulnum-luxe' ); ?></p>
-			</div>
-			<ol class="gl-process-list">
-				<?php
-				$steps = array(
-					array( __( 'Choosing the print', 'gulnum-luxe' ), __( 'We pick colours and prints that work for daily wear and still feel special.', 'gulnum-luxe' ), 'frock_mustard_hd_1794854282136.jpg' ),
-					array( __( 'Selecting the fabric', 'gulnum-luxe' ), __( 'Soft, breathable fabrics that are comfortable in every season.', 'gulnum-luxe' ), 'frock_beige_hd_1794854283629.jpg' ),
-					array( __( 'Cutting and stitching', 'gulnum-luxe' ), __( 'Cut for an easy fit and finished with neat seams, ready to wear.', 'gulnum-luxe' ), 'frock_magenta_hd_1794854283744.jpg' ),
-					array( __( 'Checked and packed', 'gulnum-luxe' ), __( 'Each order is checked, folded and sent to you anywhere in Pakistan.', 'gulnum-luxe' ), 'product_maroon_frock_1794830486385.jpg' ),
-				);
-				foreach ( $steps as $i => $st ) :
-					?>
-					<li class="gl-step">
-						<span class="gl-step-n"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
-						<h3><?php echo esc_html( $st[0] ); ?></h3>
-						<p><?php echo esc_html( $st[1] ); ?></p>
-					</li>
-				<?php endforeach; ?>
-			</ol>
-		</div>
-	</section>
+		<section class="gl-ab-join" aria-labelledby="gl-ab-join-h">
+			<h2 id="gl-ab-join-h" class="gl-ab-label"><?php esc_html_e( 'Get the latest styles first', 'gulnum-luxe' ); ?></h2>
+			<p><?php esc_html_e( 'Join our WhatsApp list and we will send you new arrivals and sale dates before anyone else.', 'gulnum-luxe' ); ?></p>
+			<a class="gl-btn" href="<?php echo esc_url( gl_wa_url( __( 'Hi Gulnum, please add me to your new arrivals list.', 'gulnum-luxe' ) ) ); ?>" target="_blank" rel="noopener"><?php echo gl_icon( 'wa', 18 ); // phpcs:ignore ?><?php esc_html_e( 'Join on WhatsApp', 'gulnum-luxe' ); ?></a>
+		</section>
 
-	<section class="gl-section gl-values gl-values-plain" aria-labelledby="gl-values-title">
-		<div class="gl-wrap gl-values-in">
-			<div class="gl-values-copy">
-				<h2 id="gl-values-title" class="gl-story-h"><?php esc_html_e( 'What we promise you', 'gulnum-luxe' ); ?></h2>
-				<dl class="gl-values-list">
-					<div><dt><?php esc_html_e( 'Honest pictures', 'gulnum-luxe' ); ?></dt><dd><?php esc_html_e( 'What you see on the site is what arrives. If something looks different, tell us and we will make it right.', 'gulnum-luxe' ); ?></dd></div>
-					<div><dt><?php esc_html_e( 'Fair prices', 'gulnum-luxe' ); ?></dt><dd><?php esc_html_e( 'Good fabric and neat stitching at a price you can buy again and again.', 'gulnum-luxe' ); ?></dd></div>
-					<div><dt><?php esc_html_e( 'Real people to talk to', 'gulnum-luxe' ); ?></dt><dd><?php echo esc_html( sprintf( __( 'WhatsApp us on %s and a real person will help you.', 'gulnum-luxe' ), gl( 'phone' ) ) ); ?></dd></div>
-				</dl>
-			</div>
-		</div>
-	</section>
+		<section class="gl-ab-sec">
+			<h2 class="gl-ab-h2"><?php esc_html_e( 'Our Purpose: Comfort and Confidence for Every Woman', 'gulnum-luxe' ); ?></h2>
+			<p><?php esc_html_e( 'We believe that what you wear should make your day easier, not harder. That is why we keep our designs simple to style, our prices fair and our service personal. We are honest about what we sell, we listen to our customers, and we take responsibility for every order. Our goal is to grow with the women who wear Gulnum, one comfortable, confident day at a time.', 'gulnum-luxe' ); ?></p>
+		</section>
 
-	<?php $reviews = function_exists( 'gl_get_reviews' ) ? gl_get_reviews( 3 ) : array(); ?>
-	<?php if ( $reviews ) : ?>
-	<section class="gl-section gl-about-reviews" aria-labelledby="gl-ar-title">
-		<div class="gl-wrap">
-			<h2 id="gl-ar-title" class="gl-story-h gl-center"><?php esc_html_e( 'What our customers say', 'gulnum-luxe' ); ?></h2>
-			<div class="gl-about-reviews-grid">
-				<?php foreach ( $reviews as $r ) : ?>
-					<figure class="gl-review">
-						<?php echo gl_stars( $r['rating'] ); // phpcs:ignore ?>
-						<blockquote><p><?php echo esc_html( wp_trim_words( $r['text'], 40 ) ); ?></p></blockquote>
-						<figcaption><strong><?php echo esc_html( $r['name'] ); ?></strong><?php if ( $r['city'] ) : ?>, <?php echo esc_html( $r['city'] ); ?><?php endif; ?></figcaption>
-					</figure>
-				<?php endforeach; ?>
-			</div>
-		</div>
-	</section>
-	<?php endif; ?>
-
-
-	<section class="gl-services" aria-label="<?php esc_attr_e( 'Why shop with us', 'gulnum-luxe' ); ?>">
-		<div class="gl-wrap gl-services-in">
-			<div><?php echo gl_icon( 'truck', 30 ); // phpcs:ignore ?><h3><?php esc_html_e( 'Nationwide delivery', 'gulnum-luxe' ); ?></h3><p><?php esc_html_e( 'To every city in Pakistan', 'gulnum-luxe' ); ?></p></div>
-			<div><?php echo gl_icon( 'cash', 30 ); // phpcs:ignore ?><h3><?php esc_html_e( 'Cash on delivery', 'gulnum-luxe' ); ?></h3><p><?php esc_html_e( 'Pay when your order arrives', 'gulnum-luxe' ); ?></p></div>
-			<div><?php echo gl_icon( 'swap', 30 ); // phpcs:ignore ?><h3><?php esc_html_e( 'Easy size exchange', 'gulnum-luxe' ); ?></h3><p><?php esc_html_e( 'Within 30 days of delivery', 'gulnum-luxe' ); ?></p></div>
-			<div><?php echo gl_icon( 'wa', 30 ); // phpcs:ignore ?><h3><?php esc_html_e( 'Help on WhatsApp', 'gulnum-luxe' ); ?></h3><p><?php esc_html_e( 'Size and order help, quick replies', 'gulnum-luxe' ); ?></p></div>
-		</div>
-	</section>
-
-	<section class="gl-about-cta-band gl-about-cta-plain">
-		<div class="gl-about-cta-copy">
-			<h2 class="gl-feature-title"><?php esc_html_e( 'Find your next favourite', 'gulnum-luxe' ); ?></h2>
-			<div class="gl-about-cta-btns">
-				<a class="gl-btn gl-btn-light" href="<?php echo esc_url( $shop ); ?>"><?php esc_html_e( 'Shop the collection', 'gulnum-luxe' ); ?></a>
-				<a class="gl-btn gl-btn-outline-light" href="<?php echo esc_url( $contact ? get_permalink( $contact ) : gl_wa_url() ); ?>"><?php esc_html_e( 'Contact us', 'gulnum-luxe' ); ?></a>
-			</div>
-		</div>
-	</section>
+		<section class="gl-ab-contact" aria-labelledby="gl-ab-contact-h">
+			<h2 id="gl-ab-contact-h" class="gl-ab-label"><?php esc_html_e( 'Contact us', 'gulnum-luxe' ); ?></h2>
+			<ul>
+				<li><strong><?php esc_html_e( 'Email:', 'gulnum-luxe' ); ?></strong> <a href="mailto:<?php echo esc_attr( gl( 'email' ) ); ?>"><?php echo esc_html( gl( 'email' ) ); ?></a></li>
+				<li><strong><?php esc_html_e( 'WhatsApp:', 'gulnum-luxe' ); ?></strong> <a href="<?php echo esc_url( gl_wa_url() ); ?>" target="_blank" rel="noopener"><?php echo esc_html( gl( 'phone' ) ); ?></a></li>
+				<?php if ( $contact ) : ?><li><a href="<?php echo esc_url( get_permalink( $contact ) ); ?>"><?php esc_html_e( 'Send us a message', 'gulnum-luxe' ); ?></a></li><?php endif; ?>
+			</ul>
+		</section>
+	</div>
 </main>
 <?php
 get_footer();

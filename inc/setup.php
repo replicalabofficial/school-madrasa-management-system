@@ -33,7 +33,7 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		wp_enqueue_style( 'gl-fonts', 'https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap', array(), null );
+		wp_enqueue_style( 'gl-fonts', 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500;600&display=swap', array(), null );
 		wp_enqueue_style( 'gl-site', GL_URI . '/assets/css/site.css', array(), GL_VERSION );
 		$deps = array();
 		if ( class_exists( 'WooCommerce' ) ) {

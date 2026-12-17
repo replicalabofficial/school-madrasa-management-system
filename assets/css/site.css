@@ -872,3 +872,28 @@ html body .gl-sizes .gl-size-link{margin: 0;}
 html body .woocommerce div.product form.cart{display: flex; flex-direction: row; flex-wrap: wrap; align-items: stretch;}
 html body .screen-reader-text{position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;}
 html body .gl-banner::after{background: linear-gradient(180deg, transparent 75%, rgba(0, 0, 0, .25));}
+html body .gl-ab{--serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;}
+html body .gl-ab-wrap{width: 100%; max-width: 860px; margin: 0 auto; padding: 0 20px;}
+html body .gl-ab-head{padding: clamp(36px, 5vw, 70px) 0 clamp(30px, 4vw, 50px); text-align: center; border-bottom: 1px solid var(--line);}
+html body .gl-ab-head .gl-crumbs{justify-content: center;}
+html body .gl-ab-title{margin: 14px 0 22px; font-family: var(--serif); font-size: clamp(40px, 6vw, 68px); font-weight: 500; line-height: 1.05; letter-spacing: .01em; color: var(--black);}
+html body .gl-ab-lead{margin: 0 auto; max-width: 64ch; font-size: clamp(16px, 1.5vw, 18px); line-height: 1.85; color: #444;}
+html body .gl-ab-body{padding-top: clamp(40px, 5vw, 70px); padding-bottom: clamp(56px, 7vw, 100px);}
+html body .gl-ab-body p{margin: 0 0 16px; font-size: 17px; line-height: 1.85; color: #3d3d3d;}
+html body .gl-ab-sec{margin-bottom: clamp(36px, 4.5vw, 56px);}
+html body .gl-ab-label{margin: 0 0 14px; font-family: var(--serif); font-size: clamp(26px, 2.8vw, 34px); font-weight: 600; line-height: 1.2; color: var(--black);}
+html body .gl-ab-h2{margin: 0 0 18px; font-family: var(--serif); font-size: clamp(28px, 3.4vw, 42px); font-weight: 500; line-height: 1.15; color: var(--black);}
+html body .gl-ab-trust{margin: 0 0 clamp(36px, 4.5vw, 56px); padding: clamp(30px, 4vw, 48px); background: var(--rose-mist); text-align: center;}
+html body .gl-ab-kicker{margin: 0 0 6px !important; font-size: 13px !important; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--rose-deep) !important;}
+html body .gl-ab-list{list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; text-align: left;}
+@media (min-width: 700px){html body .gl-ab-list{grid-template-columns: 1fr 1fr; gap: 12px 30px;}}
+html body .gl-ab-list li{display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #fff; font-size: 15px;}
+html body .gl-ab-list svg{flex: none; color: var(--rose);}
+html body .gl-ab-join{margin: 0 0 clamp(36px, 4.5vw, 56px); padding: clamp(26px, 3.4vw, 40px); border: 1px solid var(--line); text-align: center;}
+html body .gl-ab-join .gl-btn{gap: 10px; margin-top: 6px;}
+html body .gl-ab-contact{padding-top: clamp(26px, 3vw, 36px); border-top: 1px solid var(--line);}
+html body .gl-ab-contact ul{list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 16px;}
+html body .gl-ab-contact a{color: var(--black); text-decoration: underline; text-underline-offset: 3px;}
+html body .gl-crumbs{display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--muted);}
+html body .gl-crumbs a{color: var(--muted);}
+html body .gl-crumbs a:hover{color: var(--black);}

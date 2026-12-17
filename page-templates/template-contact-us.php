@@ -33,7 +33,7 @@ get_header();
 			<aside class="gl-c2-info">
 				<div class="gl-c2-block">
 					<h2 class="gl-c2-h"><?php esc_html_e( 'Information about us', 'gulnum-luxe' ); ?></h2>
-					<p><?php esc_html_e( 'Gulnum is a Pakistani women\'s clothing label for everyday eastern wear. We design printed frocks and coat sets in soft, breathable fabrics, finished with neat stitching and delivered ready to wear.', 'gulnum-luxe' ); ?></p>
+					<p><?php esc_html_e( 'Gulnum is a Pakistani women\'s clothing label for everyday eastern wear. We design printed Frocks and Coat Sets in soft, breathable fabrics, finished with neat stitching and delivered ready to wear.', 'gulnum-luxe' ); ?></p>
 					<p><?php esc_html_e( 'Every order is checked by hand before it is packed. If the size is not right, we exchange it within 30 days of delivery.', 'gulnum-luxe' ); ?></p>
 				</div>
 
