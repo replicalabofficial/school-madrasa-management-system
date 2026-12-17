@@ -37,18 +37,10 @@ $contact = get_page_by_path( 'contact-us' );
 			<p><?php esc_html_e( 'Quality is checked at every step, from the first print to the parcel at your door. If something is not right, we make it right.', 'gulnum-luxe' ); ?></p>
 		</section>
 
-		<section class="gl-ab-trust" aria-labelledby="gl-ab-trust-h">
-			<p class="gl-ab-kicker"><?php esc_html_e( 'Trusted by women across Pakistan', 'gulnum-luxe' ); ?></p>
-			<h2 id="gl-ab-trust-h" class="gl-ab-h2"><?php esc_html_e( 'Style that fits your every day', 'gulnum-luxe' ); ?></h2>
-			<ul class="gl-ab-list">
-				<li><?php echo gl_icon( 'swap', 20 ); // phpcs:ignore ?><?php esc_html_e( 'Easy 30-day size exchange', 'gulnum-luxe' ); ?></li>
-				<li><?php echo gl_icon( 'cash', 20 ); // phpcs:ignore ?><?php esc_html_e( 'Cash on delivery available', 'gulnum-luxe' ); ?></li>
-				<li><?php echo gl_icon( 'truck', 20 ); // phpcs:ignore ?><?php esc_html_e( 'Ships across Pakistan', 'gulnum-luxe' ); ?></li>
-				<li><?php echo gl_icon( 'check', 20 ); // phpcs:ignore ?><?php esc_html_e( 'Every order checked by hand', 'gulnum-luxe' ); ?></li>
-				<li><?php echo gl_icon( 'wa', 20 ); // phpcs:ignore ?><?php esc_html_e( 'Help on WhatsApp before and after you order', 'gulnum-luxe' ); ?></li>
-			</ul>
-		</section>
 
+	</div>
+	<?php gl_trust_section(); ?>
+	<div class="gl-ab-wrap gl-ab-body gl-ab-body2">
 		<section class="gl-ab-join" aria-labelledby="gl-ab-join-h">
 			<h2 id="gl-ab-join-h" class="gl-ab-label"><?php esc_html_e( 'Get the latest styles first', 'gulnum-luxe' ); ?></h2>
 			<p><?php esc_html_e( 'Join our WhatsApp list and we will send you new arrivals and sale dates before anyone else.', 'gulnum-luxe' ); ?></p>

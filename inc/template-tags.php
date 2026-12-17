@@ -36,6 +36,7 @@ function gl_icon( $name, $size = 20 ) {
 		'cash'   => '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/>',
 		'star'   => '<path d="m12 3.2 2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.4-4.2 6-.9z"/>',
 		'check'  => '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+		'lock'   => '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
 		'insta'  => '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8"/>',
 		'fb'     => '<path d="M14.5 8.5h2.5V5h-2.5a4 4 0 0 0-4 4v2H8v3.5h2.5V21H14v-6.5h2.6l.4-3.5h-3V9.3c0-.5.3-.8.5-.8z"/>',
 		'arrow'  => '<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -233,4 +234,45 @@ function gl_split_words( $text ) {
 		$out[] = '<span class="gl-w"><span style="--i:' . (int) $i . '">' . esc_html( $w ) . '</span></span>';
 	}
 	return implode( ' ', $out );
+}
+
+/**
+ * "Trusted by Pakistan" band: heading, three highlight boxes, store promises.
+ * Numbers are facts about the store's service, not invented sales figures.
+ * They can be changed with the gl_trust_stats filter.
+ */
+function gl_trust_section() {
+	$stats = apply_filters(
+		'gl_trust_stats',
+		array(
+			array( '30', __( 'days', 'gulnum-luxe' ), __( 'to exchange your size', 'gulnum-luxe' ), __( 'from the day your order arrives', 'gulnum-luxe' ) ),
+			array( '100', '%', __( 'orders checked by hand', 'gulnum-luxe' ), __( 'before every parcel leaves us', 'gulnum-luxe' ) ),
+			array( '4', __( 'sizes', 'gulnum-luxe' ), __( 'S, M, L and XL', 'gulnum-luxe' ), __( 'with size help on WhatsApp', 'gulnum-luxe' ) ),
+		)
+	);
+	?>
+	<section class="gl-trust" aria-labelledby="gl-trust-h">
+		<div class="gl-wrap gl-trust-in">
+			<p class="gl-trust-pill"><span aria-hidden="true"></span><?php esc_html_e( 'Trusted by Pakistan', 'gulnum-luxe' ); ?></p>
+			<h2 id="gl-trust-h" class="gl-trust-h"><?php esc_html_e( 'Style that moves with you', 'gulnum-luxe' ); ?></h2>
+			<p class="gl-trust-sub"><?php esc_html_e( 'Women across Pakistan choose Gulnum for comfortable eastern wear, at prices that make sense.', 'gulnum-luxe' ); ?></p>
+			<div class="gl-trust-stats">
+				<?php foreach ( $stats as $s ) : ?>
+					<div class="gl-trust-stat">
+						<p class="gl-trust-num"><span class="gl-count" data-to="<?php echo esc_attr( $s[0] ); ?>"><?php echo esc_html( $s[0] ); ?></span><small><?php echo esc_html( $s[1] ); ?></small></p>
+						<p class="gl-trust-lbl"><?php echo esc_html( $s[2] ); ?></p>
+						<p class="gl-trust-note"><?php echo esc_html( $s[3] ); ?></p>
+					</div>
+				<?php endforeach; ?>
+			</div>
+			<ul class="gl-trust-list">
+				<li><?php echo gl_icon( 'check', 18 ); // phpcs:ignore ?><?php esc_html_e( 'Easy 30-day exchange', 'gulnum-luxe' ); ?></li>
+				<li><?php echo gl_icon( 'lock', 18 ); // phpcs:ignore ?><?php esc_html_e( 'Secure checkout', 'gulnum-luxe' ); ?></li>
+				<li><?php echo gl_icon( 'cash', 18 ); // phpcs:ignore ?><?php esc_html_e( 'Cash on delivery available', 'gulnum-luxe' ); ?></li>
+				<li><?php echo gl_icon( 'truck', 18 ); // phpcs:ignore ?><?php esc_html_e( 'Ships across Pakistan', 'gulnum-luxe' ); ?></li>
+			</ul>
+			<p class="gl-trust-foot"><?php esc_html_e( 'Questions before you order? We reply on WhatsApp.', 'gulnum-luxe' ); ?> <a href="<?php echo esc_url( gl_wa_url() ); ?>" target="_blank" rel="noopener"><?php echo esc_html( gl( 'phone' ) ); ?></a></p>
+		</div>
+	</section>
+	<?php
 }

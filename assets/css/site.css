@@ -897,3 +897,30 @@ html body .gl-ab-contact a{color: var(--black); text-decoration: underline; text
 html body .gl-crumbs{display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--muted);}
 html body .gl-crumbs a{color: var(--muted);}
 html body .gl-crumbs a:hover{color: var(--black);}
+html body{--serif: "Cormorant Garamond", Georgia, "Times New Roman", serif; --gold: #d6b56d;}
+html body .gl-trust{position: relative; overflow: hidden; padding: clamp(60px, 8vw, 110px) 0; color: #fff; text-align: center; background: radial-gradient(ellipse 70% 60% at 50% 0%, #3a1a2c 0%, rgba(58,26,44,0) 70%), #0d0a0c;}
+html body .gl-trust-in{max-width: 1000px;}
+html body .gl-trust-pill{display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; padding: 9px 22px; border: 1px solid rgba(214,181,109,.55); border-radius: 999px; color: var(--gold); font-size: 14px; letter-spacing: .04em;}
+html body .gl-trust-pill span{width: 7px; height: 7px; border-radius: 50%; background: var(--gold);}
+html body .gl-trust-h{margin: 0 0 16px; font-family: var(--serif); font-size: clamp(36px, 5vw, 62px); font-style: italic; font-weight: 600; line-height: 1.08; color: #fff;}
+html body .gl-trust-sub{margin: 0 auto 44px; max-width: 46ch; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.65; color: rgba(255,255,255,.88);}
+html body .gl-trust-stats{display: grid; gap: 16px; margin-bottom: 40px;}
+@media (min-width: 760px){html body .gl-trust-stats{grid-template-columns: repeat(3, 1fr); gap: 20px;}}
+html body .gl-trust-stat{padding: 36px 22px 32px; border: 1px solid rgba(214,181,109,.35); background: rgba(255,255,255,.02); transition: border-color .4s, transform .4s var(--ease);}
+html body .gl-trust-stat:hover{border-color: var(--gold); transform: translateY(-3px);}
+html body .gl-trust-num{margin: 0 0 10px; font-family: var(--serif); font-size: clamp(52px, 6vw, 72px); font-weight: 600; line-height: 1; color: var(--gold);}
+html body .gl-trust-num small{margin-left: 6px; font-size: .5em; font-weight: 600;}
+html body .gl-trust-lbl{margin: 0 0 4px; font-size: 17px; font-weight: 600; color: #fff;}
+html body .gl-trust-note{margin: 0; font-size: 15px; color: rgba(255,255,255,.8);}
+html body .gl-trust-list{list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 32px;}
+html body .gl-trust-list li{display: inline-flex; align-items: center; gap: 10px; font-size: 16px; color: #fff;}
+html body .gl-trust-list svg{color: var(--gold);}
+html body .gl-trust-foot{margin: 0; font-size: 15px; color: rgba(255,255,255,.85);}
+html body .gl-trust-foot a{color: var(--gold); text-decoration: underline; text-underline-offset: 3px;}
+html body .gl-ab-body2{padding-top: clamp(48px, 6vw, 80px);}
+html body .gl-title{font-family: var(--serif); font-size: clamp(28px, 3vw, 38px); font-weight: 600; letter-spacing: .01em; text-transform: none;}
+html body .gl-c2-title, html body .gl-banner-title, html body .gl-story-h, html body .gl-drops-h, html body .woocommerce-products-header__title, html body .woocommerce div.product .product_title, html body .page-title, html body .gl-page h1, html body .gl-page-hero .gl-h1{font-family: var(--serif); text-transform: none; letter-spacing: .01em; font-weight: 600;}
+html body .gl-c2-title{font-size: clamp(36px, 5vw, 58px);}
+html body .woocommerce div.product .product_title{font-size: clamp(28px, 3vw, 38px);}
+html body .gl-tile-name{font-family: var(--serif); font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; letter-spacing: .02em; text-transform: none;}
+@media (prefers-reduced-motion: reduce){html body .gl-trust-stat{transition: none;}}

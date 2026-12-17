@@ -83,6 +83,7 @@ $tiles    = gl_category_tiles();
 		</div>
 	</section>
 	<?php endif; ?>
+	<?php gl_trust_section(); ?>
 </main>
 <?php
 get_footer();
