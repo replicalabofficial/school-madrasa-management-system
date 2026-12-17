@@ -970,3 +970,11 @@ html body .gl-nav a, html body .gl-nav-link{font-size: 13px; letter-spacing: .16
 html body p{text-wrap: pretty;}
 html body h1, html body h2, html body h3{text-wrap: balance;}
 @media (max-width: 599px){html body .gl-row-head{gap: 12px;} html body .gl-row-head .gl-sec-sub{font-size: 13px;}}
+/* Header logo: larger, richer gold for contrast on the pearl background */
+html body .gl-header .gl-logo{--lh: 54px;}
+html body .gl-header.is-stuck .gl-logo{--lh: 44px;}
+@media (min-width: 1100px){html body .gl-header .gl-logo{--lh: 80px;}
+html body .gl-header.is-stuck .gl-logo{--lh: 58px;}}
+html body .gl-header .gl-logo-box img{filter: brightness(.7) contrast(1.5) saturate(1.6) sepia(.15) drop-shadow(0 1px 0 rgba(255,255,255,.7));}
+html body .gl-header .gl-logo{transition: transform .4s var(--ease);}
+html body .gl-header .gl-logo:hover{transform: scale(1.03);}
