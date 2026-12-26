@@ -179,7 +179,7 @@ function gl_review_submit() {
 add_action( 'admin_post_gl_review', 'gl_review_submit' );
 add_action( 'admin_post_nopriv_gl_review', 'gl_review_submit' );
 
-function gl_review_form() {
+function gl_review_form( $item = '' ) {
 	$state = isset( $_GET['gl_review'] ) ? sanitize_key( wp_unslash( $_GET['gl_review'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	$msgs  = array(
 		'thanks'  => array( 'ok', __( 'Thank you! Your review is now on the site.', 'gulnum-luxe' ) ),
@@ -211,7 +211,7 @@ function gl_review_form() {
 			<div class="gl-form-grid">
 				<p><label for="gl_rv_name"><?php esc_html_e( 'Your name', 'gulnum-luxe' ); ?> *</label><input id="gl_rv_name" name="gl_rv_name" type="text" required maxlength="40" autocomplete="name"></p>
 				<p><label for="gl_rv_city"><?php esc_html_e( 'City', 'gulnum-luxe' ); ?></label><input id="gl_rv_city" name="gl_rv_city" type="text" maxlength="40" placeholder="<?php esc_attr_e( 'Karachi, Lahore…', 'gulnum-luxe' ); ?>"></p>
-				<p class="gl-span"><label for="gl_rv_item"><?php esc_html_e( 'What did you buy?', 'gulnum-luxe' ); ?></label><input id="gl_rv_item" name="gl_rv_item" type="text" maxlength="80" list="gl-rv-products"></p>
+				<p class="gl-span"><label for="gl_rv_item"><?php esc_html_e( 'What did you buy?', 'gulnum-luxe' ); ?></label><input id="gl_rv_item" name="gl_rv_item" type="text" maxlength="80" list="gl-rv-products" value="<?php echo esc_attr( $item ); ?>"></p>
 				<p class="gl-span"><label for="gl_rv_text"><?php esc_html_e( 'Your review', 'gulnum-luxe' ); ?> *</label><textarea id="gl_rv_text" name="gl_rv_text" rows="4" required minlength="10" maxlength="600"></textarea></p>
 			</div>
 			<?php
@@ -229,3 +229,120 @@ function gl_review_form() {
 	</details>
 	<?php
 }
+
+
+/**
+ * Customer Voice block: reviews wall plus "Write a review" form. Used on the homepage
+ * and on every product page, so there is one review system for the whole site.
+ */
+function gl_customer_voice( $item = '' ) {
+	$reviews = gl_get_reviews( 20 );
+	?>
+	<section class="gl-section gl-reviews" aria-labelledby="gl-reviews-title">
+		<div class="gl-wrap">
+			<div class="gl-sec-head">
+				<h2 id="gl-reviews-title" class="gl-title"><?php esc_html_e( 'Customer Voice', 'gulnum-luxe' ); ?></h2>
+				<p class="gl-sec-sub"><?php esc_html_e( 'Customer Reviews', 'gulnum-luxe' ); ?></p>
+			</div>
+			<?php if ( $reviews ) : ?>
+				<?php $roll = count( $reviews ) > 3; ?>
+				<div class="gl-rv-wall<?php echo $roll ? ' is-roll' : ''; ?>">
+					<div class="gl-rv-track">
+						<?php for ( $k = 0; $k < ( $roll ? 2 : 1 ); $k++ ) : ?>
+							<?php foreach ( $reviews as $r ) : ?>
+								<figure class="gl-review"<?php echo $k ? ' aria-hidden="true"' : ''; ?>>
+									<?php echo gl_stars( $r['rating'] ); // phpcs:ignore ?>
+									<blockquote><p><?php echo esc_html( wp_trim_words( $r['text'], 40 ) ); ?></p></blockquote>
+									<figcaption><strong><?php echo esc_html( $r['name'] ); ?></strong><?php if ( $r['city'] ) : ?>, <?php echo esc_html( $r['city'] ); ?><?php endif; ?><?php if ( ! empty( $r['item'] ) ) : ?><span class="gl-review-item"><?php echo esc_html( $r['item'] ); ?></span><?php endif; ?></figcaption>
+								</figure>
+							<?php endforeach; ?>
+						<?php endfor; ?>
+					</div>
+				</div>
+			<?php else : ?>
+				<p class="gl-reviews-empty-text"><?php esc_html_e( 'Bought from Gulnum? Be the first to share how you liked it.', 'gulnum-luxe' ); ?></p>
+			<?php endif; ?>
+			<div class="gl-rv-write"><?php gl_review_form( $item ); ?></div>
+		</div>
+	</section>
+	<?php
+}
+
+/* ---------- WP Admin → Reviews: show / hide each review ---------- */
+add_filter(
+	'manage_gulnum_review_posts_columns',
+	function ( $c ) {
+		$new = array();
+		foreach ( $c as $k => $v ) {
+			$new[ $k ] = $v;
+			if ( 'title' === $k ) {
+				$new['gl_vis']   = __( 'On website', 'gulnum-luxe' );
+				$new['gl_stars'] = __( 'Stars', 'gulnum-luxe' );
+				$new['gl_item']  = __( 'Bought', 'gulnum-luxe' );
+			}
+		}
+		return $new;
+	}
+);
+add_action(
+	'manage_gulnum_review_posts_custom_column',
+	function ( $col, $id ) {
+		if ( 'gl_vis' === $col ) {
+			$on  = 'publish' === get_post_status( $id );
+			$url = wp_nonce_url( admin_url( 'admin-post.php?action=gl_review_toggle&id=' . $id ), 'gl_rv_toggle_' . $id );
+			echo $on ? '<strong style="color:#1d7a3a">' . esc_html__( 'Shown', 'gulnum-luxe' ) . '</strong>' : '<strong style="color:#a33">' . esc_html__( 'Hidden', 'gulnum-luxe' ) . '</strong>';
+			echo '<br><a class="button button-small" style="margin-top:4px" href="' . esc_url( $url ) . '">' . ( $on ? esc_html__( 'Hide', 'gulnum-luxe' ) : esc_html__( 'Show', 'gulnum-luxe' ) ) . '</a>';
+		} elseif ( 'gl_stars' === $col ) {
+			$r = (int) get_post_meta( $id, '_gulnum_review_rating', true );
+			echo esc_html( str_repeat( '★', max( 1, min( 5, $r ? $r : 5 ) ) ) );
+		} elseif ( 'gl_item' === $col ) {
+			echo esc_html( get_post_meta( $id, '_gulnum_review_item', true ) );
+			$c = get_post_meta( $id, '_gulnum_review_city', true );
+			echo $c ? '<br><span style="color:#777">' . esc_html( $c ) . '</span>' : '';
+		}
+	},
+	10,
+	2
+);
+function gl_review_set_visible( $id, $show ) {
+	if ( 'gulnum_review' !== get_post_type( $id ) || ! current_user_can( 'edit_post', $id ) ) {
+		return;
+	}
+	wp_update_post( array( 'ID' => $id, 'post_status' => $show ? 'publish' : 'draft' ) );
+}
+add_action(
+	'admin_post_gl_review_toggle',
+	function () {
+		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
+		check_admin_referer( 'gl_rv_toggle_' . $id );
+		gl_review_set_visible( $id, 'publish' !== get_post_status( $id ) );
+		do_action( 'litespeed_purge_all' );
+		wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url( 'edit.php?post_type=gulnum_review' ) );
+		exit;
+	}
+);
+add_filter(
+	'bulk_actions-edit-gulnum_review',
+	function ( $a ) {
+		$a['gl_show'] = __( 'Show on website', 'gulnum-luxe' );
+		$a['gl_hide'] = __( 'Hide from website', 'gulnum-luxe' );
+		return $a;
+	}
+);
+add_filter(
+	'handle_bulk_actions-edit-gulnum_review',
+	function ( $to, $action, $ids ) {
+		if ( in_array( $action, array( 'gl_show', 'gl_hide' ), true ) ) {
+			foreach ( $ids as $id ) {
+				gl_review_set_visible( (int) $id, 'gl_show' === $action );
+			}
+			do_action( 'litespeed_purge_all' );
+		}
+		return $to;
+	},
+	10,
+	3
+);
+// Purge the page cache whenever a review is changed in WP Admin, so the site updates at once.
+add_action( 'save_post_gulnum_review', function () { do_action( 'litespeed_purge_all' ); }, 99 );
+add_action( 'trashed_post', function ( $id ) { if ( 'gulnum_review' === get_post_type( $id ) ) { do_action( 'litespeed_purge_all' ); } } );

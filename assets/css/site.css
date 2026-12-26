@@ -1111,3 +1111,17 @@ html body .woocommerce div.product form.cart .single_add_to_cart_button{display:
 html body .woocommerce div.product form.cart .single_add_to_cart_button .gl-atc-ic{flex: none;}
 html body .woocommerce div.product form.cart .single_add_to_cart_button.is-pick{opacity: .92;}
 html body .woocommerce div.product form.cart .single_add_to_cart_button.is-ready{opacity: 1;}
+/* Product page: Customer Voice sits full width under the product */
+html body .woocommerce div.product > .gl-reviews{grid-column: 1 / -1; margin-top: clamp(20px, 4vw, 50px); padding-left: 0; padding-right: 0; border-top: 1px solid var(--line);}
+html body .woocommerce div.product > .gl-reviews .gl-wrap{padding-left: 0; padding-right: 0;}
+html body .woocommerce div.product .related, html body .woocommerce div.product .upsells{display: none !important;}
+/* Gallery "Previous / Next" become arrow buttons on the picture */
+html body .woocommerce div.product .woocommerce-product-gallery{position: relative;}
+html body .woocommerce-product-gallery .flex-direction-nav{list-style: none; margin: 0; padding: 0;}
+html body .woocommerce-product-gallery .flex-direction-nav li{margin: 0; padding: 0;}
+html body .woocommerce-product-gallery .flex-direction-nav a{position: absolute; top: 40%; z-index: 5; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(252,248,244,.92); box-shadow: 0 4px 14px -6px rgba(0,0,0,.35); font-size: 0; color: transparent; overflow: hidden; text-decoration: none;}
+html body .woocommerce-product-gallery .flex-direction-nav a::before{content: "‹"; font-size: 28px; line-height: 1; color: var(--black);}
+html body .woocommerce-product-gallery .flex-direction-nav a.flex-next::before{content: "›";}
+html body .woocommerce-product-gallery .flex-direction-nav a.flex-prev{left: 12px;}
+html body .woocommerce-product-gallery .flex-direction-nav a.flex-next{right: 12px;}
+html body .woocommerce-product-gallery .flex-direction-nav a.flex-disabled{opacity: .35; pointer-events: none;}

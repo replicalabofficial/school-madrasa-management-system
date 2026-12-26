@@ -209,9 +209,21 @@ add_action(
 	35
 );
 
-// No reviews section on product pages; reviews live in Customer Voice on the homepage.
+// One review system for the whole site: the same Customer Voice block on product pages as on the homepage.
 add_filter( 'woocommerce_product_tabs', function ( $t ) { unset( $t['reviews'] ); return $t; }, 99 );
-add_filter( 'woocommerce_product_related_products_heading', function () { return __( 'You might also like', 'gulnum-luxe' ); } );
+add_filter( 'comments_open', function ( $open, $id ) { return 'product' === get_post_type( $id ) ? false : $open; }, 20, 2 );
+add_action(
+	'woocommerce_after_single_product_summary',
+	function () {
+		if ( function_exists( 'gl_customer_voice' ) ) {
+			gl_customer_voice( get_the_title() );
+		}
+	},
+	12
+);
+// No "You might also like" products under the product.
+remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_related_products', 20 );
+add_action( 'wp', function () { remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_related_products', 20 ); }, 30 );
 
 // No quantity box on the product page; one piece per click, like most fashion stores.
 add_filter(
