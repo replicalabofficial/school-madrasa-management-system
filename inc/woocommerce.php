@@ -457,7 +457,7 @@ add_action(
 		}
 		echo '<fieldset class="gl-sizes"><legend>' . esc_html__( 'Size', 'gulnum-luxe' ) . ' <span class="gl-size-chosen" aria-live="polite"></span></legend><div class="gl-size-opts">';
 		foreach ( gl_sizes() as $sz ) {
-			echo '<label class="gl-size-opt"><input type="radio" name="gl_size" value="' . esc_attr( $sz ) . '" required><span>' . esc_html( $sz ) . '</span></label>';
+			echo '<label class="gl-size-opt" tabindex="0" role="radio"><input type="radio" name="gl_size" value="' . esc_attr( $sz ) . '" tabindex="-1"><span>' . esc_html( $sz ) . '</span></label>';
 		}
 		echo '</div>';
 		gl_size_guide_link();

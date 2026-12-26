@@ -999,3 +999,11 @@ html body .gl-header .gl-logo:hover{transform: none;}
 html body .gl-header .gl-logo-box{height: calc(var(--lh) * 1.06); width: calc(var(--lh) * 2.43);}
 html body .gl-header .gl-logo-box img{left: calc(var(--lh) * -1.2072); top: calc(var(--lh) * -.4828);}
 html body .gl-header .gl-logo-box::after{-webkit-mask-position: calc(var(--lh) * -1.2072) calc(var(--lh) * -.4828); mask-position: calc(var(--lh) * -1.2072) calc(var(--lh) * -.4828);}
+/* Product page: no sticky summary (the taller header covered it), size buttons always clickable */
+html body .woocommerce div.product div.summary{position: static !important; top: auto !important;}
+html body .gl-sizes, html body .gl-size-opts, html body .gl-size-opt, html body .gl-size-opt span{position: relative; z-index: 3; pointer-events: auto !important;}
+html body .gl-size-opt input{position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; margin: 0 !important; opacity: 0 !important; cursor: pointer; z-index: 1; -webkit-appearance: none; appearance: none;}
+html body .gl-size-opt span{z-index: 0;}
+html body .gl-size-opt.is-on span, html body .gl-size-opt input:checked + span{background: var(--black) !important; border-color: var(--black) !important; color: #fff !important;}
+html body .gl-size-opt:focus-visible span{outline: 2px solid var(--rose); outline-offset: 2px;}
+html body .woocommerce div.product form.cart .single_add_to_cart_button{position: relative; z-index: 3; pointer-events: auto !important;}

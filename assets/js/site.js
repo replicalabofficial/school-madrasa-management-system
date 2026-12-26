@@ -193,25 +193,37 @@
 	if (window.jQuery) {
 		window.jQuery(document.body).on('added_to_cart', function () { openCart(); });
 	}
-	/* Product page "Add to cart" without reloading, then open the drawer */
+	/* Product page: size buttons. Clicking a size always selects it, even if another script or style gets in the way. */
 	var pform = $('form.cart');
-	if (pform && cd && window.jQuery && window.fetch && !pform.classList.contains('grouped_form')) {
+	var pickSize = function (opt) {
+		var inp = $('input[name="gl_size"]', opt); if (!inp) return;
+		$$('.gl-size-opt', opt.parentNode).forEach(function (o) { o.classList.remove('is-on'); });
+		inp.checked = true; opt.classList.add('is-on');
+		var fs = opt.closest('.gl-sizes');
+		if (fs) { fs.classList.remove('is-err'); var er = $('.gl-size-err', fs); if (er) er.hidden = true; var c = $('.gl-size-chosen', fs); if (c) c.textContent = inp.value; }
+	};
+	document.addEventListener('click', function (e) {
+		var opt = e.target.closest('.gl-size-opt');
+		if (opt) pickSize(opt);
+	});
+	document.addEventListener('keydown', function (e) {
+		var opt = e.target.closest && e.target.closest('.gl-size-opt');
+		if (opt && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); pickSize(opt); }
+	});
+	/* Before "Add to cart" is sent, make sure a size is chosen. The form then submits normally. */
+	if (pform) {
 		pform.addEventListener('submit', function (e) {
-			var btn = $('.single_add_to_cart_button', pform);
-			if (!btn || btn.classList.contains('disabled')) return;
 			var szs = $('.gl-sizes', pform);
-			if (szs && !$('input[name="gl_size"]:checked', pform)) { e.preventDefault(); var er = $('.gl-size-err', szs); if (er) er.hidden = false; szs.classList.add('is-err'); return; }
-			e.preventDefault();
-			var fd = new FormData(pform);
-			if (!fd.get('add-to-cart') && btn.value) fd.append('add-to-cart', btn.value);
-			btn.classList.add('loading');
-			fetch(window.location.href, { method: 'POST', body: fd, credentials: 'same-origin' }).then(function () {
-				window.jQuery(document.body).trigger('wc_fragment_refresh');
-				window.jQuery(document.body).one('wc_fragments_refreshed', function () { btn.classList.remove('loading'); openCart(); });
-				setTimeout(function () { btn.classList.remove('loading'); }, 4000);
-			}).catch(function () { btn.classList.remove('loading'); pform.submit(); });
+			if (szs && !$('input[name="gl_size"]:checked', pform)) {
+				e.preventDefault();
+				var er = $('.gl-size-err', szs); if (er) er.hidden = false; szs.classList.add('is-err');
+				szs.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+			}
 		});
 	}
+	/* After a product is added on its own page, open the cart drawer */
+	var added = $('.woocommerce-message');
+	if (added && cd && pform && $('a[href*="cart"]', added)) { setTimeout(openCart, 300); }
 
 	document.addEventListener('change', function (e) {
 		if (e.target.name === 'gl_size') { var fs = e.target.closest('.gl-sizes'); if (fs) { fs.classList.remove('is-err'); var er = $('.gl-size-err', fs); if (er) er.hidden = true; var c = $('.gl-size-chosen', fs); if (c) c.textContent = e.target.value; } }
