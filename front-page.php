@@ -35,7 +35,6 @@ $tiles    = gl_category_tiles();
 		<div class="gl-wrap">
 			<div class="gl-sec-head">
 				<h2 id="gl-cats-title" class="gl-title"><?php esc_html_e( 'Shop by Category', 'gulnum-luxe' ); ?></h2>
-				<p class="gl-sec-sub"><?php esc_html_e( 'Two styles, made for every day', 'gulnum-luxe' ); ?></p>
 			</div>
 			<div class="gl-tiles">
 				<?php foreach ( $tiles as $t ) : ?>
