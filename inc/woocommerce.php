@@ -133,22 +133,22 @@ add_action(
 		echo '</ul>';
 
 		$desc = $product ? $product->get_description() : '';
-		echo '<div class="gl-acc">';
+		echo '<div class="gl-pdp-acc">';
 		if ( '' !== trim( wp_strip_all_tags( $desc ) ) ) {
-			echo '<details open><summary>' . esc_html__( 'Description', 'gulnum-luxe' ) . '</summary><div class="gl-acc-body">' . wp_kses_post( wpautop( gl_strip_codes( $desc ) ) ) . '</div></details>';
+			echo '<details open><summary>' . esc_html__( 'Description', 'gulnum-luxe' ) . '</summary><div class="gl-pdp-acc-body">' . wp_kses_post( wpautop( gl_strip_codes( $desc ) ) ) . '</div></details>';
 		}
-		echo '<details><summary>' . esc_html__( 'Delivery', 'gulnum-luxe' ) . '</summary><div class="gl-acc-body"><ul>';
+		echo '<details><summary>' . esc_html__( 'Delivery', 'gulnum-luxe' ) . '</summary><div class="gl-pdp-acc-body"><ul>';
 		echo '<li>' . esc_html__( 'Delivery usually takes 2–3 working days in major cities and 3–5 working days in other areas of Pakistan.', 'gulnum-luxe' ) . '</li>';
 		echo '<li>' . esc_html__( 'Cash on delivery is available on all orders.', 'gulnum-luxe' ) . '</li>';
 		echo '<li>' . esc_html( sprintf( __( 'Delivery charge: %s per order.', 'gulnum-luxe' ), wp_strip_all_tags( gl_money( gl( 'ship_fee' ) ) ) ) ) . '</li>';
 		echo '</ul></div></details>';
 		$ret = get_page_by_path( 'returns-exchange' );
-		echo '<details><summary>' . esc_html__( 'Returns & Exchange', 'gulnum-luxe' ) . '</summary><div class="gl-acc-body"><p>' . esc_html__( 'If the size is not right, you can exchange it within 30 days of delivery. Items must be unworn, with tags attached.', 'gulnum-luxe' ) . '</p>';
+		echo '<details><summary>' . esc_html__( 'Returns & Exchange', 'gulnum-luxe' ) . '</summary><div class="gl-pdp-acc-body"><p>' . esc_html__( 'If the size is not right, you can exchange it within 30 days of delivery. Items must be unworn, with tags attached.', 'gulnum-luxe' ) . '</p>';
 		if ( $ret ) {
 			echo '<p><a href="' . esc_url( get_permalink( $ret ) ) . '">' . esc_html__( 'Read the full policy', 'gulnum-luxe' ) . '</a></p>';
 		}
 		echo '</div></details>';
-		echo '<details><summary>' . esc_html__( 'Care Instructions', 'gulnum-luxe' ) . '</summary><div class="gl-acc-body"><ul>';
+		echo '<details><summary>' . esc_html__( 'Care Instructions', 'gulnum-luxe' ) . '</summary><div class="gl-pdp-acc-body"><ul>';
 		echo '<li>' . esc_html__( 'Wash gently in cold water, with similar colours.', 'gulnum-luxe' ) . '</li>';
 		echo '<li>' . esc_html__( 'Do not bleach. Dry in the shade.', 'gulnum-luxe' ) . '</li>';
 		echo '<li>' . esc_html__( 'Iron on the reverse side at medium heat.', 'gulnum-luxe' ) . '</li>';
