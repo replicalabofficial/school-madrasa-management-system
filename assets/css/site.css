@@ -1017,3 +1017,6 @@ html body .gl-pdp-acc summary::after{flex: none; margin-left: auto;}
 html body .gl-pdp-badges{display: grid !important;}
 @media (max-width: 420px){html body .gl-pdp-badges{grid-template-columns: repeat(2, 1fr);}}
 html body .gl-pdp-acc-body, html body .gl-pdp-acc-body *{text-transform: none !important; letter-spacing: normal !important; white-space: normal !important; font-weight: 400;}
+html body .gl-card{position: relative; cursor: pointer;}
+html body .gl-card .gl-card-title a::after{content: ""; position: absolute; inset: 0; z-index: 1;}
+html body .gl-card .gl-quick{display: none !important;}

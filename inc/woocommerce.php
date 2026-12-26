@@ -312,18 +312,13 @@ function gl_product_card( $product ) {
 	?>
 	<article class="gl-card">
 		<div class="gl-card-media">
-			<a href="<?php echo esc_url( $url ); ?>" tabindex="-1" aria-hidden="true"><?php echo $img . $alt; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core image markup ?></a>
+			<a href="<?php echo esc_url( $url ); ?>" tabindex="-1" aria-hidden="true" class="gl-card-link"><?php echo $img . $alt; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core image markup ?></a>
 			<?php if ( ! $product->is_in_stock() ) : ?>
 				<span class="gl-badge gl-badge-out"><?php esc_html_e( 'Sold out', 'gulnum-luxe' ); ?></span>
 			<?php elseif ( $product->is_on_sale() ) : ?>
 				<span class="gl-badge gl-badge-sale"><?php esc_html_e( 'Sale', 'gulnum-luxe' ); ?></span>
 			<?php elseif ( gl_is_new( $product ) ) : ?>
 				<span class="gl-badge"><?php esc_html_e( 'New in', 'gulnum-luxe' ); ?></span>
-			<?php endif; ?>
-			<?php if ( $simple ) : ?>
-				<a class="gl-quick add_to_cart_button ajax_add_to_cart" href="<?php echo esc_url( $product->add_to_cart_url() ); ?>" data-product_id="<?php echo (int) $product->get_id(); ?>" data-quantity="1" rel="nofollow" aria-label="<?php echo esc_attr( sprintf( __( 'Add %s to bag', 'gulnum-luxe' ), $product->get_name() ) ); ?>"><?php esc_html_e( 'Add to bag', 'gulnum-luxe' ); ?></a>
-			<?php elseif ( $product->is_in_stock() ) : ?>
-				<a class="gl-quick" href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Choose size', 'gulnum-luxe' ); ?></a>
 			<?php endif; ?>
 		</div>
 		<div class="gl-card-body">
