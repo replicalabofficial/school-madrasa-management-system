@@ -1125,3 +1125,11 @@ html body .woocommerce-product-gallery .flex-direction-nav a.flex-next::before{c
 html body .woocommerce-product-gallery .flex-direction-nav a.flex-prev{left: 12px;}
 html body .woocommerce-product-gallery .flex-direction-nav a.flex-next{right: 12px;}
 html body .woocommerce-product-gallery .flex-direction-nav a.flex-disabled{opacity: .35; pointer-events: none;}
+/* Product page: "Select a size" / "Add to cart" floats at the bottom centre of the screen, like Zellbury */
+html body.single-product div.product form.cart .single_add_to_cart_button{position: fixed !important; left: 50% !important; bottom: 20px; z-index: 80; width: min(540px, calc(100% - 32px)) !important; min-height: 56px; margin: 0 !important; transform: translateX(-50%); box-shadow: 0 14px 34px -12px rgba(43, 13, 30, .55); flex: none !important;}
+html body.single-product div.product form.cart .single_add_to_cart_button:hover{transform: translateX(-50%);}
+html body.single-product{padding-bottom: 96px;}
+html body.single-product .gl-top{bottom: 92px;}
+html body.single-product .ht-ctc, html body.single-product .ht_ctc_chat_greetings_box, html body.single-product .ht-ctc-chat{bottom: 92px !important;}
+@media (max-width: 599px){html body.single-product div.product form.cart .single_add_to_cart_button{bottom: 12px; min-height: 52px;}
+html body.single-product .gl-top, html body.single-product .ht-ctc{bottom: 78px !important;}}
