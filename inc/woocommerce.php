@@ -256,6 +256,14 @@ function gl_mini_cart_html() {
 	if ( ! $cart || $cart->is_empty() ) {
 		echo '<div class="gl-cd-empty"><p>' . esc_html__( 'Your cart is empty.', 'gulnum-luxe' ) . '</p><a class="gl-btn" href="' . esc_url( gl_shop_url() ) . '">' . esc_html__( 'Continue shopping', 'gulnum-luxe' ) . '</a></div>';
 	} else {
+		$free = (float) gl( 'free_ship' );
+		if ( $free > 0 ) {
+			$sub  = (float) $cart->get_subtotal();
+			$pct  = min( 100, round( $sub / $free * 100 ) );
+			$left = max( 0, $free - $sub );
+			echo '<div class="gl-cd-free' . ( $left <= 0 ? ' is-done' : '' ) . '"><p>' . ( $left <= 0 ? esc_html__( 'You got Free Delivery!', 'gulnum-luxe' ) : wp_kses_post( sprintf( __( 'Add %s more for Free Delivery', 'gulnum-luxe' ), '<strong>' . wc_price( $left ) . '</strong>' ) ) ) . '</p>';
+			echo '<div class="gl-cd-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' . (int) $pct . '"><span style="width:' . (int) $pct . '%"></span><i style="left:' . (int) $pct . '%">' . gl_icon( 'truck', 16 ) . '</i></div></div>'; // phpcs:ignore
+		}
 		echo '<ul class="gl-cd-items">';
 		foreach ( $cart->get_cart() as $key => $ci ) {
 			$p = $ci['data'];
@@ -336,7 +344,7 @@ add_action(
 		<div class="gl-cd-scrim" data-gl-cart-close hidden></div>
 		<aside id="gl-cart-drawer" class="gl-cd" aria-label="<?php esc_attr_e( 'Your cart', 'gulnum-luxe' ); ?>" aria-hidden="true">
 			<div class="gl-cd-head">
-				<h2><?php esc_html_e( 'Your Cart', 'gulnum-luxe' ); ?> <span class="gl-cart-count" data-count="<?php echo (int) gl_cart_count(); ?>"><?php echo (int) gl_cart_count(); ?></span></h2>
+				<h2><?php esc_html_e( 'Cart', 'gulnum-luxe' ); ?> <span class="gl-cart-count" data-count="<?php echo (int) gl_cart_count(); ?>"><?php echo (int) gl_cart_count(); ?></span></h2>
 				<button type="button" class="gl-cd-x" data-gl-cart-close aria-label="<?php esc_attr_e( 'Close cart', 'gulnum-luxe' ); ?>">×</button>
 			</div>
 			<?php echo gl_mini_cart_html(); // phpcs:ignore ?>

@@ -1173,3 +1173,37 @@ html body .gl-cd-empty p{color: var(--muted); margin: 0 0 16px;}
 html body .gl-cd .gl-mini-cart > .gl-cd-items{display: grid; flex: 1 1 auto;}
 html body .gl-cd .gl-mini-cart > .gl-cd-foot{display: block; flex: none;}
 html body .gl-cd .gl-mini-cart > .gl-cd-empty{display: block; flex: none;}
+/* ===== Cart drawer, dark glass style ===== */
+html body .gl-cd{background: rgba(44, 40, 43, .97); color: #f3eef0; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: -24px 0 60px -20px rgba(0,0,0,.6);}
+html body .gl-cd-head{padding: 18px 20px; border-bottom: 0;}
+html body .gl-cd-head h2{color: #fff; font-family: var(--sans); font-size: 18px; font-weight: 500; letter-spacing: 0; text-transform: none;}
+html body .gl-cd-head .gl-cart-count{min-width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.22); color: #fff; font-size: 13px;}
+html body .gl-cd-x{width: 44px; height: 44px; border: 1.5px solid rgba(255,255,255,.85); border-radius: 50%; color: #fff; font-size: 24px; background: rgba(255,255,255,.04);}
+html body .gl-cd-x:hover{background: rgba(255,255,255,.14);}
+html body .gl-cd-free{padding: 14px 18px 16px; background: rgba(0,0,0,.42); border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08); text-align: center;}
+html body .gl-cd-free p{margin: 0 0 12px; font-size: 14px; color: #fff;}
+html body .gl-cd-free strong{color: var(--gold);}
+html body .gl-cd-bar{position: relative; height: 10px; margin: 0 14px 0 0; border-radius: 999px; background: rgba(255,255,255,.14); box-shadow: inset 0 1px 2px rgba(0,0,0,.5);}
+html body .gl-cd-bar span{position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; background: linear-gradient(180deg, #f5f1f3, #bdb6ba); transition: width .5s var(--ease);}
+html body .gl-cd-bar i{position: absolute; top: 50%; display: grid; place-items: center; width: 30px; height: 30px; margin-left: -15px; transform: translateY(-50%); border-radius: 50%; background: #fff; color: #222; box-shadow: 0 2px 8px rgba(0,0,0,.4); transition: left .5s var(--ease);}
+html body .gl-cd-free.is-done .gl-cd-bar span{background: linear-gradient(180deg, #f5f1f3, #cfc9cc);}
+html body .gl-cd .gl-cd-items{padding: 16px 18px;}
+html body .gl-cd .gl-cd-item{background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; box-shadow: 0 6px 18px -10px rgba(0,0,0,.6); color: #fff;}
+html body .gl-cd .gl-cd-item a, html body .gl-cd .gl-cd-name, html body .gl-cd .gl-cd-price{color: #fff !important;}
+html body .gl-cd .gl-cd-name{font-size: 15px; font-weight: 500; line-height: 1.35;}
+html body .gl-cd .gl-cd-price{font-size: 15px; font-weight: 600; white-space: nowrap;}
+html body .gl-cd .gl-cd-meta{color: rgba(255,255,255,.65); font-size: 13px;}
+html body .gl-cd .gl-cd-thumb img, html body .gl-cd .gl-cd-img{border-radius: 8px;}
+html body .gl-cd .gl-cd-del{color: #fff;}
+html body .gl-cd .gl-cd-del:hover{color: #ffb4c4;}
+html body .gl-cd .gl-cd-qty{background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.28);}
+html body .gl-cd .gl-cd-qty button{color: #fff;}
+html body .gl-cd .gl-cd-qty span{color: #fff;}
+html body .gl-cd .gl-cd-foot{background: rgba(0,0,0,.25); border-top: 1px solid rgba(255,255,255,.08);}
+html body .gl-cd .gl-cd-total, html body .gl-cd .gl-cd-total strong{color: #fff;}
+html body .gl-cd .gl-cd-note{color: rgba(255,255,255,.6);}
+html body .gl-cd .gl-cd-checkout{background: #fff !important; color: #2b0d1e !important; border-radius: 10px;}
+html body .gl-cd .gl-cd-checkout:hover{background: var(--gold) !important; color: #2b0d1e !important;}
+html body .gl-cd .gl-cd-view{color: #fff;}
+html body .gl-cd .gl-cd-empty, html body .gl-cd .gl-cd-empty p{color: rgba(255,255,255,.8);}
+html body .gl-cd .gl-mini-cart > .gl-cd-free{display: block; flex: none;}
