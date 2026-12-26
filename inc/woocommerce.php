@@ -511,12 +511,12 @@ add_action(
 	10,
 	3
 );
-// In product grids, a product that needs a size opens its page instead of adding straight to the cart.
+// In product grids (Frock / Cord Set pages), no button under the picture: clicking the product opens its page to choose a size.
 add_filter(
 	'woocommerce_loop_add_to_cart_link',
 	function ( $html, $product ) {
 		if ( gl_needs_size( $product ) && $product->is_in_stock() ) {
-			return '<a class="button gl-choose" href="' . esc_url( $product->get_permalink() ) . '">' . esc_html__( 'Choose size', 'gulnum-luxe' ) . '</a>';
+			return ''; // No button under the picture; the picture and name open the product page.
 		}
 		return $html;
 	},
