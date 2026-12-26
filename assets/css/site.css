@@ -1096,3 +1096,13 @@ html body .gl-pdp-ship ul{margin: 0; padding-left: 18px; font-size: 14px; line-h
 html body .gl-pdp-badges, html body .gl-pdp-acc{display: none !important;}
 @media (max-width: 480px){html body .gl-tabs-nav button{font-size: 13px; padding: 14px 6px;}}
 @media (prefers-reduced-motion: reduce){html body .gl-pdp-strip-track{animation: none;} html body .gl-pdp-strip{overflow-x: auto;}}
+/* Product review form */
+html body .gl-pdp-reviews #review_form{padding: clamp(20px, 3vw, 30px); background: var(--card); border: 1px solid var(--line); border-radius: 8px;}
+html body .gl-pdp-reviews .comment-form p{margin: 0 0 14px;}
+html body .gl-pdp-reviews .comment-form label{display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--black);}
+html body .gl-pdp-reviews .comment-form input[type="text"], html body .gl-pdp-reviews .comment-form textarea{width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; background: #fffdfb; font: inherit; font-size: 15px; color: var(--ink);}
+html body .gl-pdp-reviews .comment-form input[type="text"]:focus, html body .gl-pdp-reviews .comment-form textarea:focus{outline: 0; border-color: var(--black); box-shadow: 0 0 0 1px var(--black);}
+html body .gl-pdp-reviews .comment-form .form-submit input[type="submit"]{width: 100%; min-height: 50px; border: 0; border-radius: 6px; background: var(--black); color: #fff; font: inherit; font-size: 14px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; cursor: pointer;}
+html body .gl-pdp-reviews .comment-form .form-submit input[type="submit"]:hover{background: var(--rose);}
+html body .gl-pdp-reviews .comment-form-rating .stars a{color: var(--gold);}
+html body .gl-pdp-reviews .comment-form-email, html body .gl-pdp-reviews .comment-form-url, html body .gl-pdp-reviews .comment-form-cookies-consent{display: none !important;}

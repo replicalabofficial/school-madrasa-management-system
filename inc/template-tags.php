@@ -247,7 +247,7 @@ function gl_trust_section() {
 		array(
 			array( '30', __( 'days', 'gulnum-luxe' ), __( 'to exchange your size', 'gulnum-luxe' ), __( 'from the day your order arrives', 'gulnum-luxe' ) ),
 			array( '100', '%', __( 'orders checked by hand', 'gulnum-luxe' ), __( 'before every parcel leaves us', 'gulnum-luxe' ) ),
-			array( '4', __( 'sizes', 'gulnum-luxe' ), __( 'S, M, L and XL', 'gulnum-luxe' ), __( 'with size help on WhatsApp', 'gulnum-luxe' ) ),
+			array( '3', __( 'sizes', 'gulnum-luxe' ), __( 'S, M and L', 'gulnum-luxe' ), __( 'with size help on WhatsApp', 'gulnum-luxe' ) ),
 		)
 	);
 	?>

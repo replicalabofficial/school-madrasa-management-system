@@ -102,14 +102,13 @@ add_action(
 			<div class="gl-modal-in">
 				<button type="button" class="gl-modal-x" data-gl-close aria-label="<?php esc_attr_e( 'Close', 'gulnum-luxe' ); ?>">×</button>
 				<h2 id="gl-sg-title"><?php esc_html_e( 'Size Chart & Guide', 'gulnum-luxe' ); ?></h2>
-				<p><?php esc_html_e( 'Our Frocks and Cord Sets come in four sizes. If you are between two sizes, choose the larger one for an easy fit.', 'gulnum-luxe' ); ?></p>
+				<p><?php esc_html_e( 'Our Frocks and Cord Sets come in three sizes. If you are between two sizes, choose the larger one for an easy fit.', 'gulnum-luxe' ); ?></p>
 				<table class="gl-sg-table">
 					<thead><tr><th><?php esc_html_e( 'Size', 'gulnum-luxe' ); ?></th><th><?php esc_html_e( 'Usually fits', 'gulnum-luxe' ); ?></th></tr></thead>
 					<tbody>
 						<tr><td>S</td><td><?php esc_html_e( 'Small', 'gulnum-luxe' ); ?></td></tr>
 						<tr><td>M</td><td><?php esc_html_e( 'Medium', 'gulnum-luxe' ); ?></td></tr>
 						<tr><td>L</td><td><?php esc_html_e( 'Large', 'gulnum-luxe' ); ?></td></tr>
-						<tr><td>XL</td><td><?php esc_html_e( 'Extra large', 'gulnum-luxe' ); ?></td></tr>
 					</tbody>
 				</table>
 				<p class="gl-sg-help"><?php esc_html_e( 'Not sure? Send us your height and usual size on WhatsApp and we will suggest the right one.', 'gulnum-luxe' ); ?></p>
@@ -493,9 +492,9 @@ add_filter(
 	}
 );
 
-/* ---------- Size buttons (S, M, L, XL) for products that have no size options of their own ---------- */
+/* ---------- Size buttons (S, M, L) for products that have no size options of their own ---------- */
 function gl_sizes() {
-	return apply_filters( 'gl_sizes', array( 'S', 'M', 'L', 'XL' ) );
+	return apply_filters( 'gl_sizes', array( 'S', 'M', 'L' ) );
 }
 function gl_needs_size( $product ) {
 	return $product && $product->is_type( 'simple' );
@@ -617,5 +616,43 @@ add_action(
 				}
 			}
 		}
+	}
+);
+
+/* ---------- Product reviews: customers write with just their name (no email or website field) ---------- */
+add_filter(
+	'comment_form_default_fields',
+	function ( $f ) {
+		if ( 'product' !== get_post_type() ) {
+			return $f;
+		}
+		unset( $f['email'], $f['url'], $f['cookies'] );
+		if ( isset( $f['author'] ) ) {
+			$f['author'] = '<p class="comment-form-author"><label for="author">' . esc_html__( 'Your name', 'gulnum-luxe' ) . ' <span class="required">*</span></label><input id="author" name="author" type="text" value="" size="30" maxlength="40" required autocomplete="name"></p>';
+		}
+		return $f;
+	},
+	20
+);
+add_filter(
+	'woocommerce_product_review_comment_form_args',
+	function ( $a ) {
+		if ( isset( $a['fields'] ) ) {
+			unset( $a['fields']['email'], $a['fields']['url'], $a['fields']['cookies'] );
+			if ( isset( $a['fields']['author'] ) ) {
+				$a['fields']['author'] = '<p class="comment-form-author"><label for="author">' . esc_html__( 'Your name', 'gulnum-luxe' ) . ' <span class="required">*</span></label><input id="author" name="author" type="text" value="" size="30" maxlength="40" required autocomplete="name"></p>';
+			}
+		}
+		$a['comment_notes_before'] = '';
+		$a['label_submit']         = __( 'Post review', 'gulnum-luxe' );
+		return $a;
+	},
+	20
+);
+// Email is not required for reviews on products.
+add_filter(
+	'pre_option_require_name_email',
+	function ( $v ) {
+		return ( ! is_admin() && ( 'product' === get_post_type() || ( isset( $_POST['comment_post_ID'] ) && 'product' === get_post_type( absint( $_POST['comment_post_ID'] ) ) ) ) ) ? '0' : $v; // phpcs:ignore WordPress.Security.NonceVerification
 	}
 );
