@@ -76,8 +76,8 @@ $tiles    = gl_category_tiles();
 	<section class="gl-section gl-reviews" aria-labelledby="gl-reviews-title">
 		<div class="gl-wrap">
 			<div class="gl-sec-head">
-				<h2 id="gl-reviews-title" class="gl-title"><?php esc_html_e( 'What Our Customers Say', 'gulnum-luxe' ); ?></h2>
-				<p class="gl-sec-sub"><?php esc_html_e( 'Kind words from women who shop Gulnum', 'gulnum-luxe' ); ?></p>
+				<h2 id="gl-reviews-title" class="gl-title"><?php esc_html_e( 'Customer Voice', 'gulnum-luxe' ); ?></h2>
+				<p class="gl-sec-sub"><?php esc_html_e( 'Customer Reviews', 'gulnum-luxe' ); ?></p>
 			</div>
 			<div class="gl-rail gl-rail-reviews">
 				<?php foreach ( $reviews as $r ) : ?>
