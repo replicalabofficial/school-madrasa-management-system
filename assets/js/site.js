@@ -244,6 +244,29 @@
 	}
 	/* Review wall speed: about 7 seconds per review so it reads comfortably */
 	$$('.gl-rv-wall.is-roll').forEach(function (w) { var n = $$('.gl-review', w).length / 2; w.style.setProperty('--rv-dur', Math.max(30, n * 7) + 's'); });
+	/* Product tabs: Description, Returns & Exchange, Care Instructions */
+	$$('[data-gl-tabs]').forEach(function (box) {
+		var tabs = $$('[role="tab"]', box);
+		var show = function (t) {
+			tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; var p = document.getElementById(x.getAttribute('aria-controls')); if (p) p.hidden = !on; });
+		};
+		tabs.forEach(function (t, i) {
+			t.addEventListener('click', function () { show(t); });
+			t.addEventListener('keydown', function (e) {
+				var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+				if (d) { e.preventDefault(); var n = tabs[(i + d + tabs.length) % tabs.length]; show(n); n.focus(); }
+			});
+		});
+		/* "Show more" only when the description is longer than a few lines */
+		$$('.gl-clamp', box).forEach(function (c) {
+			var body = $('.gl-tabs-body', c), more = $('.gl-more', c);
+			if (!body || !more) return;
+			if (body.scrollHeight > body.clientHeight + 4) {
+				more.hidden = false;
+				more.addEventListener('click', function () { var o = c.classList.toggle('is-open'); more.textContent = o ? (more.dataset.less || 'Show less') : (more.dataset.more || 'Show more'); });
+			} else { c.classList.add('is-open'); }
+		});
+	});
 	/* Size guide */
 	document.addEventListener('click', function (e) {
 		var o = e.target.closest('[data-gl-open]');

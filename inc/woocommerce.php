@@ -120,40 +120,97 @@ add_action(
 	}
 );
 
-// Badges and details under "Add to cart".
+// Title and price on one row, then tag chips (product tags, or the category when there are none).
+add_action(
+	'wp',
+	function () {
+		if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+			return;
+		}
+		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_title', 5 );
+		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_price', 10 );
+		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_excerpt', 20 );
+	},
+	20
+);
 add_action(
 	'woocommerce_single_product_summary',
 	function () {
 		global $product;
-		echo '<ul class="gl-pdp-badges">';
-		echo '<li>' . gl_icon( 'star', 20 ) . esc_html__( 'Premium fabric', 'gulnum-luxe' ) . '</li>';
-		echo '<li>' . gl_icon( 'check', 20 ) . esc_html__( 'Neat stitching', 'gulnum-luxe' ) . '</li>';
-		echo '<li>' . gl_icon( 'swap', 20 ) . esc_html__( 'Easy exchange', 'gulnum-luxe' ) . '</li>';
-		echo '<li>' . gl_icon( 'cash', 20 ) . esc_html__( 'Cash on delivery', 'gulnum-luxe' ) . '</li>';
-		echo '</ul>';
+		echo '<div class="gl-pdp-head"><h1 class="product_title entry-title">' . esc_html( get_the_title() ) . '</h1><p class="price">' . wp_kses_post( $product->get_price_html() ) . '</p></div>';
+		$terms = get_the_terms( $product->get_id(), 'product_tag' );
+		if ( ! $terms || is_wp_error( $terms ) ) {
+			$terms = array_filter(
+				(array) get_the_terms( $product->get_id(), 'product_cat' ),
+				function ( $t ) {
+					return $t && ! in_array( $t->slug, array( 'activewear', 'uncategorized' ), true );
+				}
+			);
+		}
+		if ( $terms ) {
+			echo '<ul class="gl-pdp-chips">';
+			foreach ( array_slice( $terms, 0, 5 ) as $t ) {
+				echo '<li>' . esc_html( $t->name ) . '</li>';
+			}
+			echo '</ul>';
+		}
+	},
+	5
+);
+
+// Store promises as a strip that scrolls on its own, then tabs: Description, Returns & Exchange, Care Instructions.
+add_action(
+	'woocommerce_single_product_summary',
+	function () {
+		global $product;
+		$badges = array(
+			array( 'swap', __( 'Easy Exchange', 'gulnum-luxe' ) ),
+			array( 'check', __( 'Quality Checked', 'gulnum-luxe' ) ),
+			array( 'star', __( 'Premium Fabric', 'gulnum-luxe' ) ),
+			array( 'cash', __( 'Cash on Delivery', 'gulnum-luxe' ) ),
+			array( 'truck', __( 'Ships across Pakistan', 'gulnum-luxe' ) ),
+		);
+		echo '<div class="gl-pdp-strip" aria-label="' . esc_attr__( 'Why shop with us', 'gulnum-luxe' ) . '"><div class="gl-pdp-strip-track">';
+		for ( $k = 0; $k < 2; $k++ ) {
+			foreach ( $badges as $bd ) {
+				echo '<span class="gl-pdp-strip-item"' . ( $k ? ' aria-hidden="true"' : '' ) . '>' . gl_icon( $bd[0], 18 ) . esc_html( $bd[1] ) . '</span>'; // phpcs:ignore
+			}
+		}
+		echo '</div></div>';
 
 		$desc = $product ? $product->get_description() : '';
-		echo '<div class="gl-pdp-acc">';
-		if ( '' !== trim( wp_strip_all_tags( $desc ) ) ) {
-			echo '<details open><summary>' . esc_html__( 'Description', 'gulnum-luxe' ) . '</summary><div class="gl-pdp-acc-body">' . wp_kses_post( wpautop( gl_strip_codes( $desc ) ) ) . '</div></details>';
+		if ( '' === trim( wp_strip_all_tags( $desc ) ) && $product ) {
+			$desc = $product->get_short_description();
 		}
-		echo '<details><summary>' . esc_html__( 'Delivery', 'gulnum-luxe' ) . '</summary><div class="gl-pdp-acc-body"><ul>';
+		$ret  = get_page_by_path( 'returns-exchange' );
+		$tabs = array(
+			'desc' => array( __( 'Description', 'gulnum-luxe' ), '' !== trim( wp_strip_all_tags( $desc ) ) ? wp_kses_post( wpautop( gl_strip_codes( $desc ) ) ) : '<p>' . esc_html__( 'Soft, breathable fabric, finished with neat stitching and delivered ready to wear.', 'gulnum-luxe' ) . '</p>' ),
+			'ret'  => array( __( 'Returns & Exchange', 'gulnum-luxe' ), '<p>' . esc_html__( 'If the size is not right, you can exchange it within 30 days of delivery. Items must be unworn, unwashed and with their tags attached. Message us on WhatsApp to start an exchange.', 'gulnum-luxe' ) . '</p>' . ( $ret ? '<p><a href="' . esc_url( get_permalink( $ret ) ) . '">' . esc_html__( 'Read the full policy', 'gulnum-luxe' ) . '</a></p>' : '' ) ),
+			'care' => array( __( 'Care Instructions', 'gulnum-luxe' ), '<ul><li>' . esc_html__( 'Wash gently in cold water, with similar colours.', 'gulnum-luxe' ) . '</li><li>' . esc_html__( 'Do not bleach. Dry in the shade.', 'gulnum-luxe' ) . '</li><li>' . esc_html__( 'Iron on the reverse side at medium heat.', 'gulnum-luxe' ) . '</li></ul>' ),
+		);
+		echo '<div class="gl-tabs" data-gl-tabs><div class="gl-tabs-nav" role="tablist">';
+		$i = 0;
+		foreach ( $tabs as $id => $t ) {
+			echo '<button type="button" role="tab" id="gl-tab-' . esc_attr( $id ) . '" aria-controls="gl-panel-' . esc_attr( $id ) . '" aria-selected="' . ( 0 === $i ? 'true' : 'false' ) . '" tabindex="' . ( 0 === $i ? '0' : '-1' ) . '">' . esc_html( $t[0] ) . '</button>';
+			$i++;
+		}
+		echo '</div>';
+		$i = 0;
+		foreach ( $tabs as $id => $t ) {
+			echo '<div class="gl-tabs-panel' . ( 'desc' === $id ? ' gl-clamp' : '' ) . '" role="tabpanel" id="gl-panel-' . esc_attr( $id ) . '" aria-labelledby="gl-tab-' . esc_attr( $id ) . '"' . ( 0 === $i ? '' : ' hidden' ) . '><div class="gl-tabs-body">' . $t[1] . '</div>'; // phpcs:ignore -- built from escaped parts above
+			if ( 'desc' === $id ) {
+				echo '<button type="button" class="gl-more" hidden>' . esc_html__( 'Show more', 'gulnum-luxe' ) . '</button>';
+			}
+			echo '</div>';
+			$i++;
+		}
+		echo '</div>';
+
+		echo '<div class="gl-pdp-ship"><h2>' . esc_html__( 'Delivery & Shipping', 'gulnum-luxe' ) . '</h2><ul>';
 		echo '<li>' . esc_html__( 'Delivery usually takes 2–3 working days in major cities and 3–5 working days in other areas of Pakistan.', 'gulnum-luxe' ) . '</li>';
 		echo '<li>' . esc_html__( 'Cash on delivery is available on all orders.', 'gulnum-luxe' ) . '</li>';
 		echo '<li>' . esc_html( sprintf( __( 'Delivery charge: %s per order.', 'gulnum-luxe' ), wp_strip_all_tags( gl_money( gl( 'ship_fee' ) ) ) ) ) . '</li>';
-		echo '</ul></div></details>';
-		$ret = get_page_by_path( 'returns-exchange' );
-		echo '<details><summary>' . esc_html__( 'Returns & Exchange', 'gulnum-luxe' ) . '</summary><div class="gl-pdp-acc-body"><p>' . esc_html__( 'If the size is not right, you can exchange it within 30 days of delivery. Items must be unworn, with tags attached.', 'gulnum-luxe' ) . '</p>';
-		if ( $ret ) {
-			echo '<p><a href="' . esc_url( get_permalink( $ret ) ) . '">' . esc_html__( 'Read the full policy', 'gulnum-luxe' ) . '</a></p>';
-		}
-		echo '</div></details>';
-		echo '<details><summary>' . esc_html__( 'Care Instructions', 'gulnum-luxe' ) . '</summary><div class="gl-pdp-acc-body"><ul>';
-		echo '<li>' . esc_html__( 'Wash gently in cold water, with similar colours.', 'gulnum-luxe' ) . '</li>';
-		echo '<li>' . esc_html__( 'Do not bleach. Dry in the shade.', 'gulnum-luxe' ) . '</li>';
-		echo '<li>' . esc_html__( 'Iron on the reverse side at medium heat.', 'gulnum-luxe' ) . '</li>';
-		echo '</ul></div></details>';
-		echo '</div>';
+		echo '</ul></div>';
 		echo '<a class="gl-pdp-wa" href="' . esc_url( gl_wa_url( sprintf( __( 'Hi Gulnum, I have a question about "%s".', 'gulnum-luxe' ), get_the_title() ) ) ) . '" target="_blank" rel="noopener">' . gl_icon( 'wa', 18 ) . esc_html__( 'Questions? Chat with us on WhatsApp', 'gulnum-luxe' ) . '</a>';
 	},
 	35
@@ -450,12 +507,13 @@ add_action(
 		if ( ! gl_needs_size( $product ) ) {
 			return;
 		}
-		echo '<fieldset class="gl-sizes"><legend>' . esc_html__( 'Size', 'gulnum-luxe' ) . ' <span class="gl-size-chosen" aria-live="polite"></span></legend><div class="gl-size-opts">';
+		echo '<fieldset class="gl-sizes"><div class="gl-size-row"><legend>' . esc_html__( 'Size:', 'gulnum-luxe' ) . ' <span class="gl-size-chosen" aria-live="polite"></span></legend>';
+		gl_size_guide_link();
+		echo '</div><div class="gl-size-opts">';
 		foreach ( gl_sizes() as $sz ) {
 			echo '<label class="gl-size-opt" tabindex="0" role="radio"><input type="radio" name="gl_size" value="' . esc_attr( $sz ) . '" tabindex="-1"><span>' . esc_html( $sz ) . '</span></label>';
 		}
 		echo '</div>';
-		gl_size_guide_link();
 		echo '<p class="gl-size-err" role="alert" hidden>' . esc_html__( 'Please choose a size.', 'gulnum-luxe' ) . '</p></fieldset>';
 	},
 	5

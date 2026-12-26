@@ -1054,3 +1054,45 @@ html body .gl-rv-note{max-width: 640px; margin: 0 auto 16px; padding: 12px 16px;
 html body .gl-rv-note.is-ok{background: #e9f4ec; color: #1d5b33;}
 html body .gl-rv-note.is-err{background: #fbeaea; color: #8a1f1f;}
 @media (prefers-reduced-motion: reduce){html body .gl-rv-wall.is-roll .gl-rv-track{animation: none;} html body .gl-rv-wall.is-roll{overflow-x: auto;}}
+/* ===== Product page, Zellbury-style ===== */
+html body .gl-pdp-head{display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 14px;}
+html body .gl-pdp-head .product_title{margin: 0 !important; font-family: var(--sans) !important; font-size: clamp(20px, 2vw, 24px) !important; font-weight: 400 !important; line-height: 1.3; letter-spacing: 0 !important; color: var(--black);}
+html body .gl-pdp-head .price{flex: none; margin: 0 !important; font-size: clamp(20px, 2vw, 24px) !important; font-weight: 500 !important; color: var(--black) !important; white-space: nowrap;}
+html body .gl-pdp-head .price del{display: block; font-size: 14px; color: var(--muted); text-align: right;}
+html body .gl-pdp-head .price ins{text-decoration: none;}
+html body .gl-pdp-chips{list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0;}
+html body .gl-pdp-chips li{padding: 7px 13px; border-radius: 8px; background: var(--soft); border: 1px solid var(--line); font-size: 14px; color: #555;}
+html body .woocommerce div.product .woocommerce-product-rating{margin: -6px 0 16px;}
+html body .gl-sizes{margin-bottom: 14px !important;}
+html body .gl-size-row{display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;}
+html body .gl-size-row legend{float: left; margin: 0; padding: 0; font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none;}
+html body .gl-size-row .gl-size-link{margin: 0; font-size: 15px; color: var(--black); text-decoration: underline; text-underline-offset: 4px;}
+html body .gl-size-opts{justify-content: center; gap: 12px;}
+html body .gl-size-opt span{min-width: 54px; height: 54px; padding: 0 12px; border-radius: 8px; border-color: #bdb2ad; font-size: 15px; font-weight: 400;}
+html body .gl-size-opt.is-on span, html body .gl-size-opt input:checked + span{border-radius: 8px;}
+html body .gl-pdp-strip{position: relative; overflow: hidden; margin: 4px 0 18px; padding: 14px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--card);
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);}
+html body .gl-pdp-strip-track{display: flex; width: max-content; animation: glStrip 26s linear infinite;}
+html body .gl-pdp-strip:hover .gl-pdp-strip-track{animation-play-state: paused;}
+html body .gl-pdp-strip-item{display: inline-flex; align-items: center; gap: 9px; padding: 0 28px; border-right: 1px solid var(--line); font-size: 15px; white-space: nowrap; color: var(--ink);}
+html body .gl-pdp-strip-item svg{color: var(--black);}
+@keyframes glStrip{ to { transform: translateX(-50%); } }
+html body .gl-tabs{margin: 0 0 20px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card);}
+html body .gl-tabs-nav{display: flex; justify-content: space-around; border-bottom: 1px solid var(--line); background: var(--card);}
+html body .gl-tabs-nav button{position: relative; flex: 1; padding: 16px 10px; border: 0; background: none; font: inherit; font-size: 15px; color: var(--muted); cursor: pointer;}
+html body .gl-tabs-nav button[aria-selected="true"]{color: var(--black);}
+html body .gl-tabs-nav button[aria-selected="true"]::after{content: ""; position: absolute; left: 50%; bottom: -1px; width: min(86px, 70%); height: 2px; transform: translateX(-50%); background: var(--black);}
+html body .gl-tabs-nav button:focus-visible{outline: 2px solid var(--rose); outline-offset: -2px;}
+html body .gl-tabs-panel{padding: 18px 16px 20px; background: var(--soft); font-size: 15px; line-height: 1.75; color: var(--ink);}
+html body .gl-tabs-panel p{margin: 0 0 8px;}
+html body .gl-tabs-panel ul{margin: 0; padding-left: 18px;}
+html body .gl-tabs-panel a{color: var(--black); text-decoration: underline;}
+html body .gl-clamp .gl-tabs-body{max-height: 7.2em; overflow: hidden; transition: max-height .4s var(--ease);}
+html body .gl-clamp.is-open .gl-tabs-body{max-height: 80em;}
+html body .gl-more{margin-top: 6px; padding: 0; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 600; color: var(--black); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;}
+html body .gl-pdp-ship{margin: 0 0 16px;}
+html body .gl-pdp-ship h2{margin: 0 0 8px; font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: 0;}
+html body .gl-pdp-ship ul{margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.75; color: #555;}
+html body .gl-pdp-badges, html body .gl-pdp-acc{display: none !important;}
+@media (max-width: 480px){html body .gl-tabs-nav button{font-size: 13px; padding: 14px 6px;}}
+@media (prefers-reduced-motion: reduce){html body .gl-pdp-strip-track{animation: none;} html body .gl-pdp-strip{overflow-x: auto;}}
