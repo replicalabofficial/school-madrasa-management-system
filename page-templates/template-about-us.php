@@ -19,7 +19,7 @@ $contact = get_page_by_path( 'contact-us' );
 		<div class="gl-ab-wrap">
 			<nav class="gl-crumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'gulnum-luxe' ); ?>"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'gulnum-luxe' ); ?></a><span class="sep" aria-hidden="true">/</span><?php the_title(); ?></nav>
 			<h1 class="gl-ab-title"><?php the_title(); ?></h1>
-			<p class="gl-ab-lead"><?php esc_html_e( 'Gulnum is a Pakistani women\'s clothing brand for everyday eastern wear. We design Frocks and Coat Sets that are vibrant, modest and comfortable, and we sell them online to customers in every city of Pakistan. Every piece is chosen for its fabric first, finished with neat stitching and delivered ready to wear, so that dressing well never has to take time.', 'gulnum-luxe' ); ?></p>
+			<p class="gl-ab-lead"><?php esc_html_e( 'Gulnum is a Pakistani women\'s clothing brand for everyday eastern wear. We design Frocks and Cord Sets that are vibrant, modest and comfortable, and we sell them online to customers in every city of Pakistan. Every piece is chosen for its fabric first, finished with neat stitching and delivered ready to wear, so that dressing well never has to take time.', 'gulnum-luxe' ); ?></p>
 		</div>
 	</header>
 
@@ -33,7 +33,7 @@ $contact = get_page_by_path( 'contact-us' );
 			<h2 class="gl-ab-label"><?php esc_html_e( 'Our Vision', 'gulnum-luxe' ); ?></h2>
 			<p><?php esc_html_e( 'We want every woman to find eastern wear that suits her day, her taste and her budget. Our designs take their colours and prints from Pakistani tradition and shape them into cuts that are easy to wear today.', 'gulnum-luxe' ); ?></p>
 			<p><?php esc_html_e( 'Comfort comes first. We choose soft, breathable fabrics that stay comfortable through a long day at home, at work or with family, and we keep our fits modest and relaxed.', 'gulnum-luxe' ); ?></p>
-			<p><?php esc_html_e( 'Our range is focused on two styles. Our Frocks are flowing, tiered and printed. Our Coat Sets are matching pieces that look put together in minutes. Each new collection adds fresh prints and colours to both.', 'gulnum-luxe' ); ?></p>
+			<p><?php esc_html_e( 'Our range is focused on two styles. Our Frocks are flowing, tiered and printed. Our Cord Sets are matching pieces that look put together in minutes. Each new collection adds fresh prints and colours to both.', 'gulnum-luxe' ); ?></p>
 			<p><?php esc_html_e( 'Quality is checked at every step, from the first print to the parcel at your door. If something is not right, we make it right.', 'gulnum-luxe' ); ?></p>
 		</section>
 

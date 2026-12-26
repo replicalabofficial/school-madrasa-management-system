@@ -1,6 +1,6 @@
 <?php
 /**
- * Homepage: main banner (changes on its own), shop by category (Frock, Coat Set), New in, Best sellers, customer reviews.
+ * Homepage: main banner (changes on its own), shop by category (Frock, Cord Set), New in, Best sellers, customer reviews.
  *
  * @package GulnumLuxe
  */

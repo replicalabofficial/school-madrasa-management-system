@@ -139,7 +139,7 @@ function gl_stars( $n ) {
 }
 
 /**
- * Main menu: Home, Frock, Coat Set, About Us, Contact Us.
+ * Main menu: Home, Frock, Cord Set, About Us, Contact Us.
  * Extra items added in Appearance → Menus → Main menu appear after these.
  */
 function gl_menu_items() {
@@ -156,7 +156,7 @@ function gl_menu_items() {
 		}
 	}
 	if ( has_nav_menu( 'primary' ) ) {
-		$skip = array( 'home', 'new in', 'new arrival', 'frocks', 'frock', 'frock sets', 'frock set', 'coat sets', 'coat set', 'cordsets', 'cordset', 'co-ord sets', 'co-ord set', 'coord sets', 'shop', 'shop all', 'about', 'about us', 'contact', 'contact us' );
+		$skip = array( 'home', 'new in', 'new arrival', 'frocks', 'frock', 'frock sets', 'frock set', 'coat sets', 'coat set', 'cord sets', 'cord set', 'cordsets', 'cordset', 'co-ord sets', 'co-ord set', 'coord sets', 'shop', 'shop all', 'about', 'about us', 'contact', 'contact us' );
 		$locs = get_nav_menu_locations();
 		foreach ( (array) wp_get_nav_menu_items( $locs['primary'] ) as $m ) {
 			if ( (int) $m->menu_item_parent || in_array( strtolower( trim( $m->title ) ), $skip, true ) ) {
@@ -187,12 +187,12 @@ function gl_find_url( $slugs ) {
 }
 
 /**
- * The store's two styles: product categories "Frock" (slug frock) and "Coat Set" (slug coat-set).
+ * The store's two styles: product categories "Frock" (slug frock) and "Cord Set" (slug cord-set).
  */
 function gl_category_tiles() {
 	return array(
 		array( 'name' => __( 'Frock', 'gulnum-luxe' ), 'url' => gl_find_url( array( 'frock', 'frocks', 'frock-sets', 'frock-set' ) ), 'img' => GL_IMG . 'category_frock_1794830485631.jpg' ),
-		array( 'name' => __( 'Coat Set', 'gulnum-luxe' ), 'url' => gl_find_url( array( 'coat-set', 'coat-sets', 'co-ord-sets', 'co-ord-set', 'coord-sets', 'cordsets', 'cordset' ) ), 'img' => GL_IMG . 'category_coat_set_1794830485775.jpg' ),
+		array( 'name' => __( 'Cord Set', 'gulnum-luxe' ), 'url' => gl_find_url( array( 'cord-set', 'cord-sets', 'coat-set', 'coat-sets', 'co-ord-sets', 'co-ord-set', 'coord-sets', 'cordsets', 'cordset' ) ), 'img' => GL_IMG . 'category_coat_set_1794830485775.jpg' ),
 	);
 }
 

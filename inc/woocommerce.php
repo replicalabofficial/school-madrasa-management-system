@@ -102,7 +102,7 @@ add_action(
 			<div class="gl-modal-in">
 				<button type="button" class="gl-modal-x" data-gl-close aria-label="<?php esc_attr_e( 'Close', 'gulnum-luxe' ); ?>">×</button>
 				<h2 id="gl-sg-title"><?php esc_html_e( 'Size Chart & Guide', 'gulnum-luxe' ); ?></h2>
-				<p><?php esc_html_e( 'Our Frocks and Coat Sets come in four sizes. If you are between two sizes, choose the larger one for an easy fit.', 'gulnum-luxe' ); ?></p>
+				<p><?php esc_html_e( 'Our Frocks and Cord Sets come in four sizes. If you are between two sizes, choose the larger one for an easy fit.', 'gulnum-luxe' ); ?></p>
 				<table class="gl-sg-table">
 					<thead><tr><th><?php esc_html_e( 'Size', 'gulnum-luxe' ); ?></th><th><?php esc_html_e( 'Usually fits', 'gulnum-luxe' ); ?></th></tr></thead>
 					<tbody>
@@ -335,7 +335,7 @@ function gl_product_card( $product ) {
 }
 
 /**
- * One-time setup: create the store's two categories, Frock and Coat Set, and move
+ * One-time setup: create the store's two categories, Frock and Cord Set, and move
  * products that were only in the leftover "Activewear" category into Frock.
  * The client can change categories later in WP Admin → Products.
  */
@@ -346,7 +346,7 @@ add_action(
 			return;
 		}
 		$ids = array();
-		foreach ( array( 'frock' => 'Frock', 'coat-set' => 'Coat Set' ) as $slug => $name ) {
+		foreach ( array( 'frock' => 'Frock', 'cord-set' => 'Cord Set' ) as $slug => $name ) {
 			$t = get_term_by( 'slug', $slug, 'product_cat' );
 			if ( ! $t ) {
 				$r = wp_insert_term( $name, 'product_cat', array( 'slug' => $slug ) );
@@ -527,4 +527,42 @@ add_filter(
 	},
 	10,
 	2
+);
+
+/**
+ * One-time rename: the "Coat Set" category becomes "Cord Set" (slug cord-set).
+ * Products in it stay where they are; old /coat-set/ links redirect.
+ */
+add_action(
+	'init',
+	function () {
+		if ( ! taxonomy_exists( 'product_cat' ) || get_option( 'gl_cats_cord_v1' ) ) {
+			return;
+		}
+		$old = get_term_by( 'slug', 'coat-set', 'product_cat' );
+		$new = get_term_by( 'slug', 'cord-set', 'product_cat' );
+		if ( $old && ! $new ) {
+			wp_update_term( $old->term_id, 'product_cat', array( 'name' => 'Cord Set', 'slug' => 'cord-set' ) );
+		} elseif ( ! $old && ! $new ) {
+			wp_insert_term( 'Cord Set', 'product_cat', array( 'slug' => 'cord-set' ) );
+		}
+		update_option( 'gl_cats_cord_v1', 1, false );
+	},
+	21
+);
+add_action(
+	'template_redirect',
+	function () {
+		$uri = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore
+		if ( is_404() && preg_match( '#/product-category/coat-set/?#', $uri ) ) {
+			$t = get_term_by( 'slug', 'cord-set', 'product_cat' );
+			if ( $t ) {
+				$l = get_term_link( $t );
+				if ( ! is_wp_error( $l ) ) {
+					wp_safe_redirect( $l, 301 );
+					exit;
+				}
+			}
+		}
+	}
 );
