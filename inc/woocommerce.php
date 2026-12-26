@@ -229,8 +229,12 @@ add_action( 'wp', function () { remove_action( 'woocommerce_after_single_product
 add_filter(
 	'woocommerce_quantity_input_args',
 	function ( $args ) {
-		if ( function_exists( 'is_product' ) && is_product() ) {
-			$args['classes'][] = 'gl-qty-hidden';
+		if ( function_exists( 'is_product' ) && is_product() && ! is_cart() ) {
+			// One piece per click; WooCommerce then prints a hidden field instead of the "1" box.
+			$args['classes'][]   = 'gl-qty-hidden';
+			$args['min_value']   = 1;
+			$args['max_value']   = 1;
+			$args['input_value'] = 1;
 		}
 		return $args;
 	}
@@ -248,12 +252,73 @@ add_filter(
 function gl_mini_cart_html() {
 	ob_start();
 	echo '<div class="gl-mini-cart">';
-	if ( function_exists( 'woocommerce_mini_cart' ) && function_exists( 'WC' ) && WC()->cart ) {
-		woocommerce_mini_cart();
+	$cart = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart : null;
+	if ( ! $cart || $cart->is_empty() ) {
+		echo '<div class="gl-cd-empty"><p>' . esc_html__( 'Your cart is empty.', 'gulnum-luxe' ) . '</p><a class="gl-btn" href="' . esc_url( gl_shop_url() ) . '">' . esc_html__( 'Continue shopping', 'gulnum-luxe' ) . '</a></div>';
+	} else {
+		echo '<ul class="gl-cd-items">';
+		foreach ( $cart->get_cart() as $key => $ci ) {
+			$p = $ci['data'];
+			if ( ! $p || ! $p->exists() || $ci['quantity'] < 1 ) {
+				continue;
+			}
+			$link  = $p->is_visible() ? $p->get_permalink( $ci ) : '';
+			$img   = $p->get_image( 'woocommerce_thumbnail', array( 'class' => 'gl-cd-img' ) );
+			$meta  = array();
+			if ( ! empty( $ci['variation'] ) ) {
+				foreach ( $ci['variation'] as $v ) {
+					if ( '' !== (string) $v ) {
+						$meta[] = $v;
+					}
+				}
+			}
+			foreach ( (array) apply_filters( 'woocommerce_get_item_data', array(), $ci ) as $d ) {
+				$meta[] = isset( $d['display'] ) && '' !== $d['display'] ? $d['display'] : ( isset( $d['value'] ) ? $d['value'] : '' );
+			}
+			$meta = array_filter( $meta );
+			$qty   = (int) $ci['quantity'];
+			$max   = $p->get_max_purchase_quantity();
+			echo '<li class="gl-cd-item" data-key="' . esc_attr( $key ) . '">';
+			echo '<span class="gl-cd-thumb">' . ( $link ? '<a href="' . esc_url( $link ) . '">' . $img . '</a>' : $img ) . '</span>'; // phpcs:ignore
+			echo '<div class="gl-cd-info"><div class="gl-cd-top"><p class="gl-cd-name">' . ( $link ? '<a href="' . esc_url( $link ) . '">' . esc_html( $p->get_name() ) . '</a>' : esc_html( $p->get_name() ) ) . '</p>';
+			echo '<p class="gl-cd-price">' . wp_kses_post( $cart->get_product_subtotal( $p, $qty ) ) . '</p></div>';
+			if ( $meta ) {
+				echo '<p class="gl-cd-meta">' . esc_html( implode( ' / ', array_map( 'wp_strip_all_tags', $meta ) ) ) . '</p>';
+			}
+			echo '<div class="gl-cd-bottom">';
+			echo '<a class="gl-cd-del" href="' . esc_url( wc_get_cart_remove_url( $key ) ) . '" data-gl-qty="0" aria-label="' . esc_attr( sprintf( __( 'Remove %s', 'gulnum-luxe' ), $p->get_name() ) ) . '"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></a>';
+			echo '<div class="gl-cd-qty" role="group" aria-label="' . esc_attr__( 'Quantity', 'gulnum-luxe' ) . '">';
+			echo '<button type="button" data-gl-qty="' . (int) ( $qty - 1 ) . '" aria-label="' . esc_attr__( 'One less', 'gulnum-luxe' ) . '"' . ( $qty <= 1 ? ' disabled' : '' ) . '>−</button>';
+			echo '<span aria-live="polite">' . (int) $qty . '</span>';
+			echo '<button type="button" data-gl-qty="' . (int) ( $qty + 1 ) . '" aria-label="' . esc_attr__( 'One more', 'gulnum-luxe' ) . '"' . ( ( $max > 0 && $qty >= $max ) ? ' disabled' : '' ) . '>+</button>';
+			echo '</div></div></div></li>';
+		}
+		echo '</ul>';
+		echo '<div class="gl-cd-foot"><p class="gl-cd-total"><span>' . esc_html__( 'Subtotal', 'gulnum-luxe' ) . '</span><strong>' . wp_kses_post( $cart->get_cart_subtotal() ) . '</strong></p>';
+		echo '<p class="gl-cd-note">' . esc_html__( 'Delivery is calculated at checkout.', 'gulnum-luxe' ) . '</p>';
+		echo '<a class="gl-btn gl-cd-checkout" href="' . esc_url( wc_get_checkout_url() ) . '">' . esc_html__( 'Checkout', 'gulnum-luxe' ) . '</a>';
+		echo '<a class="gl-cd-view" href="' . esc_url( wc_get_cart_url() ) . '">' . esc_html__( 'View cart', 'gulnum-luxe' ) . '</a></div>';
 	}
 	echo '</div>';
 	return ob_get_clean();
 }
+
+// Change the quantity of a cart line from the cart drawer (0 removes it), then send fresh fragments.
+function gl_cart_qty_ajax() {
+	// No nonce: pages are cached, and changing the quantity of your own cart is harmless.
+	$key = isset( $_POST['key'] ) ? wc_clean( wp_unslash( $_POST['key'] ) ) : '';
+	$qty = isset( $_POST['qty'] ) ? max( 0, absint( $_POST['qty'] ) ) : 0;
+	if ( $key && WC()->cart && WC()->cart->get_cart_item( $key ) ) {
+		if ( 0 === $qty ) {
+			WC()->cart->remove_cart_item( $key );
+		} else {
+			WC()->cart->set_quantity( $key, $qty, true );
+		}
+	}
+	WC_AJAX::get_refreshed_fragments();
+}
+add_action( 'wc_ajax_gl_cart_qty', 'gl_cart_qty_ajax' );
+
 add_filter(
 	'woocommerce_add_to_cart_fragments',
 	function ( $f ) {
@@ -515,7 +580,7 @@ add_action(
 			echo '<label class="gl-size-opt" tabindex="0" role="radio"><input type="radio" name="gl_size" value="' . esc_attr( $sz ) . '" tabindex="-1"><span>' . esc_html( $sz ) . '</span></label>';
 		}
 		echo '</div>';
-		echo '<p class="gl-size-err" role="alert" hidden>' . esc_html__( 'Please choose a size.', 'gulnum-luxe' ) . '</p></fieldset>';
+		echo '</fieldset>';
 	},
 	5
 );

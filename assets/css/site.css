@@ -1133,3 +1133,43 @@ html body.single-product .gl-top{bottom: 92px;}
 html body.single-product .ht-ctc, html body.single-product .ht_ctc_chat_greetings_box, html body.single-product .ht-ctc-chat{bottom: 92px !important;}
 @media (max-width: 599px){html body.single-product div.product form.cart .single_add_to_cart_button{bottom: 12px; min-height: 52px;}
 html body.single-product .gl-top, html body.single-product .ht-ctc{bottom: 78px !important;}}
+html body [hidden]{display: none !important;}
+html body.single-product div.product form.cart .quantity, html body.single-product form.cart div.quantity, html body.single-product form.cart input.qty:not([type="hidden"]){display: none !important;}
+html body .gl-sizes.is-err .gl-size-opts{animation: glShake .45s ease;}
+html body .gl-sizes.is-err .gl-size-opt span{border-color: #b3261e !important;}
+@keyframes glShake{ 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+/* ===== Cart drawer: item cards with − / + quantity and remove ===== */
+html body .gl-cd{background: var(--bg);}
+html body .gl-cd-head h2{font-family: var(--sans); font-size: 17px; letter-spacing: .04em; text-transform: none;}
+html body .gl-cd-head .gl-cart-count{background: var(--muted); }
+html body .gl-cd-x{display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--black); border-radius: 50%; font-size: 24px; color: var(--black);}
+html body .gl-cd-x:hover{background: var(--black); color: #fff;}
+html body .gl-cd .gl-mini-cart{display: flex; flex-direction: column; flex: 1; min-height: 0;}
+html body .gl-cd-items{list-style: none; margin: 0; padding: 14px 16px; display: grid; gap: 12px; align-content: start; flex: 1; overflow-y: auto;}
+html body .gl-cd-item{display: grid; grid-template-columns: 72px 1fr; gap: 14px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 16px -12px rgba(43,13,30,.35); transition: opacity .2s;}
+html body .gl-cd-item.is-busy{opacity: .5; pointer-events: none;}
+html body .gl-cd-thumb img{display: block; width: 72px !important; height: 90px !important; object-fit: cover; border-radius: 8px;}
+html body .gl-cd-info{display: flex; flex-direction: column; min-width: 0;}
+html body .gl-cd-top{display: flex; justify-content: space-between; gap: 10px;}
+html body .gl-cd-name{margin: 0; font-size: 15px; font-weight: 500; line-height: 1.35;}
+html body .gl-cd-name a{color: var(--black);}
+html body .gl-cd-price{flex: none; margin: 0; font-size: 15px; font-weight: 600; color: var(--black);}
+html body .gl-cd-meta{margin: 4px 0 0; font-size: 13px; color: var(--muted);}
+html body .gl-cd-bottom{display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 10px;}
+html body .gl-cd-del{display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--black);}
+html body .gl-cd-del:hover{background: var(--soft); color: #b3261e;}
+html body .gl-cd-qty{display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: var(--bg);}
+html body .gl-cd-qty button{width: 36px; height: 34px; border: 0; background: none; font-size: 18px; line-height: 1; color: var(--black); cursor: pointer;}
+html body .gl-cd-qty button:disabled{opacity: .3; cursor: default;}
+html body .gl-cd-qty span{min-width: 26px; text-align: center; font-size: 15px; font-weight: 500;}
+html body .gl-cd-foot{padding: 16px 18px 20px; border-top: 1px solid var(--line); background: var(--card);}
+html body .gl-cd-total{display: flex; justify-content: space-between; margin: 0 0 4px; font-size: 16px;}
+html body .gl-cd-total strong{font-weight: 600;}
+html body .gl-cd-foot .gl-cd-note{display: block; margin: 0 0 14px; font-size: 12px; color: var(--muted);}
+html body .gl-cd-foot .gl-cd-checkout{display: flex; width: 100%; min-height: 52px; justify-content: center; border-radius: 8px; margin-bottom: 10px;}
+html body .gl-cd-foot .gl-cd-view{display: block; text-align: center;}
+html body .gl-cd-empty{margin: auto; padding: 40px 24px; text-align: center;}
+html body .gl-cd-empty p{color: var(--muted); margin: 0 0 16px;}
+html body .gl-cd .gl-mini-cart > .gl-cd-items{display: grid; flex: 1 1 auto;}
+html body .gl-cd .gl-mini-cart > .gl-cd-foot{display: block; flex: none;}
+html body .gl-cd .gl-mini-cart > .gl-cd-empty{display: block; flex: none;}

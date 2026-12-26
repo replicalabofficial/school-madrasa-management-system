@@ -227,7 +227,7 @@
 			var szs = $('.gl-sizes', pform);
 			if (szs && !$('input[name="gl_size"]:checked', pform)) {
 				e.preventDefault();
-				var er = $('.gl-size-err', szs); if (er) er.hidden = false; szs.classList.add('is-err');
+				szs.classList.remove('is-err'); void szs.offsetWidth; szs.classList.add('is-err');
 				szs.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
 			}
 		});
@@ -277,6 +277,22 @@
 				more.addEventListener('click', function () { var o = c.classList.toggle('is-open'); more.textContent = o ? (more.dataset.less || 'Show less') : (more.dataset.more || 'Show more'); });
 			} else { c.classList.add('is-open'); }
 		});
+	});
+	/* Cart drawer: quantity − / + and remove, without leaving the page */
+	document.addEventListener('click', function (e) {
+		var b = e.target.closest('.gl-cd [data-gl-qty]');
+		if (!b || !window.jQuery || !window.GL || !GL.ajax) return;
+		e.preventDefault();
+		if (b.disabled) return;
+		var item = b.closest('.gl-cd-item'); if (!item) return;
+		item.classList.add('is-busy');
+		window.jQuery.post(GL.ajax, { key: item.getAttribute('data-key'), qty: b.getAttribute('data-gl-qty') }).done(function (r) {
+			if (r && r.fragments) {
+				window.jQuery.each(r.fragments, function (k, v) { window.jQuery(k).replaceWith(v); });
+				window.jQuery(document.body).trigger('wc_fragments_refreshed');
+				try { sessionStorage.removeItem && Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf('wc_fragments') === 0 || k.indexOf('wc_cart_hash') === 0) sessionStorage.removeItem(k); }); } catch (x) {}
+			} else { window.location.reload(); }
+		}).fail(function () { window.location.href = b.getAttribute('href') || window.location.href; });
 	});
 	/* Size guide */
 	document.addEventListener('click', function (e) {

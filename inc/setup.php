@@ -50,6 +50,7 @@ add_action(
 				'cart'  => function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/cart/' ),
 				'view'  => __( 'View bag', 'gulnum-luxe' ),
 				'pick'  => __( 'Select a size', 'gulnum-luxe' ),
+				'ajax'  => class_exists( 'WC_AJAX' ) ? WC_AJAX::get_endpoint( 'gl_cart_qty' ) : '',
 				'add'   => __( 'Add to cart', 'gulnum-luxe' ),
 				'top'   => __( 'Back to top', 'gulnum-luxe' ),
 			)
