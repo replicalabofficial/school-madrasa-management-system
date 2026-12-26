@@ -49,7 +49,7 @@ $tiles    = gl_category_tiles();
 
 	<?php
 	$rows    = function_exists( 'gl_home_rows' ) ? gl_home_rows() : array();
-	$reviews = gl_get_reviews( 8 );
+	$reviews = gl_get_reviews( 20 );
 	foreach ( $rows as $ri => $row ) :
 		?>
 		<section class="gl-section gl-row" aria-labelledby="gl-row-<?php echo (int) $ri; ?>">
@@ -79,22 +79,24 @@ $tiles    = gl_category_tiles();
 				<p class="gl-sec-sub"><?php esc_html_e( 'Customer Reviews', 'gulnum-luxe' ); ?></p>
 			</div>
 			<?php if ( $reviews ) : ?>
-			<div class="gl-rail gl-rail-reviews">
-				<?php foreach ( $reviews as $r ) : ?>
-					<figure class="gl-review">
-						<?php echo gl_stars( $r['rating'] ); // phpcs:ignore ?>
-						<blockquote><p><?php echo esc_html( wp_trim_words( $r['text'], 40 ) ); ?></p></blockquote>
-						<figcaption><strong><?php echo esc_html( $r['name'] ); ?></strong><?php if ( $r['city'] ) : ?>, <?php echo esc_html( $r['city'] ); ?><?php endif; ?><?php if ( ! empty( $r['item'] ) ) : ?><span class="gl-review-item"><?php echo esc_html( $r['item'] ); ?></span><?php endif; ?></figcaption>
-					</figure>
-				<?php endforeach; ?>
-			</div>
+				<?php $roll = count( $reviews ) > 3; ?>
+				<div class="gl-rv-wall<?php echo $roll ? ' is-roll' : ''; ?>">
+					<div class="gl-rv-track">
+						<?php for ( $k = 0; $k < ( $roll ? 2 : 1 ); $k++ ) : ?>
+							<?php foreach ( $reviews as $r ) : ?>
+								<figure class="gl-review"<?php echo $k ? ' aria-hidden="true"' : ''; ?>>
+									<?php echo gl_stars( $r['rating'] ); // phpcs:ignore ?>
+									<blockquote><p><?php echo esc_html( wp_trim_words( $r['text'], 40 ) ); ?></p></blockquote>
+									<figcaption><strong><?php echo esc_html( $r['name'] ); ?></strong><?php if ( $r['city'] ) : ?>, <?php echo esc_html( $r['city'] ); ?><?php endif; ?><?php if ( ! empty( $r['item'] ) ) : ?><span class="gl-review-item"><?php echo esc_html( $r['item'] ); ?></span><?php endif; ?></figcaption>
+								</figure>
+							<?php endforeach; ?>
+						<?php endfor; ?>
+					</div>
+				</div>
 			<?php else : ?>
-			<div class="gl-reviews-empty">
-				<p class="gl-reviews-empty-stars" aria-hidden="true">★★★★★</p>
-				<p><?php esc_html_e( 'Bought from Gulnum? We would love to hear how you liked it.', 'gulnum-luxe' ); ?></p>
-				<a class="gl-btn" href="<?php echo esc_url( gl_wa_url( __( 'Hi Gulnum, I would like to share a review of my order.', 'gulnum-luxe' ) ) ); ?>" target="_blank" rel="noopener"><?php echo gl_icon( 'wa', 18 ); // phpcs:ignore ?><?php esc_html_e( 'Share your review', 'gulnum-luxe' ); ?></a>
-			</div>
+				<p class="gl-reviews-empty-text"><?php esc_html_e( 'Bought from Gulnum? Be the first to share how you liked it.', 'gulnum-luxe' ); ?></p>
 			<?php endif; ?>
+			<div class="gl-rv-write"><?php gl_review_form(); ?></div>
 		</div>
 	</section>
 	<?php gl_trust_section(); ?>

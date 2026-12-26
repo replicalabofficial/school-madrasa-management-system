@@ -1025,3 +1025,32 @@ html body .gl-reviews-empty-stars{margin: 0 0 10px; color: var(--gold); font-siz
 html body .gl-reviews-empty p{margin: 0 0 18px; font-family: var(--serif); font-size: 20px; font-style: italic; color: var(--ink);}
 html body .gl-reviews-empty .gl-btn{gap: 10px;}
 html body .woocommerce ul.products li.product .button.gl-choose, html body .woocommerce ul.products li.product .add_to_cart_button{display: none !important;}
+/* Customer Voice: review wall (rolls on its own when there are more than 3) and review form */
+html body .gl-rv-wall{overflow: hidden; margin: 0 calc(var(--gutter) * -1); padding: 4px var(--gutter);}
+html body .gl-rv-track{display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));}
+html body .gl-rv-wall.is-roll .gl-rv-track{display: flex; width: max-content; gap: 18px; animation: glRvRoll var(--rv-dur, 60s) linear infinite;}
+html body .gl-rv-wall.is-roll .gl-review{flex: none; width: clamp(260px, 26vw, 340px);}
+html body .gl-rv-wall.is-roll:hover .gl-rv-track, html body .gl-rv-wall.is-roll:focus-within .gl-rv-track{animation-play-state: paused;}
+@keyframes glRvRoll{ to { transform: translateX(calc(-50% - 9px)); } }
+html body .gl-rv-wall .gl-review{background: var(--card);}
+html body .gl-review-item{display: block; margin-top: 4px; font-size: 12px; color: var(--muted);}
+html body .gl-reviews-empty-text{margin: 0 auto 6px; text-align: center; font-family: var(--serif); font-size: 21px; font-style: italic; color: var(--ink);}
+html body .gl-rv-write{margin-top: clamp(26px, 3vw, 40px); text-align: center;}
+html body .gl-rv-box{max-width: 640px; margin: 0 auto;}
+html body .gl-rv-box > summary{display: inline-flex; list-style: none; cursor: pointer;}
+html body .gl-rv-box > summary::-webkit-details-marker{display: none;}
+html body .gl-rv-box[open] > summary{margin-bottom: 18px;}
+html body .gl-rv-form{padding: clamp(22px, 3vw, 34px); background: var(--card); border: 1px solid var(--line); text-align: left;}
+html body .gl-rv-form .gl-btn{width: 100%; justify-content: center; margin-top: 6px;}
+html body .gl-rv-stars{margin: 0 0 14px; padding: 0; border: 0;}
+html body .gl-rv-stars legend{margin-bottom: 6px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;}
+html body .gl-rv-stars-in{display: inline-flex; flex-direction: row-reverse; gap: 4px;}
+html body .gl-rv-stars-in input{position: absolute; opacity: 0; width: 1px; height: 1px;}
+html body .gl-rv-stars-in label{font-size: 30px; line-height: 1; color: var(--line); cursor: pointer; transition: color .15s, transform .15s;}
+html body .gl-rv-stars-in input:checked ~ label, html body .gl-rv-stars-in label:hover, html body .gl-rv-stars-in label:hover ~ label{color: var(--gold);}
+html body .gl-rv-stars-in label:hover{transform: scale(1.12);}
+html body .gl-rv-stars-in input:focus-visible + label{outline: 2px solid var(--rose); outline-offset: 2px;}
+html body .gl-rv-note{max-width: 640px; margin: 0 auto 16px; padding: 12px 16px; text-align: center; font-size: 15px;}
+html body .gl-rv-note.is-ok{background: #e9f4ec; color: #1d5b33;}
+html body .gl-rv-note.is-err{background: #fbeaea; color: #8a1f1f;}
+@media (prefers-reduced-motion: reduce){html body .gl-rv-wall.is-roll .gl-rv-track{animation: none;} html body .gl-rv-wall.is-roll{overflow-x: auto;}}

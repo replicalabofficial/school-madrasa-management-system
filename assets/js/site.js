@@ -242,6 +242,8 @@
 		}, { threshold: .4 });
 		counts.forEach(function (c) { cobs.observe(c); });
 	}
+	/* Review wall speed: about 7 seconds per review so it reads comfortably */
+	$$('.gl-rv-wall.is-roll').forEach(function (w) { var n = $$('.gl-review', w).length / 2; w.style.setProperty('--rv-dur', Math.max(30, n * 7) + 's'); });
 	/* Size guide */
 	document.addEventListener('click', function (e) {
 		var o = e.target.closest('[data-gl-open]');
