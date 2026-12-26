@@ -72,13 +72,13 @@ $tiles    = gl_category_tiles();
 		</section>
 	<?php endforeach; ?>
 
-	<?php if ( $reviews ) : ?>
 	<section class="gl-section gl-reviews" aria-labelledby="gl-reviews-title">
 		<div class="gl-wrap">
 			<div class="gl-sec-head">
 				<h2 id="gl-reviews-title" class="gl-title"><?php esc_html_e( 'Customer Voice', 'gulnum-luxe' ); ?></h2>
 				<p class="gl-sec-sub"><?php esc_html_e( 'Customer Reviews', 'gulnum-luxe' ); ?></p>
 			</div>
+			<?php if ( $reviews ) : ?>
 			<div class="gl-rail gl-rail-reviews">
 				<?php foreach ( $reviews as $r ) : ?>
 					<figure class="gl-review">
@@ -88,9 +88,15 @@ $tiles    = gl_category_tiles();
 					</figure>
 				<?php endforeach; ?>
 			</div>
+			<?php else : ?>
+			<div class="gl-reviews-empty">
+				<p class="gl-reviews-empty-stars" aria-hidden="true">★★★★★</p>
+				<p><?php esc_html_e( 'Bought from Gulnum? We would love to hear how you liked it.', 'gulnum-luxe' ); ?></p>
+				<a class="gl-btn" href="<?php echo esc_url( gl_wa_url( __( 'Hi Gulnum, I would like to share a review of my order.', 'gulnum-luxe' ) ) ); ?>" target="_blank" rel="noopener"><?php echo gl_icon( 'wa', 18 ); // phpcs:ignore ?><?php esc_html_e( 'Share your review', 'gulnum-luxe' ); ?></a>
+			</div>
+			<?php endif; ?>
 		</div>
 	</section>
-	<?php endif; ?>
 	<?php gl_trust_section(); ?>
 </main>
 <?php

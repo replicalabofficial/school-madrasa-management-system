@@ -1020,3 +1020,7 @@ html body .gl-pdp-acc-body, html body .gl-pdp-acc-body *{text-transform: none !i
 html body .gl-card{position: relative; cursor: pointer;}
 html body .gl-card .gl-card-title a::after{content: ""; position: absolute; inset: 0; z-index: 1;}
 html body .gl-card .gl-quick{display: none !important;}
+html body .gl-reviews-empty{max-width: 560px; margin: 0 auto; padding: clamp(28px, 4vw, 44px) 24px; text-align: center; background: var(--card); border: 1px solid var(--line);}
+html body .gl-reviews-empty-stars{margin: 0 0 10px; color: var(--gold); font-size: 22px; letter-spacing: 6px;}
+html body .gl-reviews-empty p{margin: 0 0 18px; font-family: var(--serif); font-size: 20px; font-style: italic; color: var(--ink);}
+html body .gl-reviews-empty .gl-btn{gap: 10px;}
