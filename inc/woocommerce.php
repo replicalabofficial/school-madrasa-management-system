@@ -205,29 +205,12 @@ add_action(
 		}
 		echo '</div>';
 
-		echo '<div class="gl-pdp-ship"><h2>' . esc_html__( 'Delivery & Shipping', 'gulnum-luxe' ) . '</h2><ul>';
-		echo '<li>' . esc_html__( 'Delivery usually takes 2–3 working days in major cities and 3–5 working days in other areas of Pakistan.', 'gulnum-luxe' ) . '</li>';
-		echo '<li>' . esc_html__( 'Cash on delivery is available on all orders.', 'gulnum-luxe' ) . '</li>';
-		echo '<li>' . esc_html( sprintf( __( 'Delivery charge: %s per order.', 'gulnum-luxe' ), wp_strip_all_tags( gl_money( gl( 'ship_fee' ) ) ) ) ) . '</li>';
-		echo '</ul></div>';
-		echo '<a class="gl-pdp-wa" href="' . esc_url( gl_wa_url( sprintf( __( 'Hi Gulnum, I have a question about "%s".', 'gulnum-luxe' ), get_the_title() ) ) ) . '" target="_blank" rel="noopener">' . gl_icon( 'wa', 18 ) . esc_html__( 'Questions? Chat with us on WhatsApp', 'gulnum-luxe' ) . '</a>';
 	},
 	35
 );
 
-// Customer reviews as a full-width section under the product.
-add_action(
-	'woocommerce_after_single_product_summary',
-	function () {
-		if ( ! comments_open() && ! get_comments_number() ) {
-			return;
-		}
-		echo '<section id="reviews" class="gl-pdp-reviews"><h2 class="gl-title">' . esc_html__( 'Customer Reviews', 'gulnum-luxe' ) . '</h2>';
-		comments_template();
-		echo '</section>';
-	},
-	12
-);
+// No reviews section on product pages; reviews live in Customer Voice on the homepage.
+add_filter( 'woocommerce_product_tabs', function ( $t ) { unset( $t['reviews'] ); return $t; }, 99 );
 add_filter( 'woocommerce_product_related_products_heading', function () { return __( 'You might also like', 'gulnum-luxe' ); } );
 
 // No quantity box on the product page; one piece per click, like most fashion stores.
@@ -240,7 +223,14 @@ add_filter(
 		return $args;
 	}
 );
-add_filter( 'woocommerce_product_single_add_to_cart_text', function () { return __( 'Add to cart', 'gulnum-luxe' ); } );
+add_filter(
+	'woocommerce_product_single_add_to_cart_text',
+	function ( $text, $product = null ) {
+		return ( $product && gl_needs_size( $product ) ) ? __( 'Select a size', 'gulnum-luxe' ) : __( 'Add to cart', 'gulnum-luxe' );
+	},
+	10,
+	2
+);
 
 /* ---------- Cart drawer ("Your Cart") ---------- */
 function gl_mini_cart_html() {

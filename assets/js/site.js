@@ -195,12 +195,23 @@
 	}
 	/* Product page: size buttons. Clicking a size always selects it, even if another script or style gets in the way. */
 	var pform = $('form.cart');
+	var bagIcon = '<svg class="gl-atc-ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 12v5M9.5 14.5h5"/></svg>';
+	var atc = pform ? $('.single_add_to_cart_button', pform) : null;
+	var setAtc = function (ready) {
+		if (!atc || !$('.gl-sizes', pform)) return;
+		var t = ready ? ((window.GL && GL.add) || 'Add to cart') : ((window.GL && GL.pick) || 'Select a size');
+		atc.innerHTML = bagIcon + '<span>' + t + '</span>';
+		atc.classList.toggle('is-ready', !!ready);
+		atc.classList.toggle('is-pick', !ready);
+	};
+	setAtc(pform && $('input[name="gl_size"]:checked', pform));
 	var pickSize = function (opt) {
 		var inp = $('input[name="gl_size"]', opt); if (!inp) return;
 		$$('.gl-size-opt', opt.parentNode).forEach(function (o) { o.classList.remove('is-on'); });
 		inp.checked = true; opt.classList.add('is-on');
 		var fs = opt.closest('.gl-sizes');
 		if (fs) { fs.classList.remove('is-err'); var er = $('.gl-size-err', fs); if (er) er.hidden = true; var c = $('.gl-size-chosen', fs); if (c) c.textContent = inp.value; }
+		setAtc(true);
 	};
 	document.addEventListener('click', function (e) {
 		var opt = e.target.closest('.gl-size-opt');

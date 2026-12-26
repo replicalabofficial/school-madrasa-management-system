@@ -1106,3 +1106,8 @@ html body .gl-pdp-reviews .comment-form .form-submit input[type="submit"]{width:
 html body .gl-pdp-reviews .comment-form .form-submit input[type="submit"]:hover{background: var(--rose);}
 html body .gl-pdp-reviews .comment-form-rating .stars a{color: var(--gold);}
 html body .gl-pdp-reviews .comment-form-email, html body .gl-pdp-reviews .comment-form-url, html body .gl-pdp-reviews .comment-form-cookies-consent{display: none !important;}
+/* Add to cart button: "Select a size" until a size is chosen, then "Add to cart" */
+html body .woocommerce div.product form.cart .single_add_to_cart_button{display: inline-flex !important; align-items: center; justify-content: center; gap: 10px; border-radius: 8px !important; font-size: 16px !important; font-weight: 500 !important; letter-spacing: .02em !important; text-transform: none !important; transition: background .25s, opacity .25s;}
+html body .woocommerce div.product form.cart .single_add_to_cart_button .gl-atc-ic{flex: none;}
+html body .woocommerce div.product form.cart .single_add_to_cart_button.is-pick{opacity: .92;}
+html body .woocommerce div.product form.cart .single_add_to_cart_button.is-ready{opacity: 1;}
